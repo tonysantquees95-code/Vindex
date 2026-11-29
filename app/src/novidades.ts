@@ -52,6 +52,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 45, data: "2026-11-28", tipo: "novo", titulo: "7 temas prontos", texto: "Em Ajustes › Personalizar agora há 7 temas prontos (Mergulho, Adega, Pomar, Meia-noite, Floresta, Brasa e Grafite), que trocam o app inteiro. O visual Original continua lá, e a cor, os botões e os ícones seguem do seu jeito. Vale para Android e Windows." },
   { id: 46, data: "2026-11-28", tipo: "novo", titulo: "Apagar minha conta", texto: "Na aba Conta há agora o caminho para apagar o seu Vetorial ID e os dados dele. A confirmação é feita no site, com a sua senha." },
   { id: 47, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo", texto: "No celular, a marca fica no canto de cima com o botão do menu logo abaixo. A marca do Vindex virou o fundo do app e os quadros e o menu ficaram em vidro. Cada tela continua no mesmo lugar." },
+  { id: 48, data: "2026-11-29", tipo: "novo", titulo: "Vexperyon na suíte", texto: "No Android, o Vindex agora também reconhece o Vexperyon, o painel de testes da Vetorial: mostra se está instalado, instala e atualiza junto com os outros apps da suíte." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
