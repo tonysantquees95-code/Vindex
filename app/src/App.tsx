@@ -301,22 +301,26 @@ export function App() {
   const aoTocar = (e: TouchEvent) => { const t = e.touches[0]; inicioToque.current = t && t.clientX < 24 ? t.clientX : null; };
   const aoSoltar = (e: TouchEvent) => { const t = e.changedTouches[0]; const i = inicioToque.current; inicioToque.current = null; if (t && i != null && t.clientX - i > 60) setMenu(true); };
   return (
-    <div onTouchStart={aoTocar} onTouchEnd={aoSoltar} className="mx-auto flex min-h-dvh max-w-7xl">
+    <div onTouchStart={aoTocar} onTouchEnd={aoSoltar} className="casca mx-auto flex min-h-dvh max-w-7xl">
       {novidades.length > 0 && <Novidades itens={novidades} aoFechar={() => setNovidades([])} />}
       {/* só depois da apresentação, das permissões e das novidades, e sem atrapalhar quem abriu um documento */}
       {perguntarPrincipal && !novidades.length && !docAberto && <PerguntaPrincipal aoFechar={() => setPerguntarPrincipal(false)} />}
       {docAberto && <Suspense fallback={null}><Leitor doc={docAberto} aoFechar={() => setDocAberto(null)} /></Suspense>}
       {/* barra lateral (computador e telas largas): todas as seções à vista, sem rolar para os lados */}
-      <aside className="sticky top-0 hidden h-dvh w-56 flex-none flex-col border-r border-white/10 px-3 pb-3 pt-4 sm:flex">
+      <aside className="menu-vidro sticky top-2 my-2 ml-2 hidden h-[calc(100dvh-16px)] w-56 flex-none flex-col rounded-3xl px-3 pb-3 pt-4 sm:flex">
         <div className="mb-4 flex items-center gap-2 px-1"><LogoVivo tam={44} /><div><div className="text-lg font-semibold leading-tight tracking-wide">Vindex</div><div className="text-[11px] text-suave">Universal Tools</div></div></div>
         <nav aria-label="Seções" className="flex-1 space-y-1 overflow-y-auto pr-1">{abas.map((a) => <button key={a.id} onClick={() => setAba(a.id as IdAba)} aria-current={aba === a.id ? "page" : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${aba === a.id ? "bg-neon/15 text-neon shadow-[0_0_18px_-6px_var(--color-neon)]" : "text-suave hover:bg-white/5 hover:text-texto"}`}><Icone nome={a.icone} tam={20} />{a.rotulo}</button>)}</nav>
         <div className="px-2 pt-3 text-[11px] text-suave">{BUILD ? `Versão 1.${BUILD}` : "Versão de desenvolvimento"}</div>
       </aside>
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col px-4 pb-8 pt-4">
-      <header className="mb-4 flex items-center justify-between gap-2 sm:justify-end">
-        <div className="flex items-center gap-2 sm:hidden">
-          <button onClick={() => setMenu(true)} aria-label="Abrir menu" className="grid size-11 flex-none place-items-center rounded-xl text-suave hover:text-texto sm:hidden"><Icone nome="menu" /></button>
-          <LogoVivo tam={44} /><div><div className="text-lg font-semibold leading-tight tracking-wide">Vindex</div><div className="text-[11px] text-suave">Universal Tools</div></div>
+      <header className="mb-4 flex items-start justify-between gap-2 sm:justify-end">
+        {/* padrão da suíte no celular: a marca no canto de cima e o botão do menu logo abaixo dela */}
+        <div className="flex min-w-0 items-center gap-3 sm:hidden">
+          <div className="flex flex-none flex-col items-center gap-1">
+            <LogoVivo tam={48} />
+            <button onClick={() => setMenu(true)} aria-label="Abrir menu" aria-haspopup="dialog" className="menu-vidro grid h-10 w-12 place-items-center rounded-xl text-texto"><Icone nome="menu" /></button>
+          </div>
+          <div className="min-w-0"><div className="text-lg font-semibold leading-tight tracking-wide">Vindex</div><div className="text-[11px] text-suave">Universal Tools</div></div>
         </div>
         {sessao ? <button onClick={() => setAba("conta")} aria-label="Minha conta" className="grid size-10 flex-none place-items-center rounded-full bg-neon/15 text-sm font-semibold text-neon">{(sessao.nome || sessao.email || "V").trim().charAt(0).toUpperCase()}</button> : <span />}
       </header>
@@ -339,7 +343,7 @@ export function App() {
       {/* menu lateral (celular): abre por cima, sem ocupar a tela toda */}
       <div className={`fixed inset-0 z-40 sm:hidden ${menu ? "" : "pointer-events-none"}`} aria-hidden={!menu}>
         <div onClick={() => setMenu(false)} className={`absolute inset-0 bg-black/60 transition-opacity ${menu ? "opacity-100" : "opacity-0"}`} />
-        <nav aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-72 max-w-[82%] flex-col border-r border-borda bg-fundo p-3 pt-[max(12px,env(safe-area-inset-top))] shadow-2xl transition-transform duration-200 ${menu ? "translate-x-0" : "-translate-x-full"}`}>
+        <nav aria-label="Menu" className={`menu-vidro absolute inset-y-0 left-0 flex w-72 max-w-[82%] flex-col rounded-r-3xl p-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-[max(12px,env(safe-area-inset-top))] shadow-2xl transition-transform duration-200 ${menu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="mb-3 flex items-center gap-2 px-1"><LogoVivo tam={36} /><div className="flex-1 text-base font-semibold">Vindex</div>
             <button onClick={() => setMenu(false)} aria-label="Fechar menu" className="grid size-10 place-items-center rounded-xl text-suave"><Icone nome="fechar" tam={20} /></button></div>
           <div className="flex-1 space-y-1 overflow-y-auto">{abas.map((a) => (
