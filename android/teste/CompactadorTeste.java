@@ -52,11 +52,11 @@ public class CompactadorTeste {
             e = erroDe(() -> Compactador.extrair(arq, errada, "outra"));
             ok(e.toLowerCase().contains("senha") && contar(errada) == 0, fmt + ": senha errada avisa e não deixa arquivo (" + e + ")");
 
-            // o 7-Zip (programa de fora) abre o que o Vindex criou, e só com a senha
+            // o 7-Zip (programa de fora) abre o que o Vindexial criou, e só com a senha
             if (new File("/usr/bin/7z").exists()) {
                 int certa = new ProcessBuilder("7z", "t", "-p" + senha, arq.getPath()).inheritIO().redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor();
                 int outra = new ProcessBuilder("7z", "t", "-poutra", arq.getPath()).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor();
-                ok(certa == 0 && outra != 0, fmt + ": o 7-Zip confere o arquivo criado pelo Vindex");
+                ok(certa == 0 && outra != 0, fmt + ": o 7-Zip confere o arquivo criado pelo Vindexial");
                 File de7 = new File(base, "do7zip-aes." + fmt);
                 // o 7-Zip não cria ZIP com senha acentuada: neste caminho a senha vai sem acento
                 final String s7 = fmt.equals("zip") ? "Segredo 123" : senha;
@@ -66,7 +66,7 @@ public class CompactadorTeste {
                 ok(pb.redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor() == 0, fmt + ": 7-Zip cria arquivo com senha");
                 File dest = new File(base, "de7-" + fmt);
                 String er = erroDe(() -> Compactador.extrair(de7, dest, s7));
-                ok(er.isEmpty() && contar(dest) == 3, fmt + ": o Vindex abre o arquivo do 7-Zip " + er);
+                ok(er.isEmpty() && contar(dest) == 3, fmt + ": o Vindexial abre o arquivo do 7-Zip " + er);
                 if (fmt.equals("zip")) {
                     File velho = new File(base, "do7zip-antigo.zip");
                     new ProcessBuilder("7z", "a", "-tzip", "-mem=ZipCrypto", "-p" + senha.replace("ção", ""), velho.getPath(), origem.getPath()).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor();

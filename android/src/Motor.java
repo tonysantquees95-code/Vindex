@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Motor de arquivos do Vindex no Android: mesmo contrato JSON do motor em Rust (Windows).
+ * Motor de arquivos do Vindexial no Android: mesmo contrato JSON do motor em Rust (Windows).
  * Só lógica de arquivos (sem dependências do Android além de org.json), para testar com JUnit.
  */
 public final class Motor {
@@ -273,7 +273,7 @@ public final class Motor {
         return d.getPath();
     }
 
-    /** Arquivos e pastas vão para “Vindex-Quarentena” ao lado (a lixeira do Vindex); dá para desfazer. */
+    /** Arquivos e pastas vão para “Vindex-Quarentena” ao lado (a lixeira do Vindexial); dá para desfazer. */
     public static JSONObject explorarLixeira(JSONArray caminhos) throws JSONException {
         JSONArray movs = new JSONArray();
         for (int i = 0; i < caminhos.length(); i++) {
@@ -476,7 +476,7 @@ public final class Motor {
         return e.toString().trim();
     }
 
-    // ---------------------------------------------------------------- limpeza de cache (só do próprio Vindex)
+    // ---------------------------------------------------------------- limpeza de cache (só do próprio Vindexial)
     public static JSONObject limparPastas(List<File> pastas, long idadeMinHoras, long agoraMs, boolean simulacao) throws JSONException {
         long apagados = 0, bytes = 0;
         JSONArray falhas = new JSONArray();

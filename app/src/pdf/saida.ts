@@ -1,4 +1,4 @@
-// Como o resultado sai do app: no Vindex usa o salvar/compartilhar do aparelho; na web (ou na demonstração) baixa pelo navegador.
+// Como o resultado sai do app: no Vindexial usa o salvar/compartilhar do aparelho; na web (ou na demonstração) baixa pelo navegador.
 export interface SaidaPdf {
   salvar(dados: Uint8Array, nome: string, mime: string): Promise<string | null>;
   compartilhar?(dados: Uint8Array, nome: string, mime: string): Promise<void>;

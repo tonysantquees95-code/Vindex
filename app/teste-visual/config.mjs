@@ -1,4 +1,4 @@
-// Telas que o teste visual visita no Vindex.
+// Telas que o teste visual visita no Vindexial.
 import { readFileSync } from "node:fs";
 import * as ex from "./exemplos.mjs";
 const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
@@ -17,10 +17,10 @@ async function abrirDoc(p, ajuda, nome, bytes) {
   await p.waitForTimeout(900);
 }
 
-/** Abre uma ferramenta do Vindex PDF pela aba PDF. */
+/** Abre uma ferramenta do Vindexial PDF pela aba PDF. */
 async function ferramenta(p, ajuda, nome) {
   await ajuda.aba(p, "PDF");
-  await p.getByRole("heading", { name: "Vindex PDF" }).waitFor();
+  await p.getByRole("heading", { name: "Vindexial PDF" }).waitFor();
   await p.getByRole("button", { name: new RegExp(`^${nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) }).click();
   await p.getByRole("heading", { name: nome }).waitFor();
 }
@@ -70,11 +70,11 @@ export default {
     ["o-que-ha-de-novo", "atualizou", async (p) => { await p.getByText("O que há de novo").first().waitFor(); }],
     ["gerenciador-principal", "normal", async (p) => {
       await p.evaluate(() => localStorage.setItem("vindex.demo.caixas", "1")); await p.reload();
-      const d = p.getByRole("dialog", { name: "Usar o Vindex como gerenciador principal?" }); await d.getByRole("button", { name: "Sim, usar" }).waitFor();
+      const d = p.getByRole("dialog", { name: "Usar o Vindexial como gerenciador principal?" }); await d.getByRole("button", { name: "Sim, usar" }).waitFor();
     }],
-    ["scanner-vazio", "normal", async (p, a) => { await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor(); await p.getByRole("button", { name: "Importar imagens" }).waitFor(); await p.getByText("Os PDFs que você digitalizar aparecem aqui").waitFor(); }],
+    ["scanner-vazio", "normal", async (p, a) => { await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor(); await p.getByRole("button", { name: "Importar imagens" }).waitFor(); await p.getByText("Os PDFs que você digitalizar aparecem aqui").waitFor(); }],
     ["scanner-fluxo", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const f = await ex.foto();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: f }, { name: "b.jpg", mimeType: "image/jpeg", buffer: f }]);
@@ -92,7 +92,7 @@ export default {
       await p.getByText("Os PDFs que você digitalizar aparecem aqui").waitFor();
     }],
     ["scanner-paginas", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const f = await ex.foto();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: f }, { name: "b.jpg", mimeType: "image/jpeg", buffer: f }, { name: "c.jpg", mimeType: "image/jpeg", buffer: f }]);
@@ -101,7 +101,7 @@ export default {
       await p.waitForTimeout(600);
     }],
     ["scanner-cartao", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       await p.getByRole("button", { name: "Cartão ID" }).click();
       if ((await p.getByRole("button", { name: "Cartão ID" }).getAttribute("aria-pressed")) !== "true") throw new Error("Cartão ID deveria aparecer escolhido");
       const f = await ex.foto(6);
@@ -114,7 +114,7 @@ export default {
       await p.getByRole("list", { name: "Digitalizações recentes" }).getByText(/1 página · hoje/).waitFor();
     }],
     ["scanner-cantos", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: await ex.fotoTorta() }]);
       await p.getByRole("img", { name: "Página 1" }).waitFor({ timeout: 20000 });
@@ -133,7 +133,7 @@ export default {
       await p.getByRole("heading", { name: "Pronto" }).waitFor({ timeout: 20000 });
     }],
     ["scanner-texto", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: await ex.fotoComTexto() }]);
       await p.getByRole("img", { name: "Página 1" }).waitFor({ timeout: 20000 });
@@ -145,7 +145,7 @@ export default {
       await p.getByRole("button", { name: "Copiar" }).waitFor();
     }],
     ["scanner-pesquisavel", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: await ex.fotoComTexto() }]);
       await p.getByRole("img", { name: "Página 1" }).waitFor({ timeout: 20000 });
@@ -162,7 +162,7 @@ export default {
       if (!/CONTRATO/.test(texto) || !/MARIA/.test(texto)) throw new Error(`o PDF não tem o texto pesquisável: ${texto.slice(0, 100)}`);
     }],
     ["scanner-modos", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       for (const nome of ["Documento", "Recibo", "Livro", "Quadro", "Cartão ID"]) await p.getByRole("button", { name: nome, exact: true }).waitFor();
       await p.getByRole("button", { name: "Recibo", exact: true }).click();
       if ((await p.getByRole("button", { name: "Recibo", exact: true }).getAttribute("aria-pressed")) !== "true") throw new Error("Recibo deveria aparecer escolhido");
@@ -185,7 +185,7 @@ export default {
       await p.getByText(/Nada achado/).waitFor();
     }],
     ["scanner-idiomas", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: await ex.fotoComTexto() }]);
       await p.getByRole("img", { name: "Página 1" }).waitFor({ timeout: 20000 });
@@ -200,7 +200,7 @@ export default {
       }
     }],
     ["scanner-previas", "normal", async (p, a) => {
-      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexScanner" }).waitFor();
+      await a.aba(p, "PDF"); await p.getByRole("heading", { name: "VindexialScanner" }).waitFor();
       const [escolha] = await Promise.all([p.waitForEvent("filechooser"), p.getByRole("button", { name: "Importar imagens" }).click()]);
       await escolha.setFiles([{ name: "a.jpg", mimeType: "image/jpeg", buffer: await ex.fotoTorta() }]);
       await p.getByRole("img", { name: "Página 1" }).waitFor({ timeout: 20000 });
@@ -217,7 +217,7 @@ export default {
       await p.getByRole("button", { name: /^Abrir .*\.pdf$/ }).first().click();
       await p.getByRole("dialog").getByRole("img", { name: /Página 1 de 1/ }).waitFor({ timeout: 20000 });
     }],
-    ["pdf-grade", "normal", async (p, a) => { await a.aba(p, "PDF"); await p.getByRole("heading", { name: "Vindex PDF" }).waitFor(); await p.getByRole("button", { name: /^Juntar PDF/ }).waitFor(); }],
+    ["pdf-grade", "normal", async (p, a) => { await a.aba(p, "PDF"); await p.getByRole("heading", { name: "Vindexial PDF" }).waitFor(); await p.getByRole("button", { name: /^Juntar PDF/ }).waitFor(); }],
     ["pdf-juntar", "normal", async (p, a) => { await ferramenta(p, a, "Juntar PDF"); await escolher(p, "Escolher PDFs", [["a.pdf", ex.pdf(2)], ["b.pdf", ex.pdf(3)]]); await p.getByRole("button", { name: "Descer a.pdf" }).click(); await p.getByRole("button", { name: /^Juntar PDF$/ }).last().click(); await pronto(p); }],
     ["pdf-dividir", "normal", async (p, a) => { await ferramenta(p, a, "Dividir PDF"); await escolher(p, "Escolher PDF", [["relatorio.pdf", ex.pdf(5)]]); const faixa = p.getByTestId("faixa-de-paginas"); await faixa.getByRole("button", { name: "Página 3" }).waitFor(); await faixa.getByRole("button", { name: "Página 3" }).click(); await faixa.getByRole("button", { name: "Página 5" }).click(); await p.getByText("2 escolhidas").waitFor(); await p.locator('input[placeholder*="Toque nas páginas"]').waitFor(); if ((await p.locator('input[placeholder*="Toque nas páginas"]').inputValue()) !== "3, 5") throw new Error("o campo deveria mostrar 3, 5"); await p.getByRole("button", { name: /^Dividir PDF$/ }).last().click(); await pronto(p); await p.getByText("(páginas 3,5).pdf").waitFor(); await p.getByText("(restante).pdf").waitFor(); }],
     ["pdf-dividir-trechos", "normal", async (p, a) => { await ferramenta(p, a, "Dividir PDF"); await escolher(p, "Escolher PDF", [["relatorio.pdf", ex.pdf(5)]]); await p.getByRole("button", { name: "Por trechos" }).click(); await p.getByPlaceholder(/Exemplo: 1-3; 4-6/).fill("1-2; 3-"); await p.getByRole("button", { name: /^Dividir PDF$/ }).last().click(); await pronto(p); await p.getByRole("button", { name: "Salvar tudo (.zip)" }).waitFor(); }],

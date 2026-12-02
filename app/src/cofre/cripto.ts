@@ -157,7 +157,7 @@ export async function novaRecuperacao(p: Pacote, dek: Uint8Array, op: Opcoes = {
 }
 
 function validar(p: Pacote): void {
-  if (!p || p.v !== 1 || !p.senha?.sal || !p.recup?.sal || !p.dados?.ct) throw new ErroDoCofre("O pacote do cofre está incompleto ou é de uma versão mais nova do Vindex.", "pacote");
+  if (!p || p.v !== 1 || !p.senha?.sal || !p.recup?.sal || !p.dados?.ct) throw new ErroDoCofre("O pacote do cofre está incompleto ou é de uma versão mais nova do Vindexial.", "pacote");
   if (!(p.senha.iter >= 1000) || !(p.recup.iter >= 1000)) throw new ErroDoCofre("O pacote do cofre tem parâmetros inválidos.", "pacote");
 }
 

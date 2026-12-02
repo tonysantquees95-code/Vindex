@@ -1,4 +1,4 @@
-// Vindex PDF na web: baixar pede o Vetorial ID (grátis) e conta até 10 downloads por dia por conta; plano pago não tem limite.
+// Vindexial PDF na web: baixar pede o Vetorial ID (grátis) e conta até 10 downloads por dia por conta; plano pago não tem limite.
 // O arquivo nunca sai do aparelho: o servidor só recebe "este ID fez mais um download".
 import { SERVIDOR } from "../conta.ts";
 
@@ -21,7 +21,7 @@ export const temLogin = (): boolean => !!(guardado() || doNavegador());
 export function entrarComVetorialId(): Promise<boolean> {
   return new Promise((resolve) => {
     const origem = new URL(SERVIDOR).origin;
-    const j = window.open(`${SERVIDOR}/id?plataforma=web&nome=${encodeURIComponent("Vindex PDF")}`, "vetorial-id", "width=460,height=720");
+    const j = window.open(`${SERVIDOR}/id?plataforma=web&nome=${encodeURIComponent("Vindexial PDF")}`, "vetorial-id", "width=460,height=720");
     if (!j) return resolve(false);
     let feito = false;
     const fim = (ok: boolean) => { if (feito) return; feito = true; window.removeEventListener("message", ouvir); clearInterval(t); resolve(ok); };

@@ -9,7 +9,7 @@ export function Novidades({ itens, aoFechar }: { itens: Novidade[]; aoFechar: ()
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4">
       <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col gap-3 rounded-2xl border border-borda bg-painel p-5">
-        <div><h2 className="text-xl font-extrabold">O que há de novo</h2><p className="text-xs text-suave">{BUILD > 0 ? `Vindex 1.${BUILD} · ` : ""}o que mudou desde a última vez que você abriu</p></div>
+        <div><h2 className="text-xl font-extrabold">O que há de novo</h2><p className="text-xs text-suave">{BUILD > 0 ? `Vindexial 1.${BUILD} · ` : ""}o que mudou desde a última vez que você abriu</p></div>
         <ul className="rolagem min-h-0 flex-1 space-y-3 overflow-y-auto">
           {itens.map((n) => (
             <li key={n.id} className="rounded-xl border border-borda p-3">

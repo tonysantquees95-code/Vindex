@@ -149,7 +149,7 @@ function MemoriaRam({ dados, diag, aoMudar }: { dados: DadosDoAparelho | null; d
           <p className="mt-2 text-xs text-suave">Pede ao Android para encerrar os apps parados em segundo plano. Alguns voltam sozinhos, então o efeito costuma durar pouco.</p>
         </>
       ) : (
-        <div className="mt-3"><Aviso>No Android 14 ou mais novo, o sistema não deixa um app fechar os outros. Por isso o Vindex não mostra o botão “Liberar RAM” aqui: ele não faria nada.</Aviso></div>
+        <div className="mt-3"><Aviso>No Android 14 ou mais novo, o sistema não deixa um app fechar os outros. Por isso o Vindexial não mostra o botão “Liberar RAM” aqui: ele não faria nada.</Aviso></div>
       )}
       <Botao className="mt-3 w-full" onClick={() => void motor.abrirConfiguracao("apps").catch((e) => setErro(MSG(e)))}>Ver os apps nas configurações</Botao>
       <p className="mt-2 text-xs text-suave">Se um app estiver travando, abra ele nessa lista e toque em “Forçar parada”.</p>

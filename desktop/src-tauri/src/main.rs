@@ -22,7 +22,7 @@ struct Inicial {
     arquivo: String,
 }
 
-/// Quando o Vindex é aberto pelo menu do botão direito: `Vindex.exe --extrair "C:\\x.zip"` ou `--extrair-aqui "C:\\x.zip"`.
+/// Quando o Vindexial é aberto pelo menu do botão direito: `Vindex.exe --extrair "C:\\x.zip"` ou `--extrair-aqui "C:\\x.zip"`.
 #[tauri::command]
 fn argumento_inicial() -> Option<Inicial> {
     let a: Vec<String> = std::env::args().skip(1).collect();
@@ -41,7 +41,7 @@ fn argumento_inicial() -> Option<Inicial> {
     Some(Inicial { modo: if a[i] == "--extrair-aqui" { "aqui".into() } else { "escolher".into() }, arquivo })
 }
 
-/// Tipos que o leitor do Vindex abre e grava. Qualquer outro (programas, scripts…) é recusado de propósito.
+/// Tipos que o leitor do Vindexial abre e grava. Qualquer outro (programas, scripts…) é recusado de propósito.
 const DOCUMENTOS: [&str; 22] = ["pdf", "docx", "xlsx", "xlsm", "pptx", "csv", "tsv", "txt", "md", "log", "json", "xml", "ini", "rtf", "xltx", "dotx", "png", "jpg", "jpeg", "webp", "gif", "bmp"];
 const LIMITE_DOCUMENTO: u64 = 120 * 1024 * 1024;
 
@@ -139,12 +139,12 @@ fn abrir_arquivo(caminho: String) -> Result<(), String> {
     }
     let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
     if ["exe", "msi", "bat", "cmd", "com", "scr", "ps1", "vbs", "vbe", "js", "jse", "wsf", "hta", "lnk", "pif", "reg", "jar", "dll", "sh", "appimage"].contains(&ext.as_str()) {
-        return Err("Por segurança o Vindex não executa programas. Abra pelo Explorador do Windows se for confiável.".into());
+        return Err("Por segurança o Vindexial não executa programas. Abra pelo Explorador do Windows se for confiável.".into());
     }
     abrir_com_o_sistema(&caminho)
 }
 
-/// Atualização do próprio Vindex no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
+/// Atualização do próprio Vindexial no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
@@ -175,7 +175,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
         .env("V_APP", &atual)
         .spawn()
         .map_err(|e| format!("Não consegui iniciar a atualização: {e}"))?;
-    // dá um respiro para o PowerShell começar e fecha o Vindex (o instalador também fecharia, mas assim não trava)
+    // dá um respiro para o PowerShell começar e fecha o Vindexial (o instalador também fecharia, mas assim não trava)
     std::thread::spawn(|| {
         std::thread::sleep(std::time::Duration::from_secs(20));
         std::process::exit(0);
@@ -183,7 +183,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     Ok(())
 }
 
-// ---- Atualização em duas etapas (igual à Vênus): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
+// ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
 struct Baixando {
     filho: std::process::Child,
     saida: std::path::PathBuf,
@@ -272,7 +272,7 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
     }
 }
 
-/// Instala o que já foi baixado: instalador em silêncio e o Vindex abre de novo sozinho.
+/// Instala o que já foi baixado: instalador em silêncio e o Vindexial abre de novo sozinho.
 #[tauri::command]
 fn instalar_atualizacao_baixada() -> Result<(), String> {
     let arquivo = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
@@ -316,7 +316,7 @@ async fn widget_alternar(app: tauri::AppHandle) -> Result<bool, String> {
         return Ok(false);
     }
     let mut b = tauri::WebviewWindowBuilder::new(&app, "widget", tauri::WebviewUrl::App("index.html#widget".into()))
-        .title("Vindex · Desempenho")
+        .title("Vindexial · Desempenho")
         .inner_size(460.0, 270.0)
         .resizable(false)
         .decorations(false)
@@ -339,7 +339,7 @@ fn widget_aberto(app: tauri::AppHandle) -> bool {
     app.get_webview_window("widget").is_some()
 }
 
-/// Traz a janela principal de volta (ela fica escondida quando o Vindex roda só com o widget).
+/// Traz a janela principal de volta (ela fica escondida quando o Vindexial roda só com o widget).
 fn mostrar_principal(app: &tauri::AppHandle) {
     if let Some(j) = app.get_webview_window("main") {
         let _ = j.show();
@@ -351,7 +351,7 @@ fn mostrar_principal(app: &tauri::AppHandle) {
 fn main() {
     tauri::Builder::default()
         .on_window_event(|janela, evento| {
-            // fechar a janela principal: se o widget estiver aberto, o Vindex continua em segundo plano (ícone na bandeja); senão, encerra
+            // fechar a janela principal: se o widget estiver aberto, o Vindexial continua em segundo plano (ícone na bandeja); senão, encerra
             if let tauri::WindowEvent::CloseRequested { api, .. } = evento {
                 if janela.label() == "main" {
                     if janela.app_handle().get_webview_window("widget").is_some() {
@@ -362,7 +362,7 @@ fn main() {
                     }
                 }
             }
-            // fechou o widget com o Vindex escondido: não sobra nada para mostrar, então encerra
+            // fechou o widget com o Vindexial escondido: não sobra nada para mostrar, então encerra
             if janela.label() == "widget" && matches!(evento, tauri::WindowEvent::Destroyed) {
                 let app = janela.app_handle();
                 let escondida = app.get_webview_window("main").map(|m| !m.is_visible().unwrap_or(true)).unwrap_or(true);
@@ -374,11 +374,11 @@ fn main() {
         .setup(|app| {
             use tauri::menu::{Menu, MenuItem};
             use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-            let abrir = MenuItem::with_id(app, "abrir", "Abrir o Vindex", true, None::<&str>)?;
-            let sair = MenuItem::with_id(app, "sair", "Sair do Vindex", true, None::<&str>)?;
+            let abrir = MenuItem::with_id(app, "abrir", "Abrir o Vindexial", true, None::<&str>)?;
+            let sair = MenuItem::with_id(app, "sair", "Sair do Vindexial", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&abrir, &sair])?;
             let mut bandeja = TrayIconBuilder::new()
-                .tooltip("Vindex")
+                .tooltip("Vindexial")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, ev| match ev.id.as_ref() {
@@ -400,5 +400,5 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![motor, argumento_inicial, ler_bytes, gravar_bytes, abrir_pasta, abrir_arquivo, abrir_link, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada, widget_alternar, widget_aberto])
         .run(tauri::generate_context!())
-        .expect("não foi possível iniciar o Vindex");
+        .expect("não foi possível iniciar o Vindexial");
 }

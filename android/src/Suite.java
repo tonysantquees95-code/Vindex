@@ -21,28 +21,28 @@ import java.util.Set;
 
 /**
  * Apps da suíte Vetorial Tech: só instala o que vem das páginas de lançamento do GitHub do Toni,
- * assinado com a mesma chave do Vindex e com o SHA-256 igual ao publicado. O resto passa pela verificação normal.
+ * assinado com a mesma chave do Vindexial e com o SHA-256 igual ao publicado. O resto passa pela verificação normal.
  */
 public final class Suite {
     private Suite() { }
 
     static final String DONO = "tonysantquees95-code";
-    /** pacote, nome, repositório (o da Vênus é privado: o link vem do servidor da Vênus, assinado pelo GitHub e válido por poucos minutos) */
+    /** pacote, nome, repositório (o da Valenial AI é privado: o link vem do servidor da Valenial AI, assinado pelo GitHub e válido por poucos minutos) */
     public static final String[][] APPS = {
-        {"tech.vetorial.vindex", "Vindex", "Vindex-"},
-        {"tech.vetorial.vortex", "Vortex", "Vortex"},
-        {"tech.vetorial.velox", "Velox", "Velox-gaming-search"},
+        {"tech.vetorial.vindex", "Vindexial", "Vindex-"},
+        {"tech.vetorial.vortex", "Vortexial", "Vortex"},
+        {"tech.vetorial.velox", "Vixial", "Velox-gaming-search"},
         {"tech.vetorial.voxix", "Voxix", "voxix"},
-        {"tech.vetorial.vyntem", "Vyntem", "Vyntem"},
+        {"tech.vetorial.vyntem", "Vyntenial", "Vyntem"},
         {"tech.vetorial.drive", "Vetorial Drive", "Vetorial-Drive"},
         {"tech.vetorial.vexperyon", "Vexperyon", "vexperyon"},
-        {"com.tonimarques.sextafeira", "Vênus", "Venus-core"},
+        {"com.tonimarques.sextafeira", "Valenial AI", "Venus-core"},
     };
     static final String PACOTE_VENUS = "com.tonimarques.sextafeira";
 
     /**
-     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Vênus). Aqui ficam os SHA-256 dos
-     * certificados do Vortex, do Velox, do Voxix, do Vyntem, do Vetorial Drive e do Vexperyon, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
+     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Valenial AI). Aqui ficam os SHA-256 dos
+     * certificados do Vortexial, do Vixial, do Voxix, do Vyntenial, do Vetorial Drive e do Vexperyon, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
      * (o Android só aceita atualizar por cima com a mesma chave).
      */
     static final String[][] CERTIFICADOS_DA_SUITE = {
@@ -146,7 +146,7 @@ public final class Suite {
         return Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
     }
 
-    /** Confere o APK baixado: é o pacote esperado e a assinatura é a mesma do Vindex. Devolve o motivo da recusa, ou null se está tudo certo. */
+    /** Confere o APK baixado: é o pacote esperado e a assinatura é a mesma do Vindexial. Devolve o motivo da recusa, ou null se está tudo certo. */
     public static String conferir(Context ctx, File apk, String pacote) {
         PackageManager pm = ctx.getPackageManager();
         PackageInfo novo = pm.getPackageArchiveInfo(apk.getPath(), bandeiraDeAssinatura());
@@ -177,7 +177,7 @@ public final class Suite {
     }
 
     /**
-     * Instala pela sessão do instalador. Em atualização de um app que o próprio Vindex instalou antes (Android 12 ou mais novo)
+     * Instala pela sessão do instalador. Em atualização de um app que o próprio Vindexial instalou antes (Android 12 ou mais novo)
      * o Android não pede confirmação; na primeira instalação sempre pede um toque.
      */
     public static void instalar(Context ctx, File apk, String pacote, String acao) throws Exception {

@@ -1,6 +1,6 @@
 {
-  "name": "Vindex PDF",
-  "short_name": "Vindex PDF",
+  "name": "Vindexial PDF",
+  "short_name": "Vindexial PDF",
   "description": "Juntar, dividir, comprimir e converter PDF, sem enviar seus arquivos.",
   "start_url": "./",
   "scope": "./",

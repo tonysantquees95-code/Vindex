@@ -10,7 +10,7 @@ type Fase = "tour" | "permissoes" | "termos";
 
 /** Primeira abertura: conhecer as funções, entender as permissões e aceitar os termos. */
 export function Apresentacao({ aoConcluir }: { aoConcluir: (soTermos: boolean) => void }) {
-  // quem já usava o Vindex e só precisa aceitar termos novos não passa pela apresentação de novo
+  // quem já usava o Vindexial e só precisa aceitar termos novos não passa pela apresentação de novo
   const [soTermos] = useState(() => tourVisto());
   const [fase, setFase] = useState<Fase>(soTermos ? "termos" : "tour");
   return (
@@ -56,13 +56,13 @@ function Permissoes({ aoVoltar, aoContinuar }: { aoVoltar: () => void; aoContinu
   const android = motor.plataforma === "android";
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div><h1 className="text-2xl font-extrabold">Permissões</h1><p className="mt-1 text-sm text-suave">O Vindex só pede o que precisa. Veja o que é usado e por quê:</p></div>
+      <div><h1 className="text-2xl font-extrabold">Permissões</h1><p className="mt-1 text-sm text-suave">O Vindexial só pede o que precisa. Veja o que é usado e por quê:</p></div>
       <div className="rolagem min-h-0 flex-1 space-y-3 overflow-y-auto">
         {android && (lista ? <ListaDePermissoes lista={lista} pedir={(id) => void pedir(id)} /> : <p className="text-sm text-suave">Conferindo…</p>)}
         {!android && (
           <>
-            <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="pasta" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Seus arquivos</b><p className="mt-1 text-sm text-suave">No Windows o Vindex lê e organiza as pastas que você usa (Downloads, Documentos…). Ele só move ou apaga o que você confirma ou o que uma regra sua mandar.</p></div>
-            <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="ajustes" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Administrador <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Algumas otimizações de disco (como o TRIM) só funcionam se o Vindex for aberto como administrador. Sem isso o resto funciona normalmente.</p></div>
+            <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="pasta" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Seus arquivos</b><p className="mt-1 text-sm text-suave">No Windows o Vindexial lê e organiza as pastas que você usa (Downloads, Documentos…). Ele só move ou apaga o que você confirma ou o que uma regra sua mandar.</p></div>
+            <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="ajustes" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Administrador <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Algumas otimizações de disco (como o TRIM) só funcionam se o Vindexial for aberto como administrador. Sem isso o resto funciona normalmente.</p></div>
             <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="rede" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Internet</b><p className="mt-1 text-sm text-suave">Para entrar na sua conta, procurar atualizações e guardar o Cofre cifrado na nuvem. Seus arquivos não são enviados.</p></div>
           </>
         )}
@@ -86,7 +86,7 @@ export function Termos({ aoAceitar, aoVoltar, aoFechar }: { aoAceitar?: () => vo
       </div>
       {aoAceitar ? (
         <>
-          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5 accent-neon" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso do Vindex.</label>
+          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5 accent-neon" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso do Vindexial.</label>
           <div className="flex gap-3">
             {aoVoltar && <button onClick={aoVoltar} className="rounded-xl border border-borda px-5 py-3">‹ Voltar</button>}
             <button disabled={!ok} onClick={aoAceitar} className="flex-1 rounded-xl bg-neon py-3 font-extrabold text-fundo disabled:opacity-40">Aceitar e continuar</button>

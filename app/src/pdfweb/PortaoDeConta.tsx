@@ -21,7 +21,7 @@ function Janela({ titulo, children, aoFechar }: { titulo: string; children: Reac
 
 /**
  * Devolve `liberar()`: chame antes de entregar o arquivo. Se a pessoa não tem login, abre a janela do Vetorial ID;
- * se acabaram os 10 downloads do dia, mostra o convite do Vindex. Só resolve `true` quando o download pode sair.
+ * se acabaram os 10 downloads do dia, mostra o convite do Vindexial. Só resolve `true` quando o download pode sair.
  */
 export function usePortao(aoSituacao: (s: Situacao) => void): { liberar: () => Promise<boolean>; janela: ReactNode } {
   const [aberto, setAberto] = useState<Aberto | null>(null);
@@ -59,7 +59,7 @@ export function usePortao(aoSituacao: (s: Situacao) => void): { liberar: () => P
   if (aberto?.tipo === "entrar") janela = (
     <Janela titulo="Entre para baixar" aoFechar={() => aberto.fecha(false)}>
       <h2 className="text-xl font-extrabold">Quase lá! Seu arquivo está pronto.</h2>
-      <p className="mt-2 text-sm text-suave">Entre com o seu <b>Vetorial ID</b> ou crie um agora, é grátis e leva um minuto. Assim a gente sabe quem usa o Vindex PDF e continua melhorando.</p>
+      <p className="mt-2 text-sm text-suave">Entre com o seu <b>Vetorial ID</b> ou crie um agora, é grátis e leva um minuto. Assim a gente sabe quem usa o Vindexial PDF e continua melhorando.</p>
       <ul className="mt-3 space-y-1 text-sm text-suave">
         <li>✓ Até <b className="text-texto">10 downloads por dia</b>, de graça</li>
         <li>✓ Seus arquivos continuam só no seu aparelho</li>
@@ -74,9 +74,9 @@ export function usePortao(aoSituacao: (s: Situacao) => void): { liberar: () => P
   if (aberto?.tipo === "limite") janela = (
     <Janela titulo="Downloads de hoje" aoFechar={() => aberto.fecha(false)}>
       <h2 className="text-xl font-extrabold">Você usou os {aberto.situacao?.limite ?? 10} downloads de hoje</h2>
-      <p className="mt-2 text-sm text-suave">Eles voltam amanhã. Se você usa o Vindex PDF no dia a dia, o <b>Vindex</b> tem tudo isso dentro do app, sem limite, e mais ferramentas para o seu celular e computador.</p>
+      <p className="mt-2 text-sm text-suave">Eles voltam amanhã. Se você usa o Vindexial PDF no dia a dia, o <b>Vindexial</b> tem tudo isso dentro do app, sem limite, e mais ferramentas para o seu celular e computador.</p>
       <div className="mt-4 grid gap-2">
-        <a href={`${SITE}/vindex`} className="btn-primario inline-flex min-h-11 items-center justify-center rounded-[var(--raio-botao,0.75rem)] bg-neon/90 px-4 text-sm font-medium text-fundo hover:bg-neon">Conhecer o Vindex</a>
+        <a href={`${SITE}/vindex`} className="btn-primario inline-flex min-h-11 items-center justify-center rounded-[var(--raio-botao,0.75rem)] bg-neon/90 px-4 text-sm font-medium text-fundo hover:bg-neon">Conhecer o Vindexial</a>
         <Botao onClick={() => aberto.fecha(false)}>Fechar</Botao>
       </div>
     </Janela>

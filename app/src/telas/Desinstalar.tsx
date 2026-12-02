@@ -26,7 +26,7 @@ export function Desinstalar() {
     catch (e) { setErro(e instanceof Error ? e.message : typeof e === "string" ? e : "Não consegui listar agora."); setLista([]); }
   }, [motor]);
   useEffect(() => { void carregar(); }, [carregar]);
-  // no Android a confirmação é do sistema: ao voltar para o Vindex a lista se atualiza sozinha
+  // no Android a confirmação é do sistema: ao voltar para o Vindexial a lista se atualiza sozinha
   useEffect(() => {
     if (!android) return;
     const ver = () => { if (document.visibilityState === "visible") void carregar(); };
@@ -82,7 +82,7 @@ export function Desinstalar() {
         <p className="mb-3 text-sm text-suave">
           {android
             ? "Escolha o app e toque em Desinstalar. O Android pede uma confirmação e o app sai na hora. Apps do sistema não aparecem aqui."
-            : "Escolha o programa e toque em Desinstalar. O Vindex abre o desinstalador do próprio programa e, quando ele termina, procura as sobras (pastas e configurações) para você apagar com um clique."}
+            : "Escolha o programa e toque em Desinstalar. O Vindexial abre o desinstalador do próprio programa e, quando ele termina, procura as sobras (pastas e configurações) para você apagar com um clique."}
         </p>
         {erro && <Aviso tom="erro">{erro}</Aviso>}
         {msg && <Aviso tom="ok">{msg}</Aviso>}

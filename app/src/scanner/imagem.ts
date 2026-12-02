@@ -1,4 +1,4 @@
-// VindexScanner: lógica pura (sem tela), testada em teste/scanner.test.mjs. Tudo roda no aparelho.
+// VindexialScanner: lógica pura (sem tela), testada em teste/scanner.test.mjs. Tudo roda no aparelho.
 export type Filtro = "original" | "documento" | "cinza" | "quadro";
 export const FILTROS: { id: Filtro; nome: string; texto: string }[] = [
   { id: "original", nome: "Colorido", texto: "A foto como saiu." },

@@ -48,7 +48,7 @@ function EmAndamento({ texto, aoCancelar }: { texto: string; aoCancelar?: () => 
 
 const CAMPO = "min-h-11 w-full rounded-xl border border-borda bg-fundo px-3 text-base text-texto outline-none focus:border-neon";
 
-/** VindexScanner: fotografe ou importe páginas, escolha o visual e gere um PDF. Tudo no aparelho. */
+/** VindexialScanner: fotografe ou importe páginas, escolha o visual e gere um PDF. Tudo no aparelho. */
 export function Scanner({ saida }: { saida: SaidaPdf }) {
   const [paginas, setPaginas] = useState<Pagina[]>([]);
   const [filtro, setFiltro] = useState<Filtro>("documento");
@@ -207,7 +207,7 @@ export function Scanner({ saida }: { saida: SaidaPdf }) {
       <Cartao>
         <div className="flex items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-neon/15 text-neon"><Icone nome="camera" tam={24} /></span>
-          <div><h2 className="text-lg font-extrabold">VindexScanner</h2><p className="text-sm text-suave">Fotografe um papel e receba um PDF limpo. Nada sai do seu aparelho.</p></div>
+          <div><h2 className="text-lg font-extrabold">VindexialScanner</h2><p className="text-sm text-suave">Fotografe um papel e receba um PDF limpo. Nada sai do seu aparelho.</p></div>
         </div>
         <div className="mt-4"><Opcoes valor={modo} opcoes={MODOS} rotulo="O que escanear" aoMudar={(m) => { const p = predefinicao(m); setModo(m); setPronto(null); setPaginas((a) => (m === "cartao" ? a.slice(0, 2) : a)); setFiltro(p.filtro); setRecortar(p.recortar); setFormato(p.formato); setPesquisavel(p.pesquisavel); setNome(nomeDoModo(m)); setNomeMexido(false); }} />
           {modo === "cartao" && <p className="mt-2 text-xs text-suave">Fotografe a frente e depois o verso (2 fotos). As duas saem numa folha A4, no tamanho real do cartão, prontas para imprimir.</p>}

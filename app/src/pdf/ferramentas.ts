@@ -1,4 +1,4 @@
-// As ferramentas do Vindex PDF: cada uma diz o que pede (arquivos e opções) e o que faz. A tela (Ferramentas.tsx) é montada a partir daqui,
+// As ferramentas do Vindexial PDF: cada uma diz o que pede (arquivos e opções) e o que faz. A tela (Ferramentas.tsx) é montada a partir daqui,
 // então ferramenta nova = uma entrada nesta lista. Tudo roda no aparelho.
 import JSZip from "jszip";
 import type { NomeIcone } from "../icones";

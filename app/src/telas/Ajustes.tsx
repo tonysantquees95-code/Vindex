@@ -13,8 +13,8 @@ import { PerguntaPrincipal } from "./Principal";
 import { NOVIDADES, novasDesde } from "../novidades";
 import { ListaDePermissoes, usePermissoes } from "./Permissoes";
 
-/** O visual de sempre do Vindex, mostrado como a primeira opção entre os temas. */
-const ORIGINAL = { id: TEMA_ORIGINAL, nome: "Original", ideia: "O visual de sempre do Vindex", fundo: "#000000", painel: "#0a0d14", destaque: "#22d3ee", secundaria: "#e879f9" };
+/** O visual de sempre do Vindexial, mostrado como a primeira opção entre os temas. */
+const ORIGINAL = { id: TEMA_ORIGINAL, nome: "Original", ideia: "O visual de sempre do Vindexial", fundo: "#000000", painel: "#0a0d14", destaque: "#22d3ee", secundaria: "#e879f9" };
 
 const Chave = ({ ligado, aoMudar, rotulo, detalhe }: { ligado: boolean; aoMudar: (v: boolean) => void; rotulo: string; detalhe: string }) => (
   <div className="flex items-center gap-3">
@@ -23,7 +23,7 @@ const Chave = ({ ligado, aoMudar, rotulo, detalhe }: { ligado: boolean; aoMudar:
   </div>
 );
 
-/** Ajustes do Vindex, no mesmo espírito dos da Vênus: aparência, atualizações, permissões. */
+/** Ajustes do Vindexial, no mesmo espírito dos da Valenial AI: aparência, atualizações, permissões. */
 export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao) => Promise<void>; nova: InfoVersao | null }) {
   const motor = useMotor();
   const [a, definir] = useAjustes();
@@ -54,7 +54,7 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
           <button key={id} role="tab" aria-selected={parte === id} onClick={() => trocar(id)} className={`min-h-10 rounded-full px-5 text-sm transition ${parte === id ? "bg-neon/15 text-neon" : "border border-borda text-suave"}`}>{r}</button>
         ))}
       </div>
-      {parte === "personalizar" && <Cartao titulo="Personalizar o Vindex" acao={<button type="button" onClick={() => definir({ tema: TEMA_ORIGINAL, destaqueDoTema: false, cor: AJUSTES_PADRAO.cor, corPersonalizada: AJUSTES_PADRAO.corPersonalizada, formato: AJUSTES_PADRAO.formato, estilo: AJUSTES_PADRAO.estilo, icones: AJUSTES_PADRAO.icones })} className="min-h-9 rounded-lg px-2 text-xs text-suave hover:text-texto">Restaurar padrão</button>}>
+      {parte === "personalizar" && <Cartao titulo="Personalizar o Vindexial" acao={<button type="button" onClick={() => definir({ tema: TEMA_ORIGINAL, destaqueDoTema: false, cor: AJUSTES_PADRAO.cor, corPersonalizada: AJUSTES_PADRAO.corPersonalizada, formato: AJUSTES_PADRAO.formato, estilo: AJUSTES_PADRAO.estilo, icones: AJUSTES_PADRAO.icones })} className="min-h-9 rounded-lg px-2 text-xs text-suave hover:text-texto">Restaurar padrão</button>}>
         <Previa />
 
         <Secao titulo="Temas prontos" dica="Trocam o app inteiro: fundo, cartões, textos e cores. Botões e ícones continuam do seu jeito.">
@@ -139,7 +139,7 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
       {sobre === "termos" && <Termos aoFechar={() => setSobre("")} />}
       {sobre === "feedback" && <FeedbackDoApp aoFechar={() => setSobre("")} />}
       {sobre === "novidades" && <Novidades itens={novasDesde(0, NOVIDADES)} aoFechar={() => setSobre("")} />}
-      <Cartao titulo="Sobre o Vindex">
+      <Cartao titulo="Sobre o Vindexial">
         <div className="flex flex-wrap gap-2">
           <Botao onClick={() => setSobre("tour")}>Rever a apresentação</Botao>
           <Botao onClick={() => setSobre("termos")}>Termos de uso</Botao>
@@ -163,14 +163,14 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
       </Cartao>
 
       {motor.principal && <Cartao titulo="Gerenciador principal">
-        <p className="mb-3 text-sm text-suave">Escolha se o Vindex abre os downloads e as pastas que outros apps pedirem.</p>
-        <Botao onClick={() => setPrincipal(true)}>Usar o Vindex como principal</Botao>
+        <p className="mb-3 text-sm text-suave">Escolha se o Vindexial abre os downloads e as pastas que outros apps pedirem.</p>
+        <Botao onClick={() => setPrincipal(true)}>Usar o Vindexial como principal</Botao>
         {principal && <PerguntaPrincipal aoFechar={() => setPrincipal(false)} />}
       </Cartao>}
 
       <Cartao titulo="Organização">
         <Chave ligado={a.autoOrganizar} aoMudar={(v) => definir({ autoOrganizar: v })} rotulo="Organizar pastas sozinho" detalhe="Arruma por categoria as pastas escolhidas (Downloads e Documentos de início) a cada 6 horas. Você pode desfazer na hora." />
-        {motor.recursos.extrair && <Chave ligado={a.autoExtrair} aoMudar={(v) => definir({ autoExtrair: v })} rotulo="Extrair direto ao tocar" detalhe="Ao tocar num arquivo compactado (ZIP, 7z, RAR…) no Explorar, o Vindex já extrai para uma pasta com o nome dele. Desligado, ele mostra o conteúdo e pergunta." />}
+        {motor.recursos.extrair && <Chave ligado={a.autoExtrair} aoMudar={(v) => definir({ autoExtrair: v })} rotulo="Extrair direto ao tocar" detalhe="Ao tocar num arquivo compactado (ZIP, 7z, RAR…) no Explorar, o Vindexial já extrai para uma pasta com o nome dele. Desligado, ele mostra o conteúdo e pergunta." />}
       </Cartao>
 
       {motor.recursos.permissoes && (

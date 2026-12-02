@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// Vindex PDF na web (e também o que o app Vindex PDF empacota). PDF_BASE = onde fica publicado ("/pdf/" no site; "./" dentro dos apps).
+// Vindexial PDF na web (e também o que o app Vindexial PDF empacota). PDF_BASE = onde fica publicado ("/pdf/" no site; "./" dentro dos apps).
 export default defineConfig({
   base: process.env.PDF_BASE ?? "/pdf/",
   plugins: [react(), tailwindcss()],

@@ -27,7 +27,7 @@ export function VerPptx(p: PropsVisualizador) {
   const papel = p.noite ? "bg-painel text-texto" : "bg-white text-neutral-900";
   return (
     <div className="rolagem min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
-      <p className="mx-auto max-w-2xl text-xs text-suave">{p.editando ? "Toque num texto para corrigir. " : ""}O Vindex mostra o texto de cada slide; o desenho e o layout originais ficam guardados no arquivo e continuam iguais.</p>
+      <p className="mx-auto max-w-2xl text-xs text-suave">{p.editando ? "Toque num texto para corrigir. " : ""}O Vindexial mostra o texto de cada slide; o desenho e o layout originais ficam guardados no arquivo e continuam iguais.</p>
       {apres.slides.map((s, i) => (
         <section key={s.caminho} aria-label={`Slide ${s.numero}`} className={`mx-auto w-full max-w-2xl rounded-2xl border border-borda p-4 ${papel}`}>
           <div className="mb-2 flex items-center justify-between text-xs opacity-60"><span>Slide {s.numero} de {apres.slides.length}</span>{s.imagens > 0 && <span>{s.imagens} {s.imagens === 1 ? "imagem" : "imagens"}</span>}</div>

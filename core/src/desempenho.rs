@@ -32,7 +32,7 @@ pub(crate) fn powershell(script: &str) -> Result<String, String> {
 pub fn traduzir_erro(texto: &str) -> String {
     let t = texto.to_lowercase();
     if ["administrador", "administrator", "acesso negado", "access is denied", "access denied", "categoryinfo : permis", "elevad", "privilég", "privileg"].iter().any(|p| t.contains(p)) {
-        "O Windows pediu permissão de administrador. Feche o Vindex e abra de novo com botão direito → Executar como administrador.".into()
+        "O Windows pediu permissão de administrador. Feche o Vindexial e abra de novo com botão direito → Executar como administrador.".into()
     } else {
         let limpo: String = texto.trim().chars().take(300).collect();
         if limpo.is_empty() { "O Windows não respondeu.".into() } else { limpo }
@@ -67,7 +67,7 @@ pub struct ItemInicio {
     /// "alto" | "medio" | "baixo" | "nao_medido"
     pub impacto: String,
     pub atraso_ms: Option<u64>,
-    /// segurança, drivers e itens do próprio Windows: o Vindex não sugere desligar
+    /// segurança, drivers e itens do próprio Windows: o Vindexial não sugere desligar
     pub protegido: bool,
 }
 
@@ -114,7 +114,7 @@ pub fn exe_de(comando: &str) -> String {
     sem_ext.to_lowercase()
 }
 
-/// Itens que o Vindex nunca sugere desligar: antivírus/segurança, drivers de áudio/vídeo/toque e coisas do Windows.
+/// Itens que o Vindexial nunca sugere desligar: antivírus/segurança, drivers de áudio/vídeo/toque e coisas do Windows.
 pub fn protegido(nome: &str, comando: &str) -> bool {
     let t = format!("{} {}", nome, comando).to_lowercase();
     ["defender", "security", "antivirus", "antivírus", "kaspersky", "avast", "avg", "bitdefender", "norton", "mcafee", "windows\\system32", "windows\\syswow64", "realtek", "nahimic", "synaptics", "touchpad", "elan", "intel(r)", "igfx", "nvidia", "radeon", "amd", "wacom", "ctfmon", "securityhealth", "onedrive"]

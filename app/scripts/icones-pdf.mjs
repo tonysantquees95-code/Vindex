@@ -1,4 +1,4 @@
-// Gera os ícones do Vindex PDF (documento com o V) em PNG, a partir do desenho do logo. Uso: node scripts/icones-pdf.mjs
+// Gera os ícones do Vindexial PDF (documento com o V) em PNG, a partir do desenho do logo. Uso: node scripts/icones-pdf.mjs
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 

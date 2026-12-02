@@ -19,7 +19,7 @@ const COLECOES: { id: string; rotulo: string; icone: NomeIcone }[] = [
   { id: "documentos", rotulo: "Documentos", icone: "documentos" },
   { id: "instaladores", rotulo: "Aplicativos e instaladores", icone: "instaladores" },
   { id: "compactados", rotulo: "Compactados", icone: "compactados" },
-  { id: "quarentena", rotulo: "Quarentena (lixeira do Vindex)", icone: "arquivos" }
+  { id: "quarentena", rotulo: "Quarentena (lixeira do Vindexial)", icone: "arquivos" }
 ];
 const QUARENTENA = "Vindex-Quarentena";
 type Vista = { tipo: "inicio" } | { tipo: "pasta"; caminho: string } | { tipo: "colecao"; id: string; rotulo: string } | { tipo: "busca"; caminho: string; texto: string };
@@ -78,7 +78,7 @@ export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
   const abrir = (i: ItemDePasta) => {
     if (i.pasta) { setBusca(""); setVista({ tipo: "pasta", caminho: i.caminho }); return; }
     if (motor.recursos.extrair && ehCompactado(i.nome)) { setPainel({ tipo: "abrir", caminho: i.caminho, direto: ajustes.autoExtrair }); return; }
-    // PDF, Word, Excel, PowerPoint, CSV e texto abrem no leitor do próprio Vindex
+    // PDF, Word, Excel, PowerPoint, CSV e texto abrem no leitor do próprio Vindexial
     if (aoAbrirDocumento && motor.documentos && leitorAbre(i.nome)) { aoAbrirDocumento({ caminho: i.caminho, nome: i.nome, externo: false, galeria: ehImagem(i.nome) ? itens.filter((x) => !x.pasta && ehImagem(x.nome)).slice(0, 200).map((x) => ({ caminho: x.caminho, nome: x.nome, bytes: x.bytes })) : undefined }); return; }
     if (motor.recursos.abrirArquivos) void motor.abrirArquivo(i.caminho).catch((e) => setErro(texto(e)));
     else setMsg("Esta versão não abre arquivos.");
@@ -117,7 +117,7 @@ export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
     try {
       const r = await motor.paraLixeira(lista);
       setDesfazer(r.movidos);
-      setMsg(`${r.movidos.length} item(ns) na lixeira do Vindex (pasta “${QUARENTENA}”, em Coleções › Quarentena). Dá para desfazer.${r.falhas.length ? ` ${r.falhas.length} falharam.` : ""}`);
+      setMsg(`${r.movidos.length} item(ns) na lixeira do Vindexial (pasta “${QUARENTENA}”, em Coleções › Quarentena). Dá para desfazer.${r.falhas.length ? ` ${r.falhas.length} falharam.` : ""}`);
       void carregar(vista);
     } catch (e) { setErro(texto(e)); }
   }

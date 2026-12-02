@@ -60,7 +60,7 @@ function DescompactarWindows({ inicio, aoUsarInicio }: { inicio: InicioPeloMenu 
     setAberto({ caminho: inicio.arquivo, direto: inicio.modo === "aqui" });
   }, [inicio, aoUsarInicio]);
 
-  if (!motor.recursos.extrair) return <Cartao titulo="Descompactar"><p className="text-sm text-suave">A descompactação está disponível no Vindex para Windows.</p></Cartao>;
+  if (!motor.recursos.extrair) return <Cartao titulo="Descompactar"><p className="text-sm text-suave">A descompactação está disponível no Vindexial para Windows.</p></Cartao>;
 
   async function escolherParaAbrir() {
     setErro("");
@@ -80,7 +80,7 @@ function DescompactarWindows({ inicio, aoUsarInicio }: { inicio: InicioPeloMenu 
       {aberto && <PainelCompactado key={aberto.caminho + String(aberto.direto)} caminho={aberto.caminho} direto={aberto.direto} aoFechar={() => setAberto(null)} />}
       {paraCompactar && <PainelCompactar key={paraCompactar.join("|")} caminhos={paraCompactar} aoFechar={() => setParaCompactar(null)} />}
       <Cartao titulo="Descompactar">
-        <p className="mb-2 text-xs text-suave">Funciona com ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2 e XZ, inclusive com senha. Dica: clique com o botão direito no arquivo e escolha “Extrair com o Vindex…”.</p>
+        <p className="mb-2 text-xs text-suave">Funciona com ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2 e XZ, inclusive com senha. Dica: clique com o botão direito no arquivo e escolha “Extrair com o Vindexial…”.</p>
         <Botao variante="primario" onClick={() => void escolherParaAbrir()}>Escolher arquivo…</Botao>
       </Cartao>
       {motor.compactar && (

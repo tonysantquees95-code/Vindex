@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
-/** Registra o plugin do Vindex e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
+/** Registra o plugin do Vindexial e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
 public class MainActivity extends BridgeActivity {
     private static final int FUNDO = Color.parseColor("#070B14");
     static final String PREFERENCIA_VISUAL = "vindex_visual";
@@ -27,7 +27,7 @@ public class MainActivity extends BridgeActivity {
         View raiz = tela.findViewById(android.R.id.content);
         if (raiz != null) raiz.setBackgroundColor(cor);
     }
-    /** Pasta que outro app (o Vortex) pediu para abrir; o plugin entrega uma vez e limpa. */
+    /** Pasta que outro app (o Vortexial) pediu para abrir; o plugin entrega uma vez e limpa. */
     static volatile String pastaPedida = null;
 
     private static void lerPedido(Intent i) {

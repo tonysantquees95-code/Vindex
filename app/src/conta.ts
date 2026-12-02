@@ -1,4 +1,4 @@
-// Vetorial ID: login único (o mesmo da Vênus), licença e limite de aparelhos vêm do servidor.
+// Vetorial ID: login único (o mesmo da Valenial AI), licença e limite de aparelhos vêm do servidor.
 export const SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev";
 
 export interface Licenca { acesso: boolean; apps?: { vindex?: boolean; vortex?: boolean; vyntem?: boolean }; pacote?: string; fimDoTeste?: number; renovar?: boolean; emTeste?: boolean; diasDeTesteRestantes?: number; diasPagosRestantes?: number; plano?: string; selo?: string }
@@ -20,7 +20,7 @@ export function aparelhoLocal(plataforma: string): Aparelho {
     if (guardado?.id) return guardado;
   } catch { /* sem armazenamento */ }
   const id = `vindex-${plataforma}-${Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  const nome = plataforma === "android" ? "Celular (Vindex)" : "Computador (Vindex)";
+  const nome = plataforma === "android" ? "Celular (Vindexial)" : "Computador (Vindexial)";
   const a = { id, nome, plataforma: plataforma === "demonstracao" ? "web" : plataforma };
   try { localStorage.setItem(CHAVE_APARELHO, JSON.stringify(a)); } catch { /* ok */ }
   return a;
@@ -66,7 +66,7 @@ export async function sair(token: string): Promise<void> {
   try { await chamar("POST", "/id/sair", {}, token); } catch { /* já saiu */ }
 }
 
-// ------------------------------------------------------------------ ponte da Vênus
+// ------------------------------------------------------------------ ponte da Valenial AI
 export interface Pedido { id: string; comando: "otimizar" | "diagnostico" }
 export const buscarPedidos = (token: string, plataforma: string) => chamar<{ pedidos: Pedido[] }>("GET", `/vindex/fila?plataforma=${plataforma === "android" ? "android" : "windows"}`, undefined, token).then((r) => r.pedidos);
 export const responderPedido = (token: string, id: string, corpo: { ok: boolean; resumo: string; dados?: unknown }) => chamar("POST", `/vindex/pedidos/${id}/resultado`, corpo, token);

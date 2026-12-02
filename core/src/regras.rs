@@ -20,7 +20,7 @@ pub struct Condicoes {
 pub enum Acao {
     /// move para a pasta (relativa à base ou absoluta)
     Mover { destino: PathBuf },
-    /// envia para a quarentena do Vindex, que se esvazia só quando o usuário quiser
+    /// envia para a quarentena do Vindexial, que se esvazia só quando o usuário quiser
     Quarentena,
 }
 

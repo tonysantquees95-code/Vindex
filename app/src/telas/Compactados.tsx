@@ -189,7 +189,7 @@ export function PainelCompactar({ caminhos, aoFechar, aoCriar }: { caminhos: str
                     <input className={campo} type={verSenha ? "text" : "password"} autoComplete="new-password" value={repetida} onChange={(e) => setRepetida(e.target.value)} placeholder="Repita a senha" aria-label="Repita a senha" />
                     <label className="flex min-h-9 items-center gap-2 text-xs text-suave"><input type="checkbox" className="size-4" checked={verSenha} onChange={(e) => setVerSenha(e.target.checked)} />Mostrar a senha</label>
                     {falta && senha && <p className="text-xs text-aviso">{falta}</p>}
-                    <p className="text-xs text-suave">Guarde a senha: se esquecer, não dá para recuperar. {formato === "zip" ? "O ZIP com senha abre no Vindex, no 7-Zip e no WinRAR; o abridor do próprio Windows não abre. Os nomes dos arquivos continuam visíveis." : "No 7z criado no celular, os nomes dos arquivos continuam visíveis."} Os arquivos originais continuam no lugar, sem senha.</p>
+                    <p className="text-xs text-suave">Guarde a senha: se esquecer, não dá para recuperar. {formato === "zip" ? "O ZIP com senha abre no Vindexial, no 7-Zip e no WinRAR; o abridor do próprio Windows não abre. Os nomes dos arquivos continuam visíveis." : "No 7z criado no celular, os nomes dos arquivos continuam visíveis."} Os arquivos originais continuam no lugar, sem senha.</p>
                   </>
                 )}
               </div>

@@ -38,7 +38,7 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 
-/** Descompactar e compactar dentro do Vindex (como o WinRAR): ZIP, 7z, RAR, TAR, TAR.GZ/BZ2/XZ, GZ, BZ2 e XZ; cria ZIP, 7z e TAR.GZ. */
+/** Descompactar e compactar dentro do Vindexial (como o WinRAR): ZIP, 7z, RAR, TAR, TAR.GZ/BZ2/XZ, GZ, BZ2 e XZ; cria ZIP, 7z e TAR.GZ. */
 public final class Compactador {
     private Compactador() { }
 

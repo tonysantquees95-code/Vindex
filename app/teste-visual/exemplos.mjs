@@ -34,7 +34,7 @@ export async function pdf(paginas = 3) {
   for (let i = 1; i <= paginas; i++) {
     const pg = d.addPage([595, 842]);
     pg.drawText(`Relatório — página ${i}`, { x: 50, y: 780, size: 24, font: f, color: rgb(0.1, 0.1, 0.1) });
-    for (let k = 0; k < 20; k++) pg.drawText("Linha de texto de exemplo para a prévia do leitor de PDF do Vindex.", { x: 50, y: 740 - k * 22, size: 12, font: f });
+    for (let k = 0; k < 20; k++) pg.drawText("Linha de texto de exemplo para a prévia do leitor de PDF do Vindexial.", { x: 50, y: 740 - k * 22, size: 12, font: f });
   }
   return d.save();
 }
@@ -58,7 +58,7 @@ export async function pdfContrato(versao) {
 export const csv = () => new TextEncoder().encode("nome;idade;cidade\nAna;30;Porto Alegre\nBruno;41;Canoas\n");
 export const txt = () => new TextEncoder().encode("Lista de compras\n\n- arroz\n- feijão\n- café\n");
 
-/** Foto de um papel com sombra e linhas de "texto" (retângulos), para o teste do VindexScanner. */
+/** Foto de um papel com sombra e linhas de "texto" (retângulos), para o teste do VindexialScanner. */
 export async function foto(linhas = 14) {
   const { default: sharp } = await import("sharp");
   let r = "";

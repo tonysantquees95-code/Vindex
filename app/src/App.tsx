@@ -77,8 +77,8 @@ export function App() {
   const [sessao, setSessao] = useState<Sessao | null>(sessaoGuardada);
   const [aba, setAba] = useState<IdAba>("painel");
   const [inicio, setInicio] = useState<InicioPeloMenu | null>(null);
-  // aberto pelo menu do botão direito ("Extrair com o Vindex…"): vai direto para Descompactar
-  // documento aberto no leitor do Vindex (toque num PDF/Word/Excel em outro app, duplo clique no Windows, seletor ou Arquivos)
+  // aberto pelo menu do botão direito ("Extrair com o Vindexial…"): vai direto para Descompactar
+  // documento aberto no leitor do Vindexial (toque num PDF/Word/Excel em outro app, duplo clique no Windows, seletor ou Arquivos)
   const [docAberto, setDocAberto] = useState<DocumentoAberto | null>(null);
   useEffect(() => {
     void motor.inicioPeloMenu().then((i) => {
@@ -87,7 +87,7 @@ export function App() {
       else { setInicio(i); setAba("descompactar"); }
     }).catch(() => undefined);
   }, [motor]);
-  // Android: outro app mandou abrir um documento com o Vindex; vale ao abrir e quando o app volta para a frente
+  // Android: outro app mandou abrir um documento com o Vindexial; vale ao abrir e quando o app volta para a frente
   useEffect(() => {
     const pedido = motor.documentos?.pedido;
     if (!pedido) return;
@@ -111,7 +111,7 @@ export function App() {
     }).catch(() => undefined);
     return () => { vivo = false; desligar?.(); };
   }, [motor]);
-  // o Vortex abre o Vindex direto na pasta dos jogos: vale ao abrir e quando o app volta para a frente
+  // o Vortexial abre o Vindexial direto na pasta dos jogos: vale ao abrir e quando o app volta para a frente
   const [pastaPedida, setPastaPedida] = useState<string | null>(null);
   useEffect(() => {
     if (!motor.pastaPedida) return;
@@ -146,11 +146,11 @@ export function App() {
   const arquivosLiberados = !motor.recursos.permissoes || pode("arquivos");
   const instalarLiberado = pode("instalar");
 
-  /** Atualiza o próprio Vindex: no Android baixa o APK e abre a instalação; no Windows abre o download do instalador. */
+  /** Atualiza o próprio Vindexial: no Android baixa o APK e abre a instalação; no Windows abre o download do instalador. */
   const atualizar = useCallback(async (v: InfoVersao) => {
     setAvisoAtualizacao(motor.recursos.atualizaSozinho ? "Baixando a versão nova…" : "");
     try {
-      if (motor.recursos.atualizaSozinho) { await motor.instalarAtualizacao(v.url, v.sha256); setAvisoAtualizacao(motor.plataforma === "android" ? "Pronto: toque em Instalar na tela do Android que abriu." : "Baixando a versão nova: o Vindex vai fechar, atualizar e abrir de novo sozinho."); }
+      if (motor.recursos.atualizaSozinho) { await motor.instalarAtualizacao(v.url, v.sha256); setAvisoAtualizacao(motor.plataforma === "android" ? "Pronto: toque em Instalar na tela do Android que abriu." : "Baixando a versão nova: o Vindexial vai fechar, atualizar e abrir de novo sozinho."); }
       else await motor.abrirLink(`${SERVIDOR}/atualizacao?app=vindex-windows&baixar=1`);
     } catch (e) { setAvisoAtualizacao(e instanceof Error ? e.message : typeof e === "string" ? e : "Não consegui atualizar agora."); }
   }, [motor]);
@@ -176,7 +176,7 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [motor, demo, ajustes.autoAtualizar, instalarLiberado]);
 
-  // Apps da suíte (Vênus, Vortex, Velox, Voxix, Vyntem, Vetorial Drive): atualiza sozinho os que o Vindex instalou, a cada 6 horas.
+  // Apps da suíte (Valenial AI, Vortexial, Vixial, Voxix, Vyntenial, Vetorial Drive): atualiza sozinho os que o Vindexial instalou, a cada 6 horas.
   useEffect(() => {
     if (demo || !motor.recursos.suite || !ajustes.autoAtualizar || !instalarLiberado) return;
     let vivo = true;
@@ -245,7 +245,7 @@ export function App() {
   useEffect(() => { if (estadoTrava && estadoTrava.tipo !== "validar_online") gravarVisto(relogio); }, [estadoTrava?.tipo, relogio]);
   const revalidar = async () => { if (!sessao) return; try { definir({ ...sessao, licenca: await verificar(sessao.token) }); setRelogio(Date.now()); } catch (e) { if (e instanceof ErroConta && e.status === 401) definir(null); } };
 
-  // Ponte da Vênus: enquanto o Vindex está aberto e com licença, busca e executa os pedidos de voz.
+  // Ponte da Valenial AI: enquanto o Vindexial está aberto e com licença, busca e executa os pedidos de voz.
   const liberado = !!sessao?.licenca.acesso && sessao.licenca.apps?.vindex !== false;
   useEffect(() => {
     if (!sessao || !liberado || demo) return;
@@ -258,7 +258,7 @@ export function App() {
           let r: { ok: boolean; resumo: string; dados?: unknown };
           try { r = await executarPedido(motor, p.comando); } catch (e) { r = { ok: false, resumo: e instanceof Error ? e.message : String(e) }; }
           await responderPedido(sessao.token, p.id, r);
-          if (vivo) setUltimoPedido(`Vênus pediu “${p.comando === "otimizar" ? "otimizar" : "diagnóstico"}”: ${r.resumo}`);
+          if (vivo) setUltimoPedido(`Valenial AI pediu “${p.comando === "otimizar" ? "otimizar" : "diagnóstico"}”: ${r.resumo}`);
         }
       } catch (e) {
         if (e instanceof ErroConta && e.status === 401 && vivo) definir(null);
@@ -303,7 +303,7 @@ export function App() {
   const aoTocar = (e: TouchEvent) => { const t = e.touches[0]; inicioToque.current = t && t.clientX < 24 ? t.clientX : null; };
   const aoSoltar = (e: TouchEvent) => { const t = e.changedTouches[0]; const i = inicioToque.current; inicioToque.current = null; if (t && i != null && t.clientX - i > 60) setMenu(true); };
   const doMenu = {
-    nome: "Vindex", sub: "Universal Tools", aba, logo: <LogoVivo tam={42} />,
+    nome: "Vindexial", sub: "Universal Tools", aba, logo: <LogoVivo tam={42} />,
     itens: abas.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: <Icone nome={a.icone} tam={19} /> })),
     grupos: [["Meu aparelho", ["painel", "otimizar", "desempenho", "widgets"]], ["Arquivos", ["arquivos", "pdf", "regras", "descompactar", "apps"]], ["Proteção e conta", ["seguranca", "cofre", "ajustes", "conta"]]] as const,
     atalhos: ([["otimizar", "Otimizar"], ["arquivos", "Arquivos"], ["pdf", "PDF"], ["seguranca", "Segurança"]] as const).flatMap(([id, rotulo]) => abas.filter((a) => a.id === id).map((a) => ({ rotulo, icone: <Icone nome={a.icone} tam={20} />, fazer: () => ir2(a.id) }))),
@@ -325,19 +325,19 @@ export function App() {
             <LogoVivo tam={48} />
             <button onClick={() => setMenu(true)} aria-label="Abrir menu" aria-haspopup="dialog" className="menu-vidro grid h-10 w-12 place-items-center rounded-xl text-texto"><Icone nome="menu" /></button>
           </div>
-          <div className="min-w-0"><div className="text-lg font-semibold leading-tight tracking-wide">Vindex</div><div className="text-[11px] text-suave">Universal Tools</div></div>
+          <div className="min-w-0"><div className="text-lg font-semibold leading-tight tracking-wide">Vindexial</div><div className="text-[11px] text-suave">Universal Tools</div></div>
         </div>
         {sessao ? <button onClick={() => setAba("conta")} aria-label="Minha conta" className="grid size-10 flex-none place-items-center rounded-full bg-neon/15 text-sm font-semibold text-neon">{(sessao.nome || sessao.email || "V").trim().charAt(0).toUpperCase()}</button> : <span />}
       </header>
-      {demo && <div className="mb-3"><Aviso>Modo demonstração: os números são de exemplo. Instale o Vindex no Windows ou no Android para ler o seu aparelho de verdade.</Aviso></div>}
-      {sessao && !liberado && <div className="mb-3"><Aviso tom="erro">{sessao.licenca.acesso ? "O seu plano não inclui o Vindex. Na aba Conta você escolhe o pacote Vênus + Vindex (R$ 70) ou o Completo (R$ 100)." : "A licença do seu Vetorial ID não está ativa. Abra a aba Conta para renovar ou assinar."}</Aviso></div>}
-      {sessao && liberado && sessao.licenca.renovar && <div className="mb-3"><Aviso>Sua licença está perto de vencer. Renove pela Vênus.</Aviso></div>}
+      {demo && <div className="mb-3"><Aviso>Modo demonstração: os números são de exemplo. Instale o Vindexial no Windows ou no Android para ler o seu aparelho de verdade.</Aviso></div>}
+      {sessao && !liberado && <div className="mb-3"><Aviso tom="erro">{sessao.licenca.acesso ? "O seu plano não inclui o Vindexial. Na aba Conta você escolhe o pacote Valenial AI + Vindexial (R$ 70) ou o Completo (R$ 100)." : "A licença do seu Vetorial ID não está ativa. Abra a aba Conta para renovar ou assinar."}</Aviso></div>}
+      {sessao && liberado && sessao.licenca.renovar && <div className="mb-3"><Aviso>Sua licença está perto de vencer. Renove pela Valenial AI.</Aviso></div>}
       {ultimoPedido && <div className="mb-3"><Aviso tom="ok">{ultimoPedido}</Aviso></div>}
       {nova && <AtualizacaoAviso nova={nova} baixarSozinho={baixarAgora === nova.numero || (ajustes.autoAtualizar && (motor.plataforma !== "android" || instalarLiberado))} aoSemSuporte={() => void atualizar(nova)} />}
       {avisoAtualizacao && <div className="mb-3"><Aviso tom="ok">{avisoAtualizacao}</Aviso></div>}
       {alertaApps && <div className="mb-3"><Aviso>{alertaApps}</Aviso></div>}
       {arrumado.length > 0 && (
-        <div className="mb-3"><Aviso tom="ok">O Vindex organizou {arrumado.length} arquivo(s) sozinho.
+        <div className="mb-3"><Aviso tom="ok">O Vindexial organizou {arrumado.length} arquivo(s) sozinho.
           <button className="ml-2 underline" onClick={() => { void motor.desfazer(arrumado).then(() => setArrumado([])); }}>Desfazer</button>
           <button className="ml-3 opacity-70 underline" onClick={() => setArrumado([])}>Ok</button></Aviso></div>
       )}

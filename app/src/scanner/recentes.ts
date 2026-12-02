@@ -1,4 +1,4 @@
-// VindexScanner: a lista de "Recentes" (lógica pura). Os dados ficam no aparelho; aqui só se mexe na lista.
+// VindexialScanner: a lista de "Recentes" (lógica pura). Os dados ficam no aparelho; aqui só se mexe na lista.
 export interface Recente { id: string; nome: string; paginas: number; criado: number; bytes: number; miniatura: string }
 export const LIMITE_RECENTES = 30;
 

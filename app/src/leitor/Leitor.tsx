@@ -24,7 +24,7 @@ const VISUALIZADOR: Record<TipoDoc, ComponentType<PropsVisualizador>> = { pdf: V
 const NOITE = "vindex.leitor.noite";
 const mensagem = (e: unknown, padrao = "Não deu certo.") => (e instanceof Error ? e.message : typeof e === "string" ? e : padrao);
 
-/** Leitor e editor de documentos do Vindex: PDF, Word, Excel, PowerPoint, CSV e texto. Tudo acontece no aparelho. */
+/** Leitor e editor de documentos do Vindexial: PDF, Word, Excel, PowerPoint, CSV e texto. Tudo acontece no aparelho. */
 export default function Leitor({ doc: inicial, aoFechar }: { doc: DocumentoAberto; aoFechar: () => void }) {
   const motor = useMotor();
   const docs = motor.documentos;
@@ -47,9 +47,9 @@ export default function Leitor({ doc: inicial, aoFechar }: { doc: DocumentoAbert
   useEffect(() => {
     let vivo = true;
     setDados(null); setErro(""); acoes.current = null;
-    if (ehFormatoAntigo(doc.nome)) { setErro("Esse é um formato antigo do Office (.doc, .xls, .ppt) e o Vindex ainda não abre. Abra no app original e salve como .docx, .xlsx ou .pptx."); return; }
-    if (!tipo) { setErro("O Vindex ainda não abre esse tipo de arquivo."); return; }
-    if (!docs) { setErro("Esta versão do Vindex não tem o leitor de documentos."); return; }
+    if (ehFormatoAntigo(doc.nome)) { setErro("Esse é um formato antigo do Office (.doc, .xls, .ppt) e o Vindexial ainda não abre. Abra no app original e salve como .docx, .xlsx ou .pptx."); return; }
+    if (!tipo) { setErro("O Vindexial ainda não abre esse tipo de arquivo."); return; }
+    if (!docs) { setErro("Esta versão do Vindexial não tem o leitor de documentos."); return; }
     docs.ler(doc.caminho).then((d) => {
       if (!vivo) return;
       if (d.length > LIMITE_BYTES) setErro(`Esse arquivo tem ${formatarBytes(d.length)}, grande demais para abrir com segurança no aparelho.`);
@@ -215,7 +215,7 @@ export default function Leitor({ doc: inicial, aoFechar }: { doc: DocumentoAbert
             <div><dt className="text-xs text-suave">Nome</dt><dd className="break-all">{doc.nome}</dd></div>
             <div><dt className="text-xs text-suave">Tipo</dt><dd>{tipo ? ROTULO[tipo] : "—"}</dd></div>
             <div><dt className="text-xs text-suave">Tamanho</dt><dd>{dados ? formatarBytes(dados.length) : "—"}</dd></div>
-            <div><dt className="text-xs text-suave">Onde está</dt><dd className="break-all">{doc.externo ? "Veio de outro app. O Vindex trabalha numa cópia temporária e não altera o original." : doc.caminho}</dd></div>
+            <div><dt className="text-xs text-suave">Onde está</dt><dd className="break-all">{doc.externo ? "Veio de outro app. O Vindexial trabalha numa cópia temporária e não altera o original." : doc.caminho}</dd></div>
             <div><dt className="text-xs text-suave">Privacidade</dt><dd>O documento é aberto só neste aparelho. Nada é enviado para a internet.</dd></div>
           </dl>
           <button onClick={() => setJanela(null)} className="mt-4 min-h-11 w-full rounded-xl border border-borda text-sm">Fechar</button>

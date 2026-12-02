@@ -79,7 +79,7 @@ export interface DocumentoAberto {
 }
 /** Leitor de documentos: o mesmo contrato no Windows (Tauri) e no Android. */
 export interface MotorDocumentos {
-  /** arquivo que outro app mandou abrir com o Vindex (Android); entrega uma vez */
+  /** arquivo que outro app mandou abrir com o Vindexial (Android); entrega uma vez */
   pedido?(): Promise<DocumentoAberto | null>;
   /** a pessoa escolhe um documento no seletor do sistema */
   escolher(): Promise<DocumentoAberto | null>;
@@ -177,11 +177,11 @@ export interface Motor {
   inicioPeloMenu(): Promise<InicioPeloMenu | null>;
   /** Só no Android: pinta o fundo das barras do sistema com a cor do tema escolhido. */
   corDasBarras?(fundo: string): Promise<void>;
-  /** Só no Android: pergunta se o Vindex deve ser o gerenciador principal de arquivos. */
+  /** Só no Android: pergunta se o Vindexial deve ser o gerenciador principal de arquivos. */
   principal?: { perguntar(): Promise<boolean>; responder(usar: boolean): Promise<void> };
   /** Leitor e editor de documentos. */
   documentos?: MotorDocumentos;
-  /** Só no Android: pasta que outro app (o Vortex) pediu para abrir; entrega uma vez. */
+  /** Só no Android: pasta que outro app (o Vortexial) pediu para abrir; entrega uma vez. */
   pastaPedida?(): Promise<string | null>;
   abrirPasta(caminho: string): Promise<void>;
   // explorador de arquivos
@@ -237,7 +237,7 @@ export interface Motor {
   programas(): Promise<ProgramaInstalado[]>;
   /** Windows: roda o desinstalador e devolve as sobras. Android: abre a confirmação do sistema (um toque). */
   desinstalarPrograma(id: string, silencioso: boolean): Promise<ResultadoDesinstalar>;
-  /** Windows: apaga as sobras que o Vindex achou para esse programa. */
+  /** Windows: apaga as sobras que o Vindexial achou para esse programa. */
   limparRestos(id: string): Promise<ResultadoRestos>;
   /** Windows: abre a pasta do programa. Android: abre as informações do app no sistema. */
   detalhesPrograma(id: string, local: string): Promise<void>;

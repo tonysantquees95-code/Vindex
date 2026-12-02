@@ -3,7 +3,7 @@
 html { background: #05070d; }
 body { background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--color-neon) 14%, transparent), transparent), #05070d; min-height: 100dvh; }
 
-/* visual claro do site: o mesmo da página inicial da Vênus (ametista na marca, âmbar na ação) */
+/* visual claro do site: o mesmo da página inicial da Valenial AI (ametista na marca, âmbar na ação) */
 html[data-visual="site"] { --color-fundo: #fbf9fe; --color-painel: #ffffff; --color-borda: #e4deef; --color-texto: #1c1330; --color-suave: #564b70; --color-neon: #6d3fd1; --color-magenta: #8a4fe0; --color-ok: #0f7a55; --color-aviso: #8a5200; --color-erro: #b42335; --color-campo: #d9d0ea; --color-white: #1c1330; background: #fbf9fe; color-scheme: light; }
 html[data-visual="site"] body { background: radial-gradient(1200px 600px at 50% -10%, #6d3fd11f, transparent), #fbf9fe; color: #1c1330; }
 html[data-visual="site"] .casca .cartao { background: #ffffffe6; border-color: #e4deef; box-shadow: 0 10px 28px #6d3fd114; }

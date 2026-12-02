@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { Dialogo } from "./leitor/Dialogo";
 import { Icone } from "./icones";
 
-/** Caixinha de escolha no visual do Vindex, chamada de qualquer lugar. Devolve a posição escolhida, ou null se a pessoa fechar. */
+/** Caixinha de escolha no visual do Vindexial, chamada de qualquer lugar. Devolve a posição escolhida, ou null se a pessoa fechar. */
 export function escolherNaLista(titulo: string, opcoes: string[]): Promise<number | null> {
   return new Promise((resolver) => {
     const casa = document.body.appendChild(document.createElement("div"));

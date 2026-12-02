@@ -1,4 +1,4 @@
-// VindexScanner: desenho no navegador (canvas). A lógica dos pixels fica em imagem.ts.
+// VindexialScanner: desenho no navegador (canvas). A lógica dos pixels fica em imagem.ts.
 import { CANTOS_INTEIRA, acharPapel, aposGiro, aplicarFiltro, caber, corrigirPerspectiva, encaixarA4, tamanhoDoQuad, type Cantos, type Filtro } from "./imagem.ts";
 
 /** Deixa a tela respirar entre dois passos pesados (senão ela congela e parece travada). */

@@ -31,6 +31,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-02 | Nome visível passou de Vindex para Vindexial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 02/12/2026 | Ferramentas de PDF no site (`/pdf/`) com modo claro/escuro (botão ☀/☾, mesma escolha do vetorial.tech, chave `vt-tema`); o app instalado não muda | `app/src/pdfweb/main.tsx`, `web.css` |
 | 29/11/2026 | Vexperyon entrou na suíte do Vindex no Android (reconhecimento, assinatura oficial e atualização) | `android/src/Suite.java`, `app/src/suiteServidor.ts` |
 | 29/11/2026 | Menu trocado pelo padrão da suíte (modelo: Painel Dev, `barra.css`): grupos, Ir para, item encaixado no trilho de atalhos | menu |

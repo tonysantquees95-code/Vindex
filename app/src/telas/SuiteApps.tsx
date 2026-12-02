@@ -7,7 +7,7 @@ import { Aviso, Botao, Cartao } from "../ui";
 
 const ROTULO = { instalar: "Instalar", atualizar: "Atualizar", "em-dia": "Em dia", "sem-versao": "Sem versão publicada" } as const;
 
-/** Atualiza sozinho os apps da suíte que o próprio Vindex instalou (o Android não pede confirmação nesses). Devolve os nomes atualizados. */
+/** Atualiza sozinho os apps da suíte que o próprio Vindexial instalou (o Android não pede confirmação nesses). Devolve os nomes atualizados. */
 export async function atualizarSuiteAuto(motor: Motor): Promise<string[]> {
   const feitos: string[] = [];
   const lista = await motor.appsDaSuite();
@@ -39,7 +39,7 @@ export function SuiteApps() {
   useEffect(() => { void carregar(); }, [carregar]);
 
   async function instalarUm(a: AppSuite): Promise<boolean> {
-    // o link da Vênus vale poucos minutos: pede de novo na hora de baixar
+    // o link da Valenial AI vale poucos minutos: pede de novo na hora de baixar
     const v = (await versaoDaSuite(a.pacote, a.repo.split("/")[1] ?? "").catch(() => null)) ?? publicadas[a.pacote];
     if (!v) return false;
     await motor.instalarDaSuite(a.pacote, v.url, v.sha256);
@@ -67,7 +67,7 @@ export function SuiteApps() {
 
   return (
     <Cartao titulo="Apps da Vetorial Tech">
-      <p className="mb-3 text-sm text-suave">O Vindex baixa só das páginas oficiais da Vetorial Tech e só instala se o pacote, a assinatura e o código de conferência (SHA-256) baterem. Depois da primeira instalação por aqui, as atualizações não pedem confirmação (Android 12 ou mais novo) e acontecem sozinhas quando “Atualizar sozinho” está ligado. Qualquer outro APK segue a verificação normal.</p>
+      <p className="mb-3 text-sm text-suave">O Vindexial baixa só das páginas oficiais da Vetorial Tech e só instala se o pacote, a assinatura e o código de conferência (SHA-256) baterem. Depois da primeira instalação por aqui, as atualizações não pedem confirmação (Android 12 ou mais novo) e acontecem sozinhas quando “Atualizar sozinho” está ligado. Qualquer outro APK segue a verificação normal.</p>
       {erro && <Aviso tom="erro">{erro}</Aviso>}
       {msg && <Aviso tom="ok">{msg}</Aviso>}
       {pendentes.length > 1 && <Botao className="mb-2" variante="primario" disabled={!!ocupado} onClick={() => void atualizarTodos()}>{ocupado === "todos" ? "Atualizando…" : `Atualizar todos (${pendentes.length})`}</Botao>}
