@@ -31,6 +31,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 02/12/2026 | Ferramentas de PDF no site (`/pdf/`) com modo claro/escuro (botão ☀/☾, mesma escolha do vetorial.tech, chave `vt-tema`); o app instalado não muda | `app/src/pdfweb/main.tsx`, `web.css` |
 | 29/11/2026 | Vexperyon entrou na suíte do Vindex no Android (reconhecimento, assinatura oficial e atualização) | `android/src/Suite.java`, `app/src/suiteServidor.ts` |
 | 29/11/2026 | Menu trocado pelo padrão da suíte (modelo: Painel Dev, `barra.css`): grupos, Ir para, item encaixado no trilho de atalhos | menu |
 | 2026-11-29 | Visual novo da suíte: logo com o menu abaixo (celular), marca do app no fundo, quadros e menu em vidro | `app/src/App.tsx`, `app/src/index.css`, `app/public/marca.svg` |
