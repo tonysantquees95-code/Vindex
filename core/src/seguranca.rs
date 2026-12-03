@@ -39,6 +39,17 @@ pub struct EstadoProtecao {
     pub assinaturas_dias: Option<u64>,
     pub firewall: Vec<(String, bool)>,
     pub nota: String,
+    /// Linux manda os itens prontos (como o Android); no Windows fica de fora.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub itens: Option<Vec<ItemDeProtecao>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ItemDeProtecao {
+    pub rotulo: String,
+    pub ok: Option<bool>,
+    pub detalhe: String,
+    pub config: Option<String>,
 }
 
 /// Lê o resultado JSON do PowerShell (objeto ou lista) e extrai o estado. Separado para poder ser testado.
@@ -59,10 +70,14 @@ pub fn interpretar_protecao(defender: &Value, firewall: &Value) -> EstadoProteca
         assinaturas_dias: defender.get("AntivirusSignatureAge").and_then(|x| x.as_u64()),
         firewall: fw(firewall),
         nota: String::new(),
+        itens: None,
     }
 }
 
 pub fn estado_protecao() -> EstadoProtecao {
+    if cfg!(target_os = "linux") {
+        return crate::linux::estado_protecao();
+    }
     if !cfg!(windows) {
         return EstadoProtecao { suportado: false, nota: "A leitura do antivírus e do firewall funciona no Windows.".into(), ..Default::default() };
     }
@@ -84,6 +99,9 @@ pub fn estado_protecao() -> EstadoProtecao {
 
 /// Pede ao Microsoft Defender uma varredura rápida (sem pasta) ou de uma pasta. Pode demorar vários minutos.
 pub fn defender_varrer(pasta: Option<&Path>) -> Result<String, String> {
+    if cfg!(target_os = "linux") {
+        return crate::linux::varrer_com_clamav(pasta);
+    }
     if !cfg!(windows) {
         return Err("A varredura pelo Microsoft Defender só existe no Windows.".into());
     }
@@ -118,7 +136,7 @@ pub struct ResultadoVerificacao {
     pub achados: Vec<Achado>,
 }
 
-const EXEC: &[&str] = &["exe", "scr", "com", "pif", "bat", "cmd", "msi", "js", "jse", "vbs", "vbe", "wsf", "ps1", "jar", "lnk", "hta", "cpl"];
+const EXEC: &[&str] = &["sh", "run", "appimage", "deb", "desktop", "exe", "scr", "com", "pif", "bat", "cmd", "msi", "js", "jse", "vbs", "vbe", "wsf", "ps1", "jar", "lnk", "hta", "cpl"];
 const SCRIPT: &[&str] = &["bat", "cmd", "js", "jse", "vbs", "vbe", "wsf", "ps1", "hta", "cpl"];
 const ISCA: &[&str] = &["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "jpg", "jpeg", "png", "gif", "txt", "mp3", "mp4", "zip", "rar"];
 const EICAR: &[u8] = b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE";
@@ -157,6 +175,18 @@ pub fn avaliar_arquivo(caminho: &Path, bytes: u64) -> Option<Achado> {
     }
     if (ext == "exe" || ext == "msi") && bytes < 30_000 {
         return mk("medio", "Programa minúsculo: instaladores de verdade costumam ser maiores.");
+    }
+    // no Linux, o que roda comando: scripts, AppImage, pacotes e atalhos baixados
+    if cfg!(target_os = "linux") {
+        if ext == "desktop" {
+            return mk("medio", "Atalho baixado: pode rodar um comando escondido.");
+        }
+        if ext == "sh" || ext == "run" {
+            return mk("medio", "Script que executa comandos no computador. Só abra se você mesmo o criou ou confia na origem.");
+        }
+        if ext == "appimage" || ext == "deb" {
+            return mk("baixo", "Programa baixado: confirme que veio do site oficial antes de instalar.");
+        }
     }
     if ext == "exe" || ext == "msi" || ext == "jar" {
         return mk("baixo", "Programa baixado: confirme que veio do site oficial antes de instalar.");
@@ -211,6 +241,9 @@ pub fn interpretar_reg(saida: &str, origem: &str) -> Vec<ProgramaInicial> {
 }
 
 pub fn programas_iniciais() -> Vec<ProgramaInicial> {
+    if cfg!(target_os = "linux") {
+        return crate::linux::inicializacao().itens.into_iter().filter(|i| i.ligado).map(|i| ProgramaInicial { nome: i.nome, comando: i.comando, origem: i.origem }).collect();
+    }
     if !cfg!(windows) {
         return Vec::new();
     }
@@ -237,6 +270,9 @@ pub fn interpretar_hosts(texto: &str) -> Vec<String> {
         .filter(|l| {
             let mut p = l.split_whitespace();
             let (Some(ip), Some(host)) = (p.next(), p.next()) else { return false };
+            if cfg!(target_os = "linux") && crate::linux::linha_padrao_do_hosts(ip, host) {
+                return false;
+            }
             !(["127.0.0.1", "::1", "0.0.0.0"].contains(&ip) && ["localhost", "localhost.localdomain", "broadcasthost", "ip6-localhost"].contains(&host))
         })
         .map(String::from)

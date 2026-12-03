@@ -8,6 +8,7 @@ pub mod explorador;
 pub mod extras;
 pub mod hardware;
 pub mod limpeza;
+pub mod linux;
 pub mod organizador;
 pub mod programas;
 pub mod regras;

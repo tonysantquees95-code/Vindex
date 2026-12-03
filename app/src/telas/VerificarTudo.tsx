@@ -26,6 +26,7 @@ export function VerificarTudo({ pastas, resultado, aoTerminar, aoVerDetalhes, bl
     const partes: Parte[] = [], detalhes: Detalhes = {};
     // sem pasta escolhida, confere a pasta Downloads
     let alvo = pastas;
+    const nomeDosHosts = `Arquivo hosts do ${motor.sistema === "linux" ? "Linux" : "Windows"}`;
     // no Android, sem "Acesso a todos os arquivos" não abrimos as configurações no meio da verificação: só avisamos
     let semAcesso = false;
     try {
@@ -39,7 +40,7 @@ export function VerificarTudo({ pastas, resultado, aoTerminar, aoVerDetalhes, bl
         { id: "apps", nome: "Apps instalados", usa: !!motor.recursos.verificarApps, rodar: async () => { const r = await motor.verificarApps(); detalhes.apps = r; return parteDeAchados("apps", r); } },
         { id: "apks", nome: "APKs baixados", usa: !!motor.recursos.suite, rodar: async () => { if (semPastas) return falhou("apks", "APKs baixados", semPastas); const r = await motor.verificarApks(alvo); detalhes.apks = r; return parteDeAchados("apks", r); } },
         { id: "arquivos", nome: "Arquivos nas pastas", usa: !!motor.recursos.arquivosSuspeitos, rodar: async () => { if (semPastas) return falhou("arquivos", "Arquivos nas pastas", semPastas); const r = await motor.verificarArquivos(alvo); detalhes.arquivos = r; return parteDeAchados("arquivos", r); } },
-        { id: "hosts", nome: "Arquivo hosts do Windows", usa: !!motor.recursos.defender, rodar: async () => { const r = await motor.verificarHosts(); detalhes.hosts = r; return parteDosHosts(r); } },
+        { id: "hosts", nome: nomeDosHosts, usa: !!motor.recursos.defender, rodar: async () => { const r = await motor.verificarHosts(); detalhes.hosts = r; return parteDosHosts(r, nomeDosHosts); } },
       ];
       const usadas = etapas.filter((e) => e.usa);
       for (const [n, e] of usadas.entries()) {
@@ -78,7 +79,7 @@ export function VerificarTudo({ pastas, resultado, aoTerminar, aoVerDetalhes, bl
           <p className="text-xs text-suave">
             {temPastas && resultado.pastas.length > 0 && <>Pastas conferidas: <span className="break-all">{resultado.pastas.join(", ")}</span>. </>}
             Feito às {new Date(resultado.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}. Não é um antivírus: não procura vírus dentro dos arquivos
-            {motor.recursos.defender ? " e não roda a varredura do Defender (para isso, use “Varredura rápida”)." : "."}
+            {motor.recursos.defender ? ` e não roda a varredura do ${motor.sistema === "linux" ? "ClamAV" : "Defender"} (para isso, use “Varredura rápida”).` : "."}
           </p>
         </div>
       )}

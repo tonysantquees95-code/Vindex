@@ -55,8 +55,7 @@ export function parteDeAchados(id: "apps" | "apks" | "arquivos", r: ResultadoVer
     : { id, nome: nome!, estado: "ok", pontos: 0, texto: `${olhados} · nada para conferir${extra}` };
 }
 
-export function parteDosHosts(linhas: string[]): Parte {
-  const nome = "Arquivo hosts do Windows";
+export function parteDosHosts(linhas: string[], nome = "Arquivo hosts do Windows"): Parte {
   return linhas.length
     ? { id: "hosts", nome, estado: "atencao", pontos: 1, texto: s(linhas.length, "redirecionamento para conferir", "redirecionamentos para conferir") }
     : { id: "hosts", nome, estado: "ok", pontos: 0, texto: "Nenhum redirecionamento estranho" };

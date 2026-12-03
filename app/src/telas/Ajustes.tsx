@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useMotor } from "../estado";
-import { BUILD, haNovaVersao, procurarVersao, type InfoVersao } from "../atualizacao";
+import { BUILD, haNovaVersao, procurarVersao, type InfoVersao, appDoVindexial } from "../atualizacao";
 import { COR_PERSONALIZADA, CORES, TEMAS, TEMA_ORIGINAL, temaPronto, ESTILOS, FORMATOS, ICONES, AJUSTES_PADRAO, corDoTema, hexParaHsl, hslParaHex } from "../ajustes";
 import { useAjustes } from "../usarAjustes";
 import { SERVIDOR } from "../conta";
@@ -33,7 +33,7 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [principal, setPrincipal] = useState(false);
-  const app = motor.plataforma === "android" ? "vindex-android" : "vindex-windows";
+  const app = appDoVindexial(motor.plataforma, motor.sistema);
   const [parte, setParte] = useState<"geral" | "personalizar">(() => { try { return sessionStorage.getItem("vindex.ajustes.parte") === "personalizar" ? "personalizar" : "geral"; } catch { return "geral"; } });
   const trocar = (p: "geral" | "personalizar") => { setParte(p); try { sessionStorage.setItem("vindex.ajustes.parte", p); } catch { /* ok */ } };
 

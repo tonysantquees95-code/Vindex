@@ -132,6 +132,9 @@ pub fn ler() -> Result<Video, String> {
 }
 #[cfg(not(windows))]
 pub fn ler() -> Result<Video, String> {
+    if cfg!(target_os = "linux") {
+        return Ok(crate::linux::video());
+    }
     Ok(Video::default())
 }
 

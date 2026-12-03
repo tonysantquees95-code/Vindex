@@ -57,24 +57,27 @@ function Inicio() {
   async function desligarSugeridos() {
     setOcupado("todos"); setAviso(""); setErro("");
     let feitos = 0;
-    try { for (const i of sugeridos) { await motor.definirInicio(i.local, i.nome, false); feitos++; } setAviso(`${feitos} programa(s) não iniciam mais com o Windows. Dá para religar a qualquer hora.`); } catch (e) { setErro(`${feitos ? `${feitos} desligado(s). ` : ""}${MSG(e)}`); }
+    try { for (const i of sugeridos) { await motor.definirInicio(i.local, i.nome, false); feitos++; } setAviso(`${feitos} programa(s) não iniciam mais com o sistema. Dá para religar a qualquer hora.`); } catch (e) { setErro(`${feitos ? `${feitos} desligado(s). ` : ""}${MSG(e)}`); }
     await ler();
     setOcupado("");
   }
 
-  if (!dados) return <Cartao titulo="Inicialização do Windows"><p className="text-sm text-suave">Lendo o que inicia com o Windows…</p></Cartao>;
-  if (!dados.suportado) return <Cartao titulo="Inicialização do Windows"><p className="text-sm text-suave">{dados.nota || "Disponível no Windows."}</p></Cartao>;
+  const linux = motor.sistema === "linux";
+  const so = linux ? "Linux" : "Windows";
+  const titulo = `Inicialização do ${so}`;
+  if (!dados) return <Cartao titulo={titulo}><p className="text-sm text-suave">Lendo o que inicia com o {so}…</p></Cartao>;
+  if (!dados.suportado) return <Cartao titulo={titulo}><p className="text-sm text-suave">{dados.nota || "Disponível no computador."}</p></Cartao>;
   const v = dados.boot_ms ? veredito(dados.boot_ms) : null;
   const media = dados.historico_ms.length > 1 ? dados.historico_ms.reduce((a, b) => a + b, 0) / dados.historico_ms.length : null;
   return (
-    <Cartao titulo="Inicialização do Windows" acao={<Botao className="!min-h-9 !px-3 text-xs" disabled={!!ocupado} onClick={() => void ler()}>Ler de novo</Botao>}>
+    <Cartao titulo={titulo} acao={<Botao className="!min-h-9 !px-3 text-xs" disabled={!!ocupado} onClick={() => void ler()}>Ler de novo</Botao>}>
       <div className="mb-4 flex flex-wrap items-end gap-x-6 gap-y-2">
         <div>
           <div className="text-xs uppercase tracking-widest text-suave">Último boot</div>
           <div className="num text-3xl font-semibold">{dados.boot_ms ? segundos(dados.boot_ms) : "—"}</div>
         </div>
         {v && <div className={`text-sm font-medium ${v.cor}`}>{v.texto}{media ? <span className="ml-2 text-xs font-normal text-suave">média dos últimos {dados.historico_ms.length}: {segundos(media)}</span> : null}</div>}
-        {dados.economia_possivel_ms > 0 && <div className="text-sm text-suave">Desligando os lentos, o Windows pode ligar até <span className="text-neon">{segundos(dados.economia_possivel_ms)}</span> mais rápido.</div>}
+        {dados.economia_possivel_ms > 0 && <div className="text-sm text-suave">Desligando os lentos, o {so} pode ligar até <span className="text-neon">{segundos(dados.economia_possivel_ms)}</span> mais rápido.</div>}
       </div>
       {dados.nota && <p className="mb-3 text-xs text-suave">{dados.nota}</p>}
       {dados.itens.length === 0 ? <p className="text-sm text-suave">Nenhum programa na inicialização.</p> : (
@@ -87,7 +90,7 @@ function Inicio() {
                   <div className="flex flex-wrap items-center gap-2 text-sm"><span className="truncate">{i.nome}</span><span className={`rounded-full border px-2 py-0.5 text-[11px] ${im.cor}`}>{im.texto}{i.atraso_ms ? ` · ${segundos(i.atraso_ms)}` : ""}</span>{i.protegido && <span className="rounded-full border border-borda px-2 py-0.5 text-[11px] text-suave">protegido</span>}</div>
                   <div className="truncate text-xs text-suave">{i.origem} · {i.comando}</div>
                 </div>
-                <Interruptor ligado={i.ligado} aoMudar={(l) => void definir(i, l)} rotulo={`${i.nome} inicia com o Windows`} />
+                <Interruptor ligado={i.ligado} aoMudar={(l) => void definir(i, l)} rotulo={`${i.nome} inicia com o ${so}`} />
               </div>
             </li>
           );
@@ -95,9 +98,9 @@ function Inicio() {
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Botao variante="primario" disabled={!!ocupado || sugeridos.length === 0} onClick={() => void desligarSugeridos()}>{ocupado === "todos" ? "Desligando…" : `Desligar os ${sugeridos.length} sugeridos`}</Botao>
-        <span className="text-xs text-suave">{sugeridos.length ? "Sugeridos: lentos ou médios que não são segurança, driver nem do Windows." : "Nada lento para sugerir agora."}</span>
+        <span className="text-xs text-suave">{sugeridos.length ? `Sugeridos: lentos ou médios que não são segurança, driver nem do ${so}.` : "Nada lento para sugerir agora."}</span>
       </div>
-      <p className="mt-2 text-xs text-suave">Nada é apagado: o programa continua instalado e só deixa de abrir sozinho. “Protegido” são antivírus, drivers e itens do Windows. O tempo de cada programa vem do próprio Windows e aparece depois de alguns boots.</p>
+      <p className="mt-2 text-xs text-suave">Nada é apagado: o programa continua instalado e só deixa de abrir sozinho. {linux ? "“Protegido” são itens do sistema (rede, áudio, atualizações, segurança). A mudança vale só para a sua conta." : "“Protegido” são antivírus, drivers e itens do Windows. O tempo de cada programa vem do próprio Windows e aparece depois de alguns boots."}</p>
       {aviso && <div className="mt-3"><Aviso tom="ok">{aviso}</Aviso></div>}
       {erro && <div className="mt-3"><Aviso tom="erro">{erro}</Aviso></div>}
     </Cartao>
@@ -134,20 +137,20 @@ function Discos() {
           return (
             <li key={v.letra} className="rounded-xl border border-borda p-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span>{v.letra}: {v.rotulo && <span className="text-suave">{v.rotulo}</span>} <span className="ml-1 rounded-full border border-borda px-2 py-0.5 text-[11px] text-suave">{v.tipo}</span></span>
+                <span>{v.letra}{motor.sistema === "linux" ? "" : ":"} {v.rotulo && <span className="text-suave">{v.rotulo}</span>} <span className="ml-1 rounded-full border border-borda px-2 py-0.5 text-[11px] text-suave">{v.tipo}</span></span>
                 <span className="num text-xs text-suave">{bytes(v.livre)} livres de {bytes(v.total)}</span>
               </div>
               <div className="my-2"><Barra valor={usado} rotulo={`Uso do disco ${v.letra}`} /></div>
               {a && <p className="mb-2 text-xs text-suave">{a.fragmentado_pct != null ? `${a.fragmentado_pct}% fragmentado. ` : ""}{a.motivo}</p>}
               <div className="flex flex-wrap gap-2">
                 <Botao className="!min-h-9 !px-3 text-xs" disabled={!!ocupado} onClick={() => void analisar(v.letra)}>{ocupado === v.letra && !aviso ? "Aguarde…" : "Analisar"}</Botao>
-                <Botao variante="primario" className="!min-h-9 !px-3 text-xs" disabled={!!ocupado} onClick={() => void otimizar(v.letra)}>{v.tipo === "SSD" ? "Otimizar (TRIM)" : v.tipo === "HDD" ? "Otimizar (desfragmentar se precisar)" : "Otimizar"}</Botao>
+                <Botao variante="primario" className="!min-h-9 !px-3 text-xs" disabled={!!ocupado} onClick={() => void otimizar(v.letra)}>{v.tipo === "SSD" ? "Otimizar (TRIM)" : v.tipo === "HDD" && motor.sistema !== "linux" ? "Otimizar (desfragmentar se precisar)" : "Otimizar"}</Botao>
               </div>
             </li>
           );
         })}</ul>
       )}
-      <p className="mt-3 text-xs text-suave">HDD só é desfragmentado quando precisa. SSD nunca é desfragmentado (só gasta o disco): ele recebe TRIM. Pode demorar vários minutos e precisa do Vindexial aberto como administrador. Para ganhar espaço, use também a aba Otimizar (limpeza) e a aba Arquivos (duplicados e arquivos grandes).</p>
+      <p className="mt-3 text-xs text-suave">{motor.sistema === "linux" ? "SSD recebe TRIM, e o sistema pede a sua senha. HDD no Linux quase não fragmenta, então não há o que desfragmentar." : "HDD só é desfragmentado quando precisa. SSD nunca é desfragmentado (só gasta o disco): ele recebe TRIM. Pode demorar vários minutos e precisa do Vindexial aberto como administrador."} Para ganhar espaço, use também a aba Otimizar (limpeza) e a aba Arquivos (duplicados e arquivos grandes).</p>
       {aviso && <div className="mt-3"><Aviso tom="ok">{aviso}</Aviso></div>}
       {erro && <div className="mt-3"><Aviso tom="erro">{erro}</Aviso></div>}
     </Cartao>

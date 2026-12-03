@@ -19,13 +19,16 @@ export function imprimirNaJanela(html: string): Promise<void> {
   });
 }
 
-/** Windows: fala com o motor em Rust pelo comando "motor" do Tauri. */
+/** Computador (Windows e Linux): fala com o motor em Rust pelo comando "motor" do Tauri. */
 export async function motorTauri(): Promise<Motor> {
   const { invoke } = await import("@tauri-apps/api/core");
   const { open } = await import("@tauri-apps/plugin-dialog");
   const c = <T>(comando: string, args: Record<string, unknown> = {}) => invoke<T>("motor", { comando, args });
+  // o CSS usa para corrigir detalhes do navegador embutido do Linux
+  if (/linux/i.test(navigator.userAgent)) document.documentElement.dataset.so = "linux";
   return {
     plataforma: "windows",
+    sistema: /linux/i.test(navigator.userAgent) ? "linux" : "windows",
     recursos: { extrair: true, defender: true, inicializacao: true, desempenho: true, abrirPasta: true, leitor: true, compartilhar: false, abrirArquivos: true, arquivosSuspeitos: true, verificarApps: false, suite: false, permissoes: false, atualizaSozinho: true, desinstalar: true, restosDeProgramas: true, desinstalarSilencioso: true },
     diagnostico: (processos = 8) => c("diagnostico", { processos }),
     video: () => c("video"),

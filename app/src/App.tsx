@@ -5,7 +5,7 @@ import { TelaConfirmando, TelaTesteAcabou } from "./telas/Trava";
 import { gravarVisto, lerVisto, aparelhoLocal, buscarPedidos, guardarSessao, responderPedido, sair, sessaoGuardada, verificar, ErroConta, SERVIDOR, type Sessao } from "./conta";
 import { pastasSalvas, useMotor } from "./estado";
 import { AtualizacaoAviso } from "./AtualizacaoAviso";
-import { BUILD, haNovaVersao, precisaConferir, procurarVersao, type InfoVersao } from "./atualizacao";
+import { BUILD, haNovaVersao, precisaConferir, procurarVersao, type InfoVersao, appDoVindexial } from "./atualizacao";
 import { devePassar } from "./autoOrganizar";
 import { useAjustes } from "./usarAjustes";
 import { FUNDO_DAS_BARRAS_ORIGINAL, temaPronto } from "./ajustes";
@@ -151,7 +151,7 @@ export function App() {
     setAvisoAtualizacao(motor.recursos.atualizaSozinho ? "Baixando a versão nova…" : "");
     try {
       if (motor.recursos.atualizaSozinho) { await motor.instalarAtualizacao(v.url, v.sha256); setAvisoAtualizacao(motor.plataforma === "android" ? "Pronto: toque em Instalar na tela do Android que abriu." : "Baixando a versão nova: o Vindexial vai fechar, atualizar e abrir de novo sozinho."); }
-      else await motor.abrirLink(`${SERVIDOR}/atualizacao?app=vindex-windows&baixar=1`);
+      else await motor.abrirLink(`${SERVIDOR}/atualizacao?app=${appDoVindexial(motor.plataforma, motor.sistema)}&baixar=1`);
     } catch (e) { setAvisoAtualizacao(e instanceof Error ? e.message : typeof e === "string" ? e : "Não consegui atualizar agora."); }
   }, [motor]);
 
@@ -164,7 +164,7 @@ export function App() {
       try { ultimo = Number(localStorage.getItem("vindex.atualizacao.ultima") ?? 0); } catch { /* ok */ }
       if (!precisaConferir(ultimo, Date.now()) && !nova) return;
       try {
-        const v = await procurarVersao(SERVIDOR, motor.plataforma === "android" ? "vindex-android" : "vindex-windows");
+        const v = await procurarVersao(SERVIDOR, appDoVindexial(motor.plataforma, motor.sistema));
         try { localStorage.setItem("vindex.atualizacao.ultima", String(Date.now())); } catch { /* ok */ }
         if (!vivo || !v || !haNovaVersao(BUILD, v.numero)) return;
         setNova(v);

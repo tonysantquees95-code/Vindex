@@ -138,8 +138,8 @@ fn abrir_arquivo(caminho: String) -> Result<(), String> {
         return Err("O arquivo não existe.".into());
     }
     let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
-    if ["exe", "msi", "bat", "cmd", "com", "scr", "ps1", "vbs", "vbe", "js", "jse", "wsf", "hta", "lnk", "pif", "reg", "jar", "dll", "sh", "appimage"].contains(&ext.as_str()) {
-        return Err("Por segurança o Vindexial não executa programas. Abra pelo Explorador do Windows se for confiável.".into());
+    if ["exe", "msi", "bat", "cmd", "com", "scr", "ps1", "vbs", "vbe", "js", "jse", "wsf", "hta", "lnk", "pif", "reg", "jar", "dll", "sh", "appimage", "desktop", "deb", "run"].contains(&ext.as_str()) {
+        return Err("Por segurança o Vindexial não executa programas. Abra pelo gerenciador de arquivos do computador se for confiável.".into());
     }
     abrir_com_o_sistema(&caminho)
 }
@@ -148,7 +148,9 @@ fn abrir_arquivo(caminho: String) -> Result<(), String> {
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
-        return Err("A atualização automática é só para Windows.".into());
+        // no Linux a atualização é sempre em duas etapas: baixar e depois instalar
+        let _ = (url, sha256);
+        return Err("Use o aviso de atualização para baixar e instalar.".into());
     }
     let host_ok = url.strip_prefix("https://").and_then(|r| r.split('/').next()).map(|h| h == "github.com" || h.ends_with(".github.com") || h.ends_with(".githubusercontent.com")).unwrap_or(false);
     if !host_ok || url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$') {
@@ -191,6 +193,18 @@ struct Baixando {
 }
 static BAIXANDO: std::sync::Mutex<Option<Baixando>> = std::sync::Mutex::new(None);
 static BAIXADA: std::sync::Mutex<Option<std::path::PathBuf>> = std::sync::Mutex::new(None);
+static SHA_BAIXADA: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+/// Onde o instalador é baixado. No Linux fica na pasta da própria pessoa (o /tmp é de todos).
+fn arquivo_da_atualizacao() -> Result<std::path::PathBuf, String> {
+    if cfg!(windows) {
+        return Ok(std::env::temp_dir().join("VindexSetup-atualizacao.exe"));
+    }
+    let casa = std::env::var_os("HOME").ok_or("Não achei a sua pasta pessoal.")?;
+    let pasta = std::path::PathBuf::from(casa).join(".cache/vindex");
+    std::fs::create_dir_all(&pasta).map_err(|e| e.to_string())?;
+    Ok(pasta.join("Vindex-atualizacao.deb"))
+}
 
 #[derive(Serialize)]
 struct ProgressoAtualizacao {
@@ -209,9 +223,6 @@ fn url_de_atualizacao_permitida(url: &str) -> bool {
 /// Começa a baixar o instalador (só do GitHub) numa tarefa separada. O andamento sai de `progresso_atualizacao`.
 #[tauri::command]
 fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), String> {
-    if !cfg!(windows) {
-        return Err("A atualização automática é só para Windows.".into());
-    }
     if !url_de_atualizacao_permitida(&url) {
         return Err("Endereço de atualização não permitido.".into());
     }
@@ -222,19 +233,35 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
     if g.is_some() {
         return Err("Já estou baixando a atualização.".into());
     }
-    let saida = std::env::temp_dir().join("VindexSetup-atualizacao.exe");
+    let saida = arquivo_da_atualizacao()?;
     let _ = std::fs::remove_file(&saida);
-    let roteiro = "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; \
-        [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
-        Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
-        if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
-    let filho = Command::new("powershell")
-        .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-Command", roteiro])
-        .env("V_URL", &url)
-        .env("V_SAIDA", &saida)
-        .env("V_SHA", sha256.to_uppercase())
-        .spawn()
-        .map_err(|e| format!("Não consegui começar o download: {e}"))?;
+    let mut comando = if cfg!(windows) {
+        let roteiro = "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; \
+            [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
+            Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
+            if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
+        let mut c = Command::new("powershell");
+        c.args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-Command", roteiro])
+            .env("V_URL", &url)
+            .env("V_SAIDA", &saida)
+            .env("V_SHA", sha256.to_uppercase());
+        c
+    } else {
+        if sha256.is_empty() {
+            return Err("Sem a conferência do arquivo, não baixo a atualização.".into());
+        }
+        // texto fixo; endereço, destino e assinatura entram como argumentos, nunca dentro do comando
+        let mut c = Command::new("sh");
+        c.args(["-c", r#"curl -fsSL --proto '=https' -o "$2" -- "$1" || exit 1; echo "$3  $2" | sha256sum -c --status || { rm -f -- "$2"; exit 3; }"#, "vindex"])
+            .arg(&url)
+            .arg(&saida)
+            .arg(sha256.to_lowercase());
+        c
+    };
+    let filho = comando.spawn().map_err(|e| format!("Não consegui começar o download: {e}"))?;
+    if let Ok(mut s) = SHA_BAIXADA.lock() {
+        *s = sha256.to_lowercase();
+    }
     *g = Some(Baixando { filho, saida, total: tamanho });
     if let Ok(mut b) = BAIXADA.lock() {
         *b = None;
@@ -272,12 +299,31 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
     }
 }
 
+/// Linux: o sistema pede a senha, instala o pacote conferido e o Vindexial abre de novo.
+fn instalar_no_linux(arquivo: &Path) -> Result<(), String> {
+    let sha = SHA_BAIXADA.lock().map(|s| s.clone()).unwrap_or_default();
+    let saida = Command::new("sha256sum").arg("--").arg(arquivo).output().map_err(|e| e.to_string())?;
+    if sha.is_empty() || !String::from_utf8_lossy(&saida.stdout).starts_with(&sha) {
+        return Err("O arquivo baixado não confere com o publicado. Nada foi instalado.".into());
+    }
+    let st = Command::new("pkexec").args(["apt-get", "install", "-y", "--reinstall"]).arg(arquivo).status().map_err(|e| format!("Não consegui pedir a senha do sistema: {e}"))?;
+    if !st.success() {
+        return Err("A atualização não foi instalada (senha não confirmada ou outra instalação aberta).".into());
+    }
+    let _ = std::fs::remove_file(arquivo);
+    Command::new("/usr/bin/vindex-desktop").spawn().map_err(|e| format!("Atualizado. Abra o Vindexial de novo pelo menu. ({e})"))?;
+    std::process::exit(0);
+}
+
 /// Instala o que já foi baixado: instalador em silêncio e o Vindexial abre de novo sozinho.
 #[tauri::command]
-fn instalar_atualizacao_baixada() -> Result<(), String> {
+async fn instalar_atualizacao_baixada() -> Result<(), String> {
     let arquivo = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
     if !arquivo.is_file() {
         return Err("O arquivo baixado sumiu. Baixe de novo.".into());
+    }
+    if cfg!(target_os = "linux") {
+        return tauri::async_runtime::spawn_blocking(move || instalar_no_linux(&arquivo)).await.map_err(|e| e.to_string())?;
     }
     let atual = std::env::current_exe().map_err(|e| e.to_string())?;
     let roteiro = "$ErrorActionPreference='Stop'; \

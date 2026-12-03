@@ -91,7 +91,7 @@ export function Widgets() {
           </div>
         </>
       ) : (
-        <Aviso>Os widgets da tela inicial são do Android. No Windows você usa o widget de desempenho acima e escolhe nele o que mostrar.</Aviso>
+        <Aviso>Os widgets da tela inicial são do Android. No computador você usa o widget de desempenho acima e escolhe nele o que mostrar.</Aviso>
       )}
     </div>
   );

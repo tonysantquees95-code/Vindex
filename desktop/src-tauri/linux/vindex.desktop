@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Vindexial
+Comment={{comment}}
+Exec={{exec}} %f
+Icon={{icon}}
+Terminal=false
+Categories=Utility;
+StartupWMClass={{exec}}
+MimeType=application/pdf;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.presentationml.presentation;text/csv;

@@ -78,3 +78,8 @@
 ## Manual do app (aparece no botão "Manual" do Painel Dev)
 - `MANUAL.md` na raiz explica o app: pastas, onde fica cada coisa, como voltar atrás. É público: só diz ONDE ficam as chaves, nunca os valores.
 - Mudança importante (função nova, pasta nova, arquivo que passa a mandar em algo, regra nova, decisão): acrescente uma linha NO TOPO da tabela "Movimentações importantes" do `MANUAL.md` (data, o que mudou, onde) e ajuste o trecho que ficou velho. Os últimos commits o Painel Dev já mostra sozinho; o manual guarda o que vale lembrar.
+
+## Vindexial no Linux
+- Mesmo app de mesa (`plataforma` continua `"windows"`; `sistema: "linux"` só muda textos). Tudo que no Windows vem de PowerShell/registro está em `core/src/linux.rs` (funções puras testadas em qualquer sistema). Função nova de computador: faça nos dois.
+- Administrador só por `pkexec`, em ação que a pessoa pediu (desinstalar, TRIM, atualizar). Desinstalar no apt simula antes e recusa pacote essencial (`pacote_essencial`).
+- Pacote: `tauri.linux.conf.json` (.deb), atalho e ações do Nemo em `desktop/src-tauri/linux/`. No fluxo, o job `linux` não trava a publicação do Windows e do Android; a release leva `Vindex.deb`.

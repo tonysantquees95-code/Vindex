@@ -32,6 +32,8 @@ html[data-botoes="contorno"] .btn-primario:hover { background: color-mix(in srgb
 
 /* temas prontos (Ajustes › Personalizar): o visual original não usa nada daqui */
 html[data-tema] :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--color-neon); }
+/* no Linux a caixinha desmarcada some no fundo escuro: ganha um contorno */
+html[data-so="linux"] input[type="checkbox"]:not(:checked) { outline: 2px solid #7a89a8; outline-offset: -2px; border-radius: 4px; }
 html[data-tema] .cartao { background: var(--color-painel); border-color: var(--color-borda); }
 html[data-tema] :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):not(:focus) { border-color: var(--color-campo); }
 html[data-tema] [role="switch"][aria-checked="true"] > span { background: var(--color-fundo); }

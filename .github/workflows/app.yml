@@ -1,6 +1,6 @@
-name: App (interface, Windows e APK)
+name: App (interface, Windows, Linux e APK)
 
-# Tudo roda em máquina Windows do GitHub (as máquinas Linux estavam sem vaga). O Linux fica em workflow separado, para depois.
+# Windows e Android rodam em máquina Windows do GitHub; o pacote Linux (.deb) roda em máquina Linux e não trava a publicação.
 # Verifica a interface, gera o instalador do Windows (Tauri) e o APK do Android (Capacitor + plugin Kotlin).
 # Cada versão boa vira uma release "1.N" com VindexSetup.exe e Vindex.apk.
 on:
@@ -176,8 +176,48 @@ jobs:
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+  # Pacote .deb (Linux Mint, Ubuntu e parecidos). Se este passo falhar, Windows e Android saem do mesmo jeito.
+  linux:
+    needs: verificar
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chave pública do selo de licença (embutida no aplicativo)
+        run: |
+          x=$(curl -fsS --retry 5 --retry-delay 5 https://venus-servidor.tonysantquees95.workers.dev/id/chave-publica | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(!/^[A-Za-z0-9_-]{43}$/.test(j.x))process.exit(1);console.log(j.x)})')
+          echo "VITE_SELO_CHAVE=$x" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Bibliotecas do Linux
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+      - name: Testar o motor no Linux
+        run: cargo test -p vindex-core --all-targets
+      - run: npm install --no-audit --no-fund
+        working-directory: app
+      - name: Instalar o Tauri e gerar os ícones
+        run: |
+          npm install -g @tauri-apps/cli@2
+          cd desktop/src-tauri
+          tauri icon ../app-icon.png
+      - name: Gerar o pacote .deb
+        working-directory: desktop/src-tauri
+        run: |
+          # a versão do pacote acompanha a do build (1.<número>.0)
+          tauri build --config "{\"version\":\"1.${{ github.run_number }}.0\"}"
+        env:
+          VITE_BUILD: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vindex-linux
+          path: target/release/bundle/deb/*.deb
+          if-no-files-found: error
+
   publicar:
-    needs: [windows, android]
+    needs: [windows, android, linux]
+    if: ${{ !cancelled() && needs.windows.result == 'success' && needs.android.result == 'success' }}
     runs-on: windows-latest
     defaults:
       run:
@@ -193,10 +233,17 @@ jobs:
         with:
           name: vindex-android
           path: pacote
+      - uses: actions/download-artifact@v4
+        if: needs.linux.result == 'success'
+        with:
+          name: vindex-linux
+          path: pacote-linux
       - name: Publicar a versão
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp pacote/app-debug.apk pacote/Vindex.apk
           cp "$(ls pacote/*.exe | head -n 1)" pacote/VindexSetup.exe
-          gh release create "1.${{ github.run_number }}" pacote/Vindex.apk pacote/VindexSetup.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Vindex 1.${{ github.run_number }}" --notes "Vindex.apk (Android) e VindexSetup.exe (Windows)."
+          extra=""
+          if ls pacote-linux/*.deb >/dev/null 2>&1; then cp "$(ls pacote-linux/*.deb | head -n 1)" pacote/Vindex.deb; extra=pacote/Vindex.deb; fi
+          gh release create "1.${{ github.run_number }}" pacote/Vindex.apk pacote/VindexSetup.exe $extra --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Vindex 1.${{ github.run_number }}" --notes "Vindex.apk (Android), VindexSetup.exe (Windows) e Vindex.deb (Linux)."

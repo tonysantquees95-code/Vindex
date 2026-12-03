@@ -218,7 +218,10 @@ pub fn inicializacao() -> Result<Inicializacao, String> {
 }
 #[cfg(not(windows))]
 pub fn inicializacao() -> Result<Inicializacao, String> {
-    Ok(Inicializacao { suportado: false, nota: "A análise de inicialização existe no Windows.".into(), ..Default::default() })
+    if cfg!(target_os = "linux") {
+        return Ok(crate::linux::inicializacao());
+    }
+    Ok(Inicializacao { suportado: false, nota: "A análise de inicialização não existe neste sistema.".into(), ..Default::default() })
 }
 
 /// Chave de aprovação do Windows (a mesma que o Gerenciador de Tarefas usa) e o byte que liga/desliga.
@@ -245,6 +248,9 @@ pub fn argumentos_reg(local: &str, nome: &str, ligado: bool) -> Option<Vec<Strin
 
 /// Liga ou desliga um item da lista atual. O item precisa existir na leitura mais recente (nada vindo de fora vira comando).
 pub fn definir_inicio(local: &str, nome: &str, ligado: bool) -> Result<String, String> {
+    if cfg!(target_os = "linux") {
+        return crate::linux::definir_inicio(local, nome, ligado);
+    }
     if !cfg!(windows) {
         return Err("Isto funciona no Windows.".into());
     }
@@ -330,6 +336,9 @@ pub fn volumes() -> Result<Vec<Volume>, String> {
 }
 #[cfg(not(windows))]
 pub fn volumes() -> Result<Vec<Volume>, String> {
+    if cfg!(target_os = "linux") {
+        return crate::linux::volumes();
+    }
     Ok(Vec::new())
 }
 
@@ -381,6 +390,12 @@ fn volume_listado(letra: &str) -> Result<Volume, String> {
 }
 
 pub fn analisar_disco(letra: &str) -> Result<AnaliseDisco, String> {
+    if cfg!(target_os = "linux") {
+        // no Linux a "letra" é o ponto de montagem
+        let v = volumes()?.into_iter().find(|v| v.letra == letra).ok_or("Esse disco não está na lista do computador.")?;
+        let (acao, motivo) = crate::linux::decidir_disco(&v.tipo);
+        return Ok(AnaliseDisco { letra: v.letra, tipo: v.tipo, fragmentado_pct: None, acao: acao.into(), motivo: motivo.into() });
+    }
     if !cfg!(windows) {
         return Err("Isto funciona no Windows.".into());
     }
@@ -392,6 +407,13 @@ pub fn analisar_disco(letra: &str) -> Result<AnaliseDisco, String> {
 
 pub fn otimizar_disco(letra: &str) -> Result<ResultadoDisco, String> {
     let a = analisar_disco(letra)?;
+    if cfg!(target_os = "linux") {
+        if a.acao != "trim" {
+            return Ok(ResultadoDisco { letra: a.letra, acao: "nada".into(), resumo: a.motivo });
+        }
+        crate::linux::trim(&a.letra)?;
+        return Ok(ResultadoDisco { letra: a.letra, acao: a.acao, resumo: "TRIM concluído: o SSD ficou em dia.".into() });
+    }
     let opcao = match a.acao.as_str() {
         "desfragmentar" => "-Defrag",
         "trim" => "-ReTrim",

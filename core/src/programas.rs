@@ -318,6 +318,14 @@ fn extrair_icones(candidatos: &[Vec<String>]) -> Vec<String> {
 
 /// Lista os programas e guarda os comandos só aqui dentro.
 pub fn listar() -> Result<Vec<Programa>, String> {
+    if cfg!(target_os = "linux") {
+        let lista = crate::linux::listar_programas();
+        // guarda a lista: só o que apareceu aqui pode ser desinstalado
+        if let Ok(mut m) = memoria().lock() {
+            *m = lista.iter().map(|p| Registro { programa: p.clone(), desinstalar: String::new(), quieto: String::new() }).collect();
+        }
+        return Ok(lista);
+    }
     let regs = ler_registros()?;
     let lista = regs.iter().map(|r| r.programa.clone()).collect();
     if let Ok(mut m) = memoria().lock() {
@@ -367,6 +375,12 @@ fn ainda_instalado(id: &str) -> bool {
 /// Roda o desinstalador do próprio programa e espera até ele sumir da lista (alguns se copiam e fecham na hora).
 pub fn desinstalar(id: &str, silencioso: bool) -> Result<ResultadoDesinstalar, String> {
     let r = achar(id)?;
+    if cfg!(target_os = "linux") {
+        crate::linux::desinstalar(&r.programa.id)?;
+        let removido = !crate::linux::listar_programas().iter().any(|p| p.id == r.programa.id);
+        let restos = if removido { procurar_restos(&r.programa) } else { Vec::new() };
+        return Ok(ResultadoDesinstalar { removido, codigo: Some(0), restos });
+    }
     let cmd = comando_final(&r.desinstalar, silencioso, &r.quieto);
     if cmd.trim().is_empty() {
         return Err("Este programa não informou como se desinstala.".into());
@@ -480,6 +494,9 @@ fn chave_existe(chave: &str) -> bool {
 }
 
 pub fn procurar_restos(p: &Programa) -> Vec<Resto> {
+    if cfg!(target_os = "linux") {
+        return crate::linux::procurar_restos(p);
+    }
     if !cfg!(windows) {
         return Vec::new();
     }
@@ -499,10 +516,11 @@ pub fn procurar_restos(p: &Programa) -> Vec<Resto> {
 /// Apaga só o que `procurar_restos` achar de novo para esse programa (nada que venha do cliente).
 pub fn limpar_restos(id: &str) -> Result<ResultadoRestos, String> {
     let p = achar(id)?.programa;
-    if !cfg!(windows) {
-        return Err("A limpeza de restos é só para Windows.".into());
+    if !cfg!(any(windows, target_os = "linux")) {
+        return Err("A limpeza de restos não existe neste sistema.".into());
     }
-    if ainda_instalado(id) {
+    let instalado = if cfg!(windows) { ainda_instalado(id) } else { crate::linux::listar_programas().iter().any(|x| x.id == id) };
+    if instalado {
         return Err("O programa ainda está instalado. Desinstale primeiro.".into());
     }
     let mut res = ResultadoRestos { apagados: 0, bytes: 0, falhas: Vec::new() };

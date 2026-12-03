@@ -140,6 +140,8 @@ export interface Listagem { caminho: string; pai: string | null; itens: ItemDePa
 
 export interface Motor {
   plataforma: "windows" | "android" | "demonstracao";
+  /** no computador, o sistema por baixo (muda os textos): "windows" é também o Vindexial de mesa no Linux */
+  sistema?: "windows" | "linux";
   recursos: Recursos;
   diagnostico(processos?: number): Promise<Diagnostico>;
   /** só no Windows: placa de vídeo, tela e conexão (usado pelo widget) */

@@ -60,7 +60,7 @@ function DescompactarWindows({ inicio, aoUsarInicio }: { inicio: InicioPeloMenu 
     setAberto({ caminho: inicio.arquivo, direto: inicio.modo === "aqui" });
   }, [inicio, aoUsarInicio]);
 
-  if (!motor.recursos.extrair) return <Cartao titulo="Descompactar"><p className="text-sm text-suave">A descompactação está disponível no Vindexial para Windows.</p></Cartao>;
+  if (!motor.recursos.extrair) return <Cartao titulo="Descompactar"><p className="text-sm text-suave">A descompactação está disponível no Vindexial para computador.</p></Cartao>;
 
   async function escolherParaAbrir() {
     setErro("");

@@ -128,7 +128,7 @@ export function Seguranca() {
       </Cartao>
     ) },
     { id: "hosts", icone: "regras" as const, titulo: "Arquivo hosts", texto: "Redirecionamentos escondidos", visivel: !!motor.recursos.defender, corpo: (
-<Cartao titulo="Arquivo “hosts” do Windows">
+<Cartao titulo={`Arquivo “hosts” do ${motor.sistema === "linux" ? "Linux" : "Windows"}`}>
           <p className="mb-2 text-sm text-suave">Golpes às vezes mudam esse arquivo para levar você a um site falso quando digita o endereço certo.</p>
           <Botao disabled={!!ocupado} onClick={async () => { const r = await rodar("hosts", () => motor.verificarHosts()); if (r) setHosts(r); }}>Verificar</Botao>
           {hosts && (hosts.length === 0 ? <div className="mt-3"><Aviso tom="ok">Nenhum redirecionamento estranho.</Aviso></div> : <div className="mt-3"><Aviso>Há {hosts.length} redirecionamento(s). Se você não criou, desconfie:<ul className="mt-1 list-disc pl-5 text-xs">{hosts.map((h) => <li key={h} className="break-all">{h}</li>)}</ul></Aviso></div>)}
@@ -173,7 +173,7 @@ export function Seguranca() {
             aoVerDetalhes={setAberto} />
           {estado?.suportado ? (
             <Cartao className="text-center">
-              <p className="text-sm text-suave">{estado.itens ? "Proteção do aparelho" : "Proteção do Windows"}</p>
+              <p className="text-sm text-suave">{motor.sistema === "linux" ? "Proteção do computador" : estado.itens ? "Proteção do aparelho" : "Proteção do Windows"}</p>
               <div className="mt-3"><AnelDeSaude valor={nota} rotulo="proteção" /></div>
               <p className="mt-2 text-sm text-suave">{ajustar.length === 0 ? "Tudo em ordem por aqui." : `${ajustar.length} ponto${ajustar.length === 1 ? "" : "s"} para ajustar.`}</p>
               {ajustar.length > 0 && (

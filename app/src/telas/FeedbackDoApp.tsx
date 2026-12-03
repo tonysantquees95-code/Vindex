@@ -6,7 +6,7 @@ import { Botao } from "../ui";
 /** Feedback, relato de erro e pesquisa rápida: a página do servidor aberta aqui dentro, com o app, a versão e a plataforma. */
 export function FeedbackDoApp({ aoFechar }: { aoFechar: () => void }) {
   const motor = useMotor();
-  const endereco = `${SERVIDOR}/feedback?app=vindex&v=${BUILD > 0 ? `1.${BUILD}` : ""}&p=${motor.plataforma === "android" ? "android" : "windows"}`;
+  const endereco = `${SERVIDOR}/feedback?app=vindex&v=${BUILD > 0 ? `1.${BUILD}` : ""}&p=${motor.plataforma === "android" ? "android" : motor.sistema === "linux" ? "linux" : "windows"}`;
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-fundo">
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-5 py-3">

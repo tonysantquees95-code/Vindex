@@ -102,7 +102,7 @@ export function Desinstalar() {
 
       {restos.map(({ programa, itens }) => (
         <Cartao key={programa.id} titulo={`Sobras de ${programa.nome}`}>
-          <p className="mb-2 text-sm text-suave">O programa saiu, mas deixou isto para trás. Apagar libera espaço e não afeta o resto do Windows.</p>
+          <p className="mb-2 text-sm text-suave">O programa saiu, mas deixou isto para trás. Apagar libera espaço e não afeta o resto do sistema.</p>
           <ul className="space-y-1 text-xs">{itens.map((r) => <li key={r.caminho} className="flex justify-between gap-2 rounded-lg border border-borda px-2 py-1"><span className="min-w-0 break-all">{r.tipo === "registro" ? "Configuração: " : ""}{r.caminho}</span><span className="flex-none text-suave">{r.tipo === "pasta" ? bytes(r.bytes) : ""}</span></li>)}</ul>
           <div className="mt-3 flex gap-2">
             <Botao variante="primario" disabled={!!ocupado} onClick={() => void limpar(programa)}>{ocupado === "restos:" + programa.id ? "Apagando…" : "Apagar sobras"}</Botao>

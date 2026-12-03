@@ -1,0 +1,7 @@
+[Nemo Action]
+Name=Extrair com o Vindexial…
+Exec=vindex-desktop --extrair %F
+Icon-Name=vindex-desktop
+Selection=s
+Extensions=zip;7z;rar;tar;gz;tgz;bz2;xz;
+Quote=double

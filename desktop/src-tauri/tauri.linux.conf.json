@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": [
+      "deb"
+    ],
+    "category": "Utility",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.png"
+    ],
+    "resources": [],
+    "linux": {
+      "deb": {
+        "depends": [
+          "curl",
+          "pciutils",
+          "x11-xserver-utils"
+        ],
+        "desktopTemplate": "linux/vindex.desktop",
+        "files": {
+          "/usr/share/nemo/actions/vindex-extrair.nemo_action": "linux/vindex-extrair.nemo_action",
+          "/usr/share/nemo/actions/vindex-extrair-aqui.nemo_action": "linux/vindex-extrair-aqui.nemo_action"
+        }
+      }
+    }
+  }
+}

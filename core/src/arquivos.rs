@@ -31,7 +31,27 @@ pub fn pastas_conhecidas() -> Vec<PastaConhecida> {
         ("musicas", "Músicas", "Music"),
         ("desktop", "Área de trabalho", "Desktop"),
     ];
-    lista.iter().map(|(id, rotulo, pasta)| PastaConhecida { id: (*id).into(), rotulo: (*rotulo).into(), caminho: base.join(pasta) }).filter(|p| p.caminho.is_dir()).collect()
+    // no Linux os nomes das pastas seguem o idioma do sistema
+    let mut do_sistema = if cfg!(target_os = "linux") {
+        crate::linux::pastas_do_usuario(&std::fs::read_to_string(base.join(".config/user-dirs.dirs")).unwrap_or_default(), &base)
+    } else {
+        Default::default()
+    };
+    lista
+        .iter()
+        .map(|(id, rotulo, pasta)| {
+            let chave = match *id {
+                "downloads" => "DOWNLOAD",
+                "documentos" => "DOCUMENTS",
+                "imagens" => "PICTURES",
+                "videos" => "VIDEOS",
+                "musicas" => "MUSIC",
+                _ => "DESKTOP",
+            };
+            PastaConhecida { id: (*id).into(), rotulo: (*rotulo).into(), caminho: do_sistema.remove(chave).unwrap_or_else(|| base.join(pasta)) }
+        })
+        .filter(|p| p.caminho.is_dir())
+        .collect()
 }
 
 const MSG_FORMATOS: &str = "Formato não suportado. Funciona com ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2 e XZ.";
