@@ -27,7 +27,7 @@ public final class Suite {
     private Suite() { }
 
     static final String DONO = "tonysantquees95-code";
-    /** pacote, nome, repositório (o da Valenial AI é privado: o link vem do servidor da Valenial AI, assinado pelo GitHub e válido por poucos minutos) */
+    /** pacote, nome, repositório (o da Valeny AI é privado: o link vem do servidor da Valeny AI, assinado pelo GitHub e válido por poucos minutos) */
     public static final String[][] APPS = {
         {"tech.vetorial.vindex", "Vindexial", "Vindex-"},
         {"tech.vetorial.vortex", "Vortexial", "Vortex"},
@@ -36,12 +36,12 @@ public final class Suite {
         {"tech.vetorial.vyntem", "Vyntenial", "Vyntem"},
         {"tech.vetorial.drive", "Vetorial Drive", "Vetorial-Drive"},
         {"tech.vetorial.vexperyon", "Vexperyon", "vexperyon"},
-        {"com.tonimarques.sextafeira", "Valenial AI", "Venus-core"},
+        {"com.tonimarques.sextafeira", "Valeny AI", "Venus-core"},
     };
     static final String PACOTE_VENUS = "com.tonimarques.sextafeira";
 
     /**
-     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Valenial AI). Aqui ficam os SHA-256 dos
+     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Valeny AI). Aqui ficam os SHA-256 dos
      * certificados do Vortexial, do Vixial, do Voxix, do Vyntenial, do Vetorial Drive e do Vexperyon, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
      * (o Android só aceita atualizar por cima com a mesma chave).
      */

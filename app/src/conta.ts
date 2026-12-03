@@ -1,4 +1,4 @@
-// Vetorial ID: login único (o mesmo da Valenial AI), licença e limite de aparelhos vêm do servidor.
+// Vetorial ID: login único (o mesmo da Valeny AI), licença e limite de aparelhos vêm do servidor.
 export const SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev";
 
 export interface Licenca { acesso: boolean; apps?: { vindex?: boolean; vortex?: boolean; vyntem?: boolean }; pacote?: string; fimDoTeste?: number; renovar?: boolean; emTeste?: boolean; diasDeTesteRestantes?: number; diasPagosRestantes?: number; plano?: string; selo?: string }
@@ -66,7 +66,7 @@ export async function sair(token: string): Promise<void> {
   try { await chamar("POST", "/id/sair", {}, token); } catch { /* já saiu */ }
 }
 
-// ------------------------------------------------------------------ ponte da Valenial AI
+// ------------------------------------------------------------------ ponte da Valeny AI
 export interface Pedido { id: string; comando: "otimizar" | "diagnostico" }
 export const buscarPedidos = (token: string, plataforma: string) => chamar<{ pedidos: Pedido[] }>("GET", `/vindex/fila?plataforma=${plataforma === "android" ? "android" : "windows"}`, undefined, token).then((r) => r.pedidos);
 export const responderPedido = (token: string, id: string, corpo: { ok: boolean; resumo: string; dados?: unknown }) => chamar("POST", `/vindex/pedidos/${id}/resultado`, corpo, token);

@@ -183,7 +183,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     Ok(())
 }
 
-// ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
+// ---- Atualização em duas etapas (igual à Valeny AI): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
 struct Baixando {
     filho: std::process::Child,
     saida: std::path::PathBuf,

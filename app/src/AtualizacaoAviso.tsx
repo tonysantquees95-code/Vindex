@@ -5,7 +5,7 @@ import type { InfoVersao } from "./atualizacao";
 import { Aviso, Botao } from "./ui";
 
 /**
- * Atualização no jeito da Valenial AI: avisa da versão nova, mostra a barra do download e deixa a pessoa escolher a hora de instalar.
+ * Atualização no jeito da Valeny AI: avisa da versão nova, mostra a barra do download e deixa a pessoa escolher a hora de instalar.
  * `baixarSozinho`: começa a baixar assim que aparece (ajuste "Atualizar sozinho"); a instalação continua sendo escolha da pessoa.
  */
 export function AtualizacaoAviso({ nova, baixarSozinho, aoSemSuporte }: { nova: InfoVersao; baixarSozinho: boolean; aoSemSuporte: () => void }) {

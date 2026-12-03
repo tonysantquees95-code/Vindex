@@ -141,7 +141,7 @@ public class VindexPlugin extends Plugin {
                             .put("motivo", "Para mostrar quais apps mais usam o aparelho e deixar o Vindexial ajudar a otimizar. Só lê o tempo de uso, nunca o conteúdo.")
                             .put("obrigatoria", false).put("concedida", temUso()))
                     .put(new JSONObject().put("id", "instalar").put("rotulo", "Instalar apps da Vetorial Tech")
-                            .put("motivo", "Recomendado: deixa o Vindexial baixar e atualizar a Valenial AI, o Vortexial, o Vixial, o Voxix, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
+                            .put("motivo", "Recomendado: deixa o Vindexial baixar e atualizar a Valeny AI, o Vortexial, o Vixial, o Voxix, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
                             .put("obrigatoria", false).put("concedida", podeInstalar())));
             call.resolve(r);
         } catch (Exception e) {
@@ -319,7 +319,7 @@ public class VindexPlugin extends Plugin {
         });
     }
 
-    // ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e instalar quando a pessoa tocar.
+    // ---- Atualização em duas etapas (igual à Valeny AI): baixar com barra de andamento e instalar quando a pessoa tocar.
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";

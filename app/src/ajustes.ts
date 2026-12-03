@@ -1,9 +1,9 @@
-// Ajustes do Vindexial (cores, ícones, atualização e organização automática). Mesma ideia da Valenial AI: personalizar sem perder a identidade.
+// Ajustes do Vindexial (cores, ícones, atualização e organização automática). Mesma ideia da Valeny AI: personalizar sem perder a identidade.
 export interface CorDoTema { id: string; nome: string; destaque: string; secundaria: string }
 export const CORES: CorDoTema[] = [
   { id: "ciano", nome: "Ciano neon", destaque: "#22d3ee", secundaria: "#e879f9" },
   { id: "violeta", nome: "Violeta", destaque: "#a78bfa", secundaria: "#22d3ee" },
-  { id: "rosa", nome: "Rosa Valenial AI", destaque: "#f472b6", secundaria: "#a78bfa" },
+  { id: "rosa", nome: "Rosa Valeny AI", destaque: "#f472b6", secundaria: "#a78bfa" },
   { id: "verde", nome: "Verde", destaque: "#34d399", secundaria: "#22d3ee" },
   { id: "ambar", nome: "Âmbar", destaque: "#fbbf24", secundaria: "#f472b6" },
   { id: "azul", nome: "Azul", destaque: "#60a5fa", secundaria: "#34d399" },
@@ -71,7 +71,7 @@ export function hslParaHex(h: number, s: number, l: number): string {
   return `#${p(r)}${p(g)}${p(b)}`;
 }
 
-/** Cor secundária de uma cor escolhida: mesma saturação, matiz deslocado (como o "par" da Valenial AI). Luz mínima para ler no fundo escuro. */
+/** Cor secundária de uma cor escolhida: mesma saturação, matiz deslocado (como o "par" da Valeny AI). Luz mínima para ler no fundo escuro. */
 export function parDaCor(hex: string): string {
   const [h, s, l] = hexParaHsl(hex);
   return hslParaHex(h + 55, Math.max(s, 0.5), Math.min(Math.max(l, 0.55), 0.75));
