@@ -621,6 +621,8 @@ pub fn procurar_restos(p: &Programa) -> Vec<Resto> {
 mod testes {
     use super::*;
 
+    // caminhos que começam com / só são completos no Linux; no Windows este teste não vale
+    #[cfg(unix)]
     #[test]
     fn pastas_em_portugues() {
         let m = pastas_do_usuario("# x\nXDG_DOWNLOAD_DIR=\"$HOME/Transferências\"\nXDG_MUSIC_DIR=\"$HOME/\"\nXDG_DOCUMENTS_DIR=\"/dados/Docs\"\n", Path::new("/home/a"));
