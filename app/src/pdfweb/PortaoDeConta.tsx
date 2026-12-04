@@ -61,7 +61,7 @@ export function usePortao(aoSituacao: (s: Situacao) => void): { liberar: () => P
       <h2 className="text-xl font-extrabold">Quase lá! Seu arquivo está pronto.</h2>
       <p className="mt-2 text-sm text-suave">Entre com o seu <b>Vetorial ID</b> ou crie um agora, é grátis e leva um minuto. Assim a gente sabe quem usa o Vindexial PDF e continua melhorando.</p>
       <ul className="mt-3 space-y-1 text-sm text-suave">
-        <li>✓ Até <b className="text-texto">10 downloads por dia</b>, de graça</li>
+        <li>✓ Até <b className="text-texto">Downloads sem limite</b>, de graça</li>
         <li>✓ Seus arquivos continuam só no seu aparelho</li>
       </ul>
       {msg && <p role="alert" className="mt-3 text-sm text-aviso">{msg}</p>}

@@ -1,4 +1,4 @@
-// Vindexial PDF na web: baixar pede o Vetorial ID (grátis) e conta até 10 downloads por dia por conta; plano pago não tem limite.
+// Vindexial PDF na web: baixar pede o Vetorial ID (grátis) sem limite de downloads (o servidor só conta o uso).
 // O arquivo nunca sai do aparelho: o servidor só recebe "este ID fez mais um download".
 import { SERVIDOR } from "../conta.ts";
 

@@ -7,6 +7,8 @@ import type { Miniaturas } from "./navegador.ts";
 import { ENTRADAS, FERRAMENTAS, FORMATOS, GRUPOS, formatosDe, emZip, valoresIniciais, type ArquivoPdf, type Campo, type Execucao, type Ferramenta, type Formato, type Valores } from "./ferramentas.ts";
 import type { SaidaPdf } from "./saida.ts";
 import { EditorDeMarcas } from "./EditorDeMarcas.tsx";
+import { OrganizarPaginas } from "./OrganizarPaginas.tsx";
+import { alternarNa, anotarRecente, buscar, gravarFavoritas, lerFavoritas, lerRecentes } from "./preferencias.ts";
 
 const LIMITE = 150 * 1024 * 1024;
 const tamanho = (n: number): string => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
@@ -151,6 +153,7 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
       if (f.varios && f.id === "juntar" && arquivos.length < 2) throw new Error("Escolha pelo menos 2 PDFs para juntar.");
       const r = await f.rodar(arquivos, v, senhaUsada ?? (senha || undefined), (feito, total) => setRodando({ feito, total }));
       setRes(r);
+      anotarRecente(f.id);
     } catch (e) {
       if (e instanceof SenhaDoPdf && f.id !== "desbloquear") { setSenha((s) => (s === null ? "" : s)); setErro(e.message); }
       else setErro(e instanceof Error ? e.message : "Não consegui concluir. Tente de novo.");
@@ -199,7 +202,10 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
         {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && campoMarcas && (senha === null || senha !== "") && (
           <EditorDeMarcas dados={arquivos[0].dados} senha={senha || undefined} campo={campoMarcas} valor={String(v.marcas ?? "")} aoMudar={(t) => { setV((a) => ({ ...a, [campoMarcas.id]: t })); setRes(null); }} />
         )}
-        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && !campoMarcas && (senha === null || senha !== "") && (
+        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && f.id === "organizar" && (senha === null || senha !== "") && (
+          <OrganizarPaginas dados={arquivos[0].dados} senha={senha || undefined} texto={String(v.ordem ?? "")} aoTexto={(t) => { setV((a) => ({ ...a, ordem: t })); setRes(null); }} />
+        )}
+        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && f.id !== "organizar" && !campoMarcas && (senha === null || senha !== "") && (
           <FaixaDePaginas dados={arquivos[0].dados} senha={senha || undefined} texto={campoPaginas ? String(v.paginas ?? "") : null} vazioVaiTodas={!!campoPaginas?.rotulo.includes("vazio")}
             aoTexto={(t) => { setV((a) => ({ ...a, paginas: t })); setRes(null); }} />
         )}
@@ -238,12 +244,18 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
   );
 }
 
-function CartaoDaFerramenta({ x, abrir }: { x: Ferramenta; abrir: (id: string) => void }) {
+function CartaoDaFerramenta({ x, abrir, favorita, favoritar }: { x: Ferramenta; abrir: (id: string) => void; favorita: boolean; favoritar: (id: string) => void }) {
   return (
-    <button type="button" onClick={() => abrir(x.id)} className="flex min-h-[88px] items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left transition hover:border-neon/50 hover:bg-white/[0.07]">
-      <span className="grid size-11 flex-none place-items-center rounded-xl bg-neon/15 text-neon"><Icone nome={x.icone} tam={24} /></span>
-      <span className="min-w-0"><span className="block text-sm font-bold">{x.nome}</span><span className="mt-0.5 block text-xs leading-snug text-suave">{x.texto}</span></span>
-    </button>
+    <div className="relative">
+      <button type="button" onClick={() => abrir(x.id)} className="flex size-full min-h-[88px] items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pr-12 text-left transition hover:border-neon/50 hover:bg-white/[0.07]">
+        <span className="grid size-11 flex-none place-items-center rounded-xl bg-neon/15 text-neon"><Icone nome={x.icone} tam={24} /></span>
+        <span className="min-w-0"><span className="block text-sm font-bold">{x.nome}</span><span className="mt-0.5 block text-xs leading-snug text-suave">{x.texto}</span></span>
+      </button>
+      <button type="button" aria-pressed={favorita} aria-label={`${favorita ? "Tirar dos favoritos" : "Favoritar"}: ${x.nome}`} onClick={() => favoritar(x.id)}
+        className={`absolute right-1 top-1 grid size-11 place-items-center rounded-full hover:bg-white/10 ${favorita ? "text-neon" : "text-suave"}`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill={favorita ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z" /></svg>
+      </button>
+    </div>
   );
 }
 const GRADE = "grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
@@ -256,14 +268,42 @@ export function FerramentasPdf({ saida, cabeca, depois, comAbas = false, inicial
   const setAberta = (id: string | null) => { setAbertaEstado(id); aoMudar?.(id); };
   useEffect(() => { const volta = () => setAbertaEstado(null); window.addEventListener("vindexpdf-voltar", volta); return () => window.removeEventListener("vindexpdf-voltar", volta); }, []);
   const f = FERRAMENTAS.find((x) => x.id === aberta);
+  const [termo, setTermo] = useState("");
+  const [favoritas, setFavoritas] = useState(lerFavoritas);
+  const favoritar = (id: string) => setFavoritas((l) => { const n = alternarNa(l, id); gravarFavoritas(n); return n; });
   useEffect(() => { window.scrollTo?.({ top: 0 }); }, [aberta]);
   if (f) return <PainelDaFerramenta key={f.id} f={f} saida={saida} aoVoltar={() => setAberta(null)} />;
   const abas: { id: Formato | "todas"; nome: string; n: number }[] = [{ id: "todas", nome: "Todas", n: FERRAMENTAS.length }, ...FORMATOS.map((x) => ({ id: x.id, nome: x.nome, n: FERRAMENTAS.filter((y) => formatosDe(y).includes(x.id)).length }))];
   const formato = FORMATOS.find((x) => x.id === aba);
+  const cartao = (x: Ferramenta) => <CartaoDaFerramenta key={x.id} x={x} abrir={setAberta} favorita={favoritas.includes(x.id)} favoritar={favoritar} />;
+  const porId = (ids: string[]) => ids.flatMap((id) => FERRAMENTAS.filter((x) => x.id === id));
+  const recentes = porId(lerRecentes()), minhas = porId(favoritas);
+  const achadas = termo.trim() ? buscar(FERRAMENTAS, termo) : null;
+  const TITULO = "mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-suave";
   return (
     <div className="space-y-6">
       {cabeca}
-      {comAbas && (
+      <input type="search" aria-label="Buscar ferramenta" placeholder="Buscar ferramenta: juntar, senha, Word…" value={termo} onChange={(e) => setTermo(e.target.value)} className={CAMPO} />
+      {!achadas && recentes.length > 0 && (
+        <section aria-label="Usadas por último">
+          <h2 className={TITULO}>Usadas por último</h2>
+          <div className="flex flex-wrap gap-3">
+            {recentes.map((x) => (
+              <button key={x.id} type="button" aria-label={`Abrir de novo: ${x.nome}`} onClick={() => setAberta(x.id)} className="flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-sm hover:border-neon/50 hover:bg-white/10">
+                <span className="text-neon"><Icone nome={x.icone} tam={18} /></span>{x.nome}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      {!achadas && minhas.length > 0 && <section aria-label="Favoritas"><h2 className={TITULO}>Favoritas</h2><div className={GRADE}>{minhas.map(cartao)}</div></section>}
+      {achadas && (
+        <section aria-label="Resultado da busca">
+          <p className="mb-3 text-sm text-suave" aria-live="polite">{achadas.length ? `${achadas.length} ${achadas.length === 1 ? "ferramenta" : "ferramentas"}` : "Nenhuma ferramenta com esse nome. Tente outra palavra."}</p>
+          <div className={GRADE}>{achadas.map(cartao)}</div>
+        </section>
+      )}
+      {!achadas && comAbas && (
         <div role="tablist" aria-label="Formato do arquivo" className="flex flex-wrap gap-3">
           {abas.map((x) => {
             const sel = aba === x.id;
@@ -277,11 +317,11 @@ export function FerramentasPdf({ saida, cabeca, depois, comAbas = false, inicial
           })}
         </div>
       )}
-      <div id="painel-das-ferramentas" role={comAbas ? "tabpanel" : undefined} aria-labelledby={comAbas ? `aba-${aba}` : undefined} className="space-y-6">
+      {!achadas && <div id="painel-das-ferramentas" role={comAbas ? "tabpanel" : undefined} aria-labelledby={comAbas ? `aba-${aba}` : undefined} className="space-y-6">
         {comAbas && formato ? (
           <section aria-label={formato.nome}>
             <p className="mb-3 text-sm text-suave">{formato.texto}</p>
-            <div className={GRADE}>{FERRAMENTAS.filter((x) => formatosDe(x).includes(formato.id)).map((x) => <CartaoDaFerramenta key={x.id} x={x} abrir={setAberta} />)}</div>
+            <div className={GRADE}>{FERRAMENTAS.filter((x) => formatosDe(x).includes(formato.id)).map(cartao)}</div>
           </section>
         ) : GRUPOS.map((g) => {
           const itens = FERRAMENTAS.filter((x) => x.grupo === g.id);
@@ -289,11 +329,11 @@ export function FerramentasPdf({ saida, cabeca, depois, comAbas = false, inicial
           return (
             <section key={g.id} aria-label={g.nome}>
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-suave">{g.nome}</h2>
-              <div className={GRADE}>{itens.map((x) => <CartaoDaFerramenta key={x.id} x={x} abrir={setAberta} />)}</div>
+              <div className={GRADE}>{itens.map(cartao)}</div>
             </section>
           );
         })}
-      </div>
+      </div>}
       {depois}
     </div>
   );

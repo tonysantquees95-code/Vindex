@@ -55,6 +55,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 48, data: "2026-11-29", tipo: "novo", titulo: "Vexperyon na suíte", texto: "No Android, o Vindexial agora também reconhece o Vexperyon, o painel de testes da Vetorial: mostra se está instalado, instala e atualiza junto com os outros apps da suíte." },
   { id: 49, data: "2026-12-02", tipo: "melhoria", titulo: "O Vindex agora é Vindexial", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
   { id: 50, data: "2026-12-03", tipo: "novo", titulo: "Vindexial para Linux", texto: "O Vindexial agora também existe para Linux (Linux Mint, Ubuntu e parecidos), com as mesmas telas do Windows. Quando precisa de administrador, quem pede a senha é o próprio sistema." },
+  { id: 51, data: "2026-12-04", tipo: "melhoria", titulo: "PDF: busca, favoritos e páginas arrastáveis", texto: "Nas ferramentas de PDF agora tem busca, as usadas por último e favoritos (toque na estrela). Em Organizar páginas você vê as miniaturas e arrasta para mudar a ordem, sem precisar escrever os números." }
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

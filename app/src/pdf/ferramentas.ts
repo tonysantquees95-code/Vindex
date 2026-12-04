@@ -137,11 +137,11 @@ export const FERRAMENTAS: Ferramenta[] = [
     }
   },
   {
-    id: "organizar", nome: "Organizar páginas", texto: "Muda a ordem das páginas (e repete ou tira algumas) escrevendo a nova ordem.", icone: "pdf_organizar", grupo: "organizar", entrada: "pdf", varios: false,
-    campos: [{ id: "ordem", tipo: "texto", rotulo: "Nova ordem das páginas", dica: "Exemplo: 3, 1-2, 5 (as que não aparecem saem do arquivo)" }],
+    id: "organizar", nome: "Organizar páginas", texto: "Arraste as páginas para mudar a ordem, ou tire as que não quer.", icone: "pdf_organizar", grupo: "organizar", entrada: "pdf", varios: false,
+    campos: [{ id: "ordem", tipo: "texto", rotulo: "Nova ordem (se preferir escrever)", dica: "Exemplo: 3, 1-2, 5 (as que não aparecem saem do arquivo)" }],
     async rodar(a, v, senha) {
       const total = await ed.contarPaginas(a[0].dados, senha);
-      const ordem = lerPaginas(txt(v, "ordem"), total);
+      const ordem = paginasOuTodas(txt(v, "ordem"), total);
       return { saidas: [pdf(`${semExtensao(a[0].nome)} (organizado).pdf`, await ed.organizar(a[0].dados, ordem.map((origem) => ({ origem, graus: 0 })), senha))] };
     }
   },

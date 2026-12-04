@@ -30,7 +30,7 @@ export function PdfWeb() {
   const [ajuda, setAjuda] = useState(false);
   const [hoje, setHoje] = useState<Situacao | null>(null);
   const { liberar, janela } = usePortao(setHoje);
-  // baixar e compartilhar passam pelo Vetorial ID e pelo limite diário (10 por conta; plano pago sem limite)
+  // baixar e compartilhar passam pelo Vetorial ID (sem limite de downloads)
   const saida: SaidaPdf = {
     salvar: async (d, n, m) => ((await liberar()) ? saidaNavegador.salvar(d, n, m) : null),
     compartilhar: podeCompartilharNoNavegador() ? async (d, n, m) => { if (await liberar()) await saidaNavegador.compartilhar!(d, n, m); } : undefined
@@ -87,7 +87,7 @@ export function PdfWeb() {
 /** Embaixo das ferramentas: o que o Vindexial PDF é e a vitrine da suíte Vetorial Tech. Só aparece na tela inicial. */
 function Sobre() {
   const ponto = [
-    ["Grátis com o Vetorial ID", "Use à vontade e baixe até 10 arquivos por dia. Para baixar, entre com o Vetorial ID (grátis, leva um minuto)."],
+    ["Grátis com o Vetorial ID", "Use e baixe à vontade, sem limite. Para baixar, entre com o Vetorial ID (grátis, leva um minuto)."],
     ["Seus arquivos ficam com você", "A conversão acontece no seu celular ou computador. Nada é enviado para um servidor, por isso serve até para documentos pessoais."],
     ["Do jeito que você usa", "Veja as páginas, escolha as que quer, converta entre PDF, Word e Excel e salve ou compartilhe na hora."],
     ["Vira um aplicativo", "Coloque na tela inicial do celular ou do computador e abra com um toque, até sem internet."]

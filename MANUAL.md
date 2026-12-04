@@ -11,7 +11,7 @@ Otimizador, organizador, cofre, leitor de documentos, ferramentas de PDF e scann
 
 ## Regras
 - A página `/pdf/` do site é montada pelo servidor a partir deste repositório: mexeu em PDF, rode a publicação do servidor de novo.
-- Limite de 10 downloads/dia no Vindex PDF web é decisão de negócio: não mexa sem pedido.
+- Vindex PDF web sem limite de downloads (pede só o Vetorial ID) é decisão de negócio: não mexa sem pedido.
 
 ## Padrão da suíte (vale para este app)
 - `novidades.ts` / `Novidades.kt`: tela "O que há de novo"; `apresentacao.ts`: tour e termos (`VERSAO_DOS_TERMOS`).
@@ -31,6 +31,8 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-04 | Ferramentas de PDF: busca, usadas por último, favoritas e Organizar páginas arrastando as miniaturas | `app/src/pdf/preferencias.ts`, `OrganizarPaginas.tsx`, `GradeDeFerramentas.tsx` |
+| 2026-12-04 | Vindexial PDF web sem limite diário de downloads (continua pedindo o Vetorial ID) | `servidor/src/pdf/uso.js` (repositório do servidor), `app/src/pdfweb/` |
 | 2026-12-03 | Versão para Linux (pacote `.deb`): inicialização, discos, vídeo, proteção, programas e atualização próprios; mesmas telas do Windows | `core/src/linux.rs`, `desktop/src-tauri/tauri.linux.conf.json`, `desktop/src-tauri/linux/`, job `linux` do fluxo |
 | 2026-12-02 | Nome visível passou de Vindex para Vindexial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 02/12/2026 | Ferramentas de PDF no site (`/pdf/`) com modo claro/escuro (botão ☀/☾, mesma escolha do vetorial.tech, chave `vt-tema`); o app instalado não muda | `app/src/pdfweb/main.tsx`, `web.css` |
