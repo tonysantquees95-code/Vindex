@@ -7,6 +7,7 @@ import type { Miniaturas } from "./navegador.ts";
 import { ENTRADAS, FERRAMENTAS, FORMATOS, GRUPOS, formatosDe, emZip, valoresIniciais, type ArquivoPdf, type Campo, type Execucao, type Ferramenta, type Formato, type Valores } from "./ferramentas.ts";
 import type { SaidaPdf } from "./saida.ts";
 import { EditorDeMarcas } from "./EditorDeMarcas.tsx";
+import { EditorDeTarjas } from "./EditorDeTarjas.tsx";
 import { OrganizarPaginas } from "./OrganizarPaginas.tsx";
 import { alternarNa, anotarRecente, buscar, gravarFavoritas, lerFavoritas, lerRecentes } from "./preferencias.ts";
 
@@ -33,7 +34,7 @@ function Escolha({ valor, opcoes, aoMudar, rotulo }: { valor: string; opcoes: { 
 const CAMPO = "min-h-11 w-full rounded-xl border border-borda bg-fundo px-3 text-base text-texto outline-none focus:border-neon";
 
 function CampoDeTela({ c, v, mudar }: { c: Campo; v: Valores; mudar: (id: string, x: string | number | boolean) => void }) {
-  if (c.tipo === "marcas") return null; // o editor da página aparece dentro do cartão do arquivo
+  if (c.tipo === "marcas" || c.tipo === "tarjas") return null; // o editor da página aparece dentro do cartão do arquivo
   const rotulo = <span className="mb-1.5 block text-sm font-medium">{c.rotulo}</span>;
   if (c.tipo === "sim") return <div className="flex min-h-11 items-center justify-between gap-3"><span className="text-sm font-medium">{c.rotulo}</span><Interruptor ligado={v[c.id] === true} aoMudar={(x) => mudar(c.id, x)} rotulo={c.rotulo} /></div>;
   if (c.tipo === "escolha") return <div>{rotulo}<Escolha valor={String(v[c.id])} opcoes={c.opcoes} aoMudar={(x) => mudar(c.id, x)} rotulo={c.rotulo} /></div>;
@@ -168,8 +169,9 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
   const zip = async () => { if (res) await guardar({ nome: "Vindexial PDF.zip", dados: await emZip(res.saidas), mime: "application/zip" }); };
 
   useEffect(() => { setAviso(""); }, [res]);
-  const visiveis = f.campos.filter((c) => !c.so || c.so(v));
+  const visiveis = f.campos.filter((c) => c.tipo !== "tarjas" && (!c.so || c.so(v)));
   const campoMarcas = f.campos.find((c): c is Extract<Campo, { tipo: "marcas" }> => c.tipo === "marcas");
+  const campoTarjas = f.campos.find((c) => c.tipo === "tarjas");
   const campoPaginas = visiveis.find((c) => c.id === "paginas" && c.tipo === "texto");
   const aceita = ENTRADAS[f.entrada].aceita;
 
@@ -202,10 +204,13 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
         {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && campoMarcas && (senha === null || senha !== "") && (
           <EditorDeMarcas dados={arquivos[0].dados} senha={senha || undefined} campo={campoMarcas} valor={String(v.marcas ?? "")} aoMudar={(t) => { setV((a) => ({ ...a, [campoMarcas.id]: t })); setRes(null); }} />
         )}
+        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && campoTarjas && (senha === null || senha !== "") && (
+          <EditorDeTarjas key={arquivos[0].nome + arquivos[0].dados.length} dados={arquivos[0].dados} senha={senha || undefined} valor={String(v.tarjas ?? "")} aoMudar={(t) => { setV((a) => ({ ...a, tarjas: t })); setRes(null); }} />
+        )}
         {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && f.id === "organizar" && (senha === null || senha !== "") && (
           <OrganizarPaginas dados={arquivos[0].dados} senha={senha || undefined} texto={String(v.ordem ?? "")} aoTexto={(t) => { setV((a) => ({ ...a, ordem: t })); setRes(null); }} />
         )}
-        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && f.id !== "organizar" && !campoMarcas && (senha === null || senha !== "") && (
+        {arquivos.length === 1 && f.entrada === "pdf" && !f.varios && f.id !== "organizar" && !campoMarcas && !campoTarjas && (senha === null || senha !== "") && (
           <FaixaDePaginas dados={arquivos[0].dados} senha={senha || undefined} texto={campoPaginas ? String(v.paginas ?? "") : null} vazioVaiTodas={!!campoPaginas?.rotulo.includes("vazio")}
             aoTexto={(t) => { setV((a) => ({ ...a, paginas: t })); setRes(null); }} />
         )}

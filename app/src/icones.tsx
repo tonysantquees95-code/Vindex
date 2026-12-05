@@ -13,7 +13,7 @@ function Svg({ children, tam = 24, style, ...r }: SVGProps<SVGSVGElement> & { ta
 }
 const L = { fill: "none" } as const;
 
-export type NomeIcone = "camera" | "inicio" | "disco" | "painel" | "otimizar" | "arquivos" | "regras" | "descompactar" | "seguranca" | "cofre" | "conta" | "ajustes" | "menu" | "fechar" | "atualizar" | "rede" | "pasta" | "recentes" | "imagens" | "videos" | "audios" | "documentos" | "planilhas" | "apresentacoes" | "compactados" | "instaladores" | "codigo" | "outros" | "apps" | "desempenho" | "widgets" | "voltar" | "compartilhar" | "salvar" | "imprimir" | "editar" | "mais" | "caneta" | "marcatexto" | "texto" | "assinatura" | "desfazer" | "buscar" | "noite" | "renomear" | "info" | "lixo" | "mais_item" | "pdf_juntar" | "pdf_dividir" | "pdf_extrair" | "pdf_apagar" | "pdf_organizar" | "pdf_girar" | "pdf_cortar" | "pdf_marca" | "pdf_numero" | "pdf_senha" | "pdf_abrir" | "pdf_reparar" | "pdf_comprimir" | "pdf_de_imagem" | "pdf_para_imagem" | "pdf_doc" | "pdf_texto" | "pdf_comparar" | "visto" | "calendario" | "filtros" | "espelhar" | "olho" | "mover" | "seta" | "borrar" | "tarja" | "tamanho";
+export type NomeIcone = "pdf_tarja" | "pdf_limpar" | "pdf_achatar" | "pdf_folha" | "camera" | "inicio" | "disco" | "painel" | "otimizar" | "arquivos" | "regras" | "descompactar" | "seguranca" | "cofre" | "conta" | "ajustes" | "menu" | "fechar" | "atualizar" | "rede" | "pasta" | "recentes" | "imagens" | "videos" | "audios" | "documentos" | "planilhas" | "apresentacoes" | "compactados" | "instaladores" | "codigo" | "outros" | "apps" | "desempenho" | "widgets" | "voltar" | "compartilhar" | "salvar" | "imprimir" | "editar" | "mais" | "caneta" | "marcatexto" | "texto" | "assinatura" | "desfazer" | "buscar" | "noite" | "renomear" | "info" | "lixo" | "mais_item" | "pdf_juntar" | "pdf_dividir" | "pdf_extrair" | "pdf_apagar" | "pdf_organizar" | "pdf_girar" | "pdf_cortar" | "pdf_marca" | "pdf_numero" | "pdf_senha" | "pdf_abrir" | "pdf_reparar" | "pdf_comprimir" | "pdf_de_imagem" | "pdf_para_imagem" | "pdf_doc" | "pdf_texto" | "pdf_comparar" | "visto" | "calendario" | "filtros" | "espelhar" | "olho" | "mover" | "seta" | "borrar" | "tarja" | "tamanho";
 
 const DESENHOS: Record<NomeIcone, ReactElement> = {
   inicio: <g {...L}><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z" /></g>,
@@ -73,6 +73,10 @@ const DESENHOS: Record<NomeIcone, ReactElement> = {
   info: <g {...L}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.2M12 7.8v.4" /></g>,
   lixo: <g {...L}><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7" /></g>,
   mais_item: <g {...L}><path d="M12 5v14M5 12h14" /></g>,
+  pdf_tarja: <g {...L}><path d="M6 3.5h8l4 4v13H6z" /><path d="M9 10h6" /><rect x="8.5" y="13" width="7" height="3.5" rx=".8" fill="currentColor" /></g>,
+  pdf_limpar: <g {...L}><path d="M6 3.5h8l4 4v13H6z" /><path d="m9.5 11.5 5 5M14.5 11.5l-5 5" /></g>,
+  pdf_achatar: <g {...L}><path d="m12 4 8 4-8 4-8-4zM4 13.5l8 4 8-4M4 20.5h16" /></g>,
+  pdf_folha: <g {...L}><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M12 3.5v17M4 12h16" /></g>,
   pdf_juntar: <g {...L}><rect x="3.5" y="4" width="9" height="11" rx="2" /><rect x="11.5" y="9" width="9" height="11" rx="2" /></g>,
   pdf_dividir: <g {...L}><path d="M6 3.5h8l4 4v13H6z" /><path d="M3 12h18" strokeDasharray="2 2.5" /></g>,
   pdf_extrair: <g {...L}><path d="M6 3.5h8l4 4v3.5" /><path d="M6 3.5v17h6" /><path d="M14 17h7M18 14l3 3-3 3" /></g>,

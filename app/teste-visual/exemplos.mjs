@@ -55,6 +55,12 @@ export async function pdfContrato(versao) {
   linhas.forEach((t, k) => pg.drawText(t, { x: 50, y: 780 - k * 26, size: 14, font: f }));
   return d.save();
 }
+export async function pdfComCampo() {
+  const d = await PDFDocument.create();
+  const pg = d.addPage([595, 842]);
+  const c = d.getForm().createTextField("nome"); c.setText("Maria da Silva"); c.addToPage(pg, { x: 60, y: 700, width: 300, height: 30 });
+  return Buffer.from(await d.save());
+}
 export const csv = () => new TextEncoder().encode("nome;idade;cidade\nAna;30;Porto Alegre\nBruno;41;Canoas\n");
 export const txt = () => new TextEncoder().encode("Lista de compras\n\n- arroz\n- feijão\n- café\n");
 

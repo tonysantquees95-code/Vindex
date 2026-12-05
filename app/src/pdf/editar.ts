@@ -7,9 +7,9 @@ import { dataDeHoje, marcaDeFormulario } from "../leitor/formulario.ts";
 
 export class SenhaDoPdf extends Error { constructor(msg = "Este PDF tem senha.") { super(msg); this.name = "SenhaDoPdf"; } }
 
-const SALVAR = { useObjectStreams: true } as const;
+export const SALVAR = { useObjectStreams: true } as const;
 
-async function abrir(dados: Uint8Array, senha?: string): Promise<PDFDocument> {
+export async function abrir(dados: Uint8Array, senha?: string): Promise<PDFDocument> {
   try {
     return await PDFDocument.load(dados, { password: senha, updateMetadata: false });
   } catch (e) {

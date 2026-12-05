@@ -3,6 +3,8 @@
 import JSZip from "jszip";
 import type { NomeIcone } from "../icones";
 import * as ed from "./editar.ts";
+import { achatar, porFolha, removerMetadados } from "./limpar.ts";
+import { lerTarjas } from "./tarjas.ts";
 import { fatorDoTamanho, lerEdicao, type TipoDeMarca } from "./marcas.ts";
 import { blocosDe, gruposDe, lerPaginas, rotuloDe, todas } from "./paginas.ts";
 
@@ -16,6 +18,8 @@ export type Campo =
   | { id: string; tipo: "sim"; rotulo: string; padrao: boolean; so?: (v: Valores) => boolean }
   | { id: string; tipo: "senha"; rotulo: string; dica?: string; so?: (v: Valores) => boolean }
   /** Editor "toque na página": guarda as marcas como texto (JSON de `Edicao`). `ferramentas` = o que a pessoa pode colocar. */
+  /** Editor "arraste para cobrir": guarda as tarjas como texto (JSON de `Tarja[]`). */
+  | { id: string; tipo: "tarjas"; rotulo: string; so?: (v: Valores) => boolean }
   | { id: string; tipo: "marcas"; rotulo: string; ferramentas: TipoDeMarca[]; so?: (v: Valores) => boolean };
 export type Grupo = "organizar" | "otimizar" | "converter" | "editar" | "seguranca";
 export const GRUPOS: { id: Grupo; nome: string }[] = [
@@ -359,6 +363,40 @@ export const FERRAMENTAS: Ferramenta[] = [
     }
   },
   {
+    id: "censurar", nome: "Censurar (tarja preta)", texto: "Esconde de vez o que for sigiloso: arraste sobre o trecho. As páginas viram imagem, então o texto do PDF deixa de ser selecionável.", icone: "pdf_tarja", grupo: "seguranca", entrada: "pdf", varios: false,
+    campos: [{ id: "tarjas", tipo: "tarjas", rotulo: "O que esconder" }],
+    async rodar(a, v, senha, progresso) {
+      const tarjas = lerTarjas(v.tarjas);
+      const { censurar } = await import("./navegador.ts");
+      return { saidas: [pdf(`${semExtensao(a[0].nome)} (censurado).pdf`, await censurar(a[0].dados, tarjas, senha, progresso))], nota: `${tarjas.length} ${tarjas.length === 1 ? "tarja aplicada" : "tarjas aplicadas"}. Abra o arquivo e confira antes de enviar.` };
+    }
+  },
+  {
+    id: "metadados", nome: "Remover metadados", texto: "Apaga de uma vez autor, programa, datas e outros dados escondidos, inclusive o local das fotos em JPEG.", icone: "pdf_limpar", grupo: "seguranca", entrada: "pdf", varios: false, campos: [],
+    async rodar(a, _v, senha) {
+      return { saidas: [pdf(`${semExtensao(a[0].nome)} (sem metadados).pdf`, await removerMetadados(a[0].dados, senha))], nota: "O nome do arquivo e o que está escrito nas páginas não mudam." };
+    }
+  },
+  {
+    id: "achatar", nome: "Achatar PDF", texto: "Junta campos preenchidos, assinaturas e anotações à página, para ninguém mudar ou mover.", icone: "pdf_achatar", grupo: "editar", entrada: "pdf", varios: false, campos: [],
+    async rodar(a, _v, senha) {
+      const r = await achatar(a[0].dados, senha);
+      if (!r.achatados && !r.ficaram) throw new Error("Este PDF não tem campos nem anotações para achatar.");
+      const nota = `${r.achatados} ${r.achatados === 1 ? "item achatado" : "itens achatados"}.` + (r.ficaram ? ` ${r.ficaram} não puderam ser achatados e continuam como estavam.` : "");
+      return { saidas: [pdf(`${semExtensao(a[0].nome)} (achatado).pdf`, r.dados)], nota };
+    }
+  },
+  {
+    id: "por-folha", nome: "Várias páginas por folha", texto: "Coloca 2, 4, 6, 9 ou 16 páginas em cada folha A4, para economizar papel.", icone: "pdf_folha", grupo: "organizar", entrada: "pdf", varios: false,
+    campos: [
+      { id: "quantas", tipo: "escolha", rotulo: "Páginas por folha", padrao: "2", opcoes: ["2", "4", "6", "9", "16"].map((n) => ({ id: n, nome: n })) },
+      { id: "borda", tipo: "sim", rotulo: "Linha em volta de cada página", padrao: true }
+    ],
+    async rodar(a, v, senha) {
+      return { saidas: [pdf(`${semExtensao(a[0].nome)} (${v.quantas} por folha).pdf`, await porFolha(a[0].dados, num(v, "quantas"), v.borda === true, senha))] };
+    }
+  },
+  {
     id: "proteger", nome: "Proteger com senha", texto: "Coloca uma senha no PDF: quem não tiver a senha não consegue abrir.", icone: "pdf_senha", grupo: "seguranca", entrada: "pdf", varios: false,
     campos: [
       { id: "nova", tipo: "senha", rotulo: "Senha", dica: "Pelo menos 4 caracteres. Guarde bem: não dá para recuperar." }, { id: "repetir", tipo: "senha", rotulo: "Repita a senha" },
@@ -383,7 +421,7 @@ export const ferramentaPorId = (id: string): Ferramenta | undefined => FERRAMENT
 /** Valores iniciais dos campos. */
 export function valoresIniciais(f: Ferramenta): Valores {
   const v: Valores = {};
-  for (const c of f.campos) v[c.id] = c.tipo === "sim" ? c.padrao : c.tipo === "senha" ? "" : c.tipo === "texto" ? c.padrao ?? "" : c.tipo === "marcas" ? "" : c.padrao;
+  for (const c of f.campos) v[c.id] = c.tipo === "sim" ? c.padrao : c.tipo === "senha" ? "" : c.tipo === "texto" ? c.padrao ?? "" : c.tipo === "marcas" || c.tipo === "tarjas" ? "" : c.padrao;
   return v;
 }
 

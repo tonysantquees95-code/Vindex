@@ -2,6 +2,7 @@
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { abrirPdf } from "../leitor/pdf.ts";
 import { imagensParaPdf } from "./editar.ts";
+import type { Tarja } from "./tarjas.ts";
 
 export interface Progresso { (feito: number, total: number): void }
 export interface PaginaImagem { pagina: number; dados: Uint8Array; largura: number; altura: number }
@@ -14,7 +15,7 @@ function bytesDoCanvas(c: HTMLCanvasElement, tipo: "jpeg" | "png", qualidade: nu
 }
 
 /** Desenha as páginas pedidas (ou todas) como imagens. `escala` 1 = 72 ppp; 2 = 144 ppp. */
-export async function paginasComoImagens(dados: Uint8Array, o: { escala?: number; formato?: "jpeg" | "png"; qualidade?: number; paginas?: number[]; senha?: string; progresso?: Progresso }): Promise<PaginaImagem[]> {
+export async function paginasComoImagens(dados: Uint8Array, o: { escala?: number; formato?: "jpeg" | "png"; qualidade?: number; paginas?: number[]; senha?: string; progresso?: Progresso; pintar?: (ctx: CanvasRenderingContext2D, pagina: number, w: number, h: number) => void }): Promise<PaginaImagem[]> {
   const doc = await abrirPdf(dados, o.senha);
   try {
     const lista = o.paginas ?? Array.from({ length: doc.numPages }, (_, i) => i);
@@ -29,6 +30,7 @@ export async function paginasComoImagens(dados: Uint8Array, o: { escala?: number
       const ctx = c.getContext("2d")!;
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
       await pagina.render({ canvasContext: ctx, viewport: vp }).promise;
+      o.pintar?.(ctx, lista[k], c.width, c.height);
       saida.push({ pagina: lista[k], dados: await bytesDoCanvas(c, o.formato ?? "jpeg", o.qualidade ?? 0.9), largura: c.width, altura: c.height });
       pagina.cleanup();
       o.progresso?.(k + 1, lista.length);
@@ -46,6 +48,33 @@ export async function comprimirForte(dados: Uint8Array, nivel: "media" | "alta",
   return reduzirPaginas(pdf, 1 / escala);
 }
 
+/**
+ * Censurar: TODAS as páginas viram imagem, com as tarjas pintadas nos próprios pixels, num arquivo novo.
+ * Nada do original (texto por baixo, imagens compartilhadas, links, metadados) é copiado.
+ */
+export async function censurar(dados: Uint8Array, tarjas: Tarja[], senha?: string, progresso?: Progresso): Promise<Uint8Array> {
+  if (!tarjas.length) throw new Error("Marque pelo menos uma tarja: arraste o dedo sobre o que quer esconder.");
+  const escala = 2;
+  const medidas: [number, number][] = [];
+  const doc = await abrirPdf(dados, senha);
+  try {
+    for (let n = 1; n <= doc.numPages; n++) { const v = (await doc.getPage(n)).getViewport({ scale: 1 }); medidas.push([v.width, v.height]); }
+  } finally { void doc.destroy(); }
+  if (tarjas.some((t) => t.p > medidas.length)) throw new Error("Há uma tarja em uma página que não existe. Limpe e marque de novo.");
+  const paginas = await paginasComoImagens(dados, {
+    escala, formato: "jpeg", qualidade: 0.88, senha, progresso,
+    pintar: (ctx, pagina, w, h) => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#000";
+      for (const t of tarjas) if (t.p === pagina + 1) { const x = Math.floor(t.x * w), y = Math.floor(t.y * h); ctx.fillRect(x, y, Math.ceil((t.x + t.w) * w) - x, Math.ceil((t.y + t.h) * h) - y); }
+    }
+  });
+  const saida = await PDFDocument.create();
+  for (const p of paginas) {
+    const [w, h] = medidas[p.pagina]!;
+    saida.addPage([w, h]).drawImage(await saida.embedJpg(p.dados), { x: 0, y: 0, width: w, height: h });
+  }
+  return saida.save({ useObjectStreams: true });
+}
 
 async function reduzirPaginas(pdf: Uint8Array, fator: number): Promise<Uint8Array> {
   const doc = await PDFDocument.load(pdf);
