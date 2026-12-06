@@ -32,7 +32,7 @@ export function MinhaConta({ sessao, aoAtualizar, aoSair }: { sessao: Sessao; ao
         <p className="text-sm">{estado}</p>
         <ul className="mt-2 space-y-1 text-sm text-suave">
           <li>Valeny AI: {l.acesso ? "liberada" : "bloqueada"}</li>
-          <li>Vindexial: {l.apps?.vindex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
+          <li>Vlop Clean: {l.apps?.vindex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
           <li>Vortexial: {l.apps?.vortex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
           <li>Vyntenial: {l.apps?.vyntem === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
         </ul>

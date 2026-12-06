@@ -6,7 +6,7 @@ import { CANTOS_INTEIRA, quadValido, type Cantos } from "./imagem.ts";
 const NOMES = ["em cima à esquerda", "em cima à direita", "embaixo à direita", "embaixo à esquerda"];
 const limita = (n: number): number => Math.max(0, Math.min(1, n));
 
-/** Ajuste dos quatro cantos da folha: arraste as bolinhas até os cantos do papel; o Vindexial endireita o resto. */
+/** Ajuste dos quatro cantos da folha: arraste as bolinhas até os cantos do papel; o Vlop Clean endireita o resto. */
 export function EditorDeCantos({ origem, inicial, aoAplicar, aoCancelar }: { origem: Blob; inicial: Cantos | null; aoAplicar: (c: Cantos) => void; aoCancelar: () => void }) {
   const [foto, setFoto] = useState<{ url: string; r: number } | null>(null);
   const [c, setC] = useState<Cantos>(inicial ?? CANTOS_INTEIRA);
@@ -43,7 +43,7 @@ export function EditorDeCantos({ origem, inicial, aoAplicar, aoCancelar }: { ori
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Ajustar os cantos da folha" className="fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-fundo p-4">
-      <div><h3 className="text-lg font-extrabold">Ajustar os cantos</h3><p className="text-sm text-suave">Arraste cada bolinha até um canto do papel. O Vindexial endireita a folha.</p></div>
+      <div><h3 className="text-lg font-extrabold">Ajustar os cantos</h3><p className="text-sm text-suave">Arraste cada bolinha até um canto do papel. O Vlop Clean endireita a folha.</p></div>
       <div className="grid flex-1 place-items-center">
         {foto && (
           <div ref={caixa} className="relative select-none" style={{ width: `min(100%, calc(60vh * ${foto.r}))`, aspectRatio: String(foto.r) }}>

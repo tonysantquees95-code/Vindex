@@ -32,7 +32,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Locale;
 
-/** Leitor de documentos do Vindexial: recebe arquivos de outros apps, guarda cópias, compartilha e imprime. Sem permissão ampla: usa o que o sistema entrega. */
+/** Leitor de documentos do Vlop Clean: recebe arquivos de outros apps, guarda cópias, compartilha e imprime. Sem permissão ampla: usa o que o sistema entrega. */
 final class Documentos {
     private Documentos() {}
 
@@ -53,7 +53,7 @@ final class Documentos {
         return false;
     }
 
-    /** Guarda o endereço que veio no Intent (abrir ou compartilhar para o Vindexial). */
+    /** Guarda o endereço que veio no Intent (abrir ou compartilhar para o Vlop Clean). */
     static void lerIntent(Intent i) {
         if (i == null) return;
         String a = i.getAction();
@@ -98,7 +98,7 @@ final class Documentos {
     static String[] copiarParaCache(Context ctx, Uri uri) throws IOException {
         ContentResolver cr = ctx.getContentResolver();
         String nome = nomeDe(cr, uri);
-        if (!tipoPermitido(nome)) throw new IOException("O Vindexial ainda não abre esse tipo de arquivo (" + nome + ").");
+        if (!tipoPermitido(nome)) throw new IOException("O Vlop Clean ainda não abre esse tipo de arquivo (" + nome + ").");
         File destino = new File(pastaDeAbertos(ctx), System.currentTimeMillis() + "-" + nome);
         try (InputStream in = cr.openInputStream(uri)) {
             if (in == null) throw new IOException("Não consegui ler o arquivo que o outro app enviou.");
@@ -113,7 +113,7 @@ final class Documentos {
                 }
             }
         } catch (SecurityException e) {
-            throw new IOException("O Android não deixou o Vindexial ler esse arquivo. Abra-o de novo pelo outro app.");
+            throw new IOException("O Android não deixou o Vlop Clean ler esse arquivo. Abra-o de novo pelo outro app.");
         }
         return new String[]{destino.getAbsolutePath(), nome};
     }
@@ -180,7 +180,7 @@ final class Documentos {
             return "Downloads/Vindex/" + final_;
         }
         File pasta = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Vindex");
-        if (!pasta.isDirectory() && !pasta.mkdirs()) throw new IOException("Não consegui criar a pasta Downloads/Vindex. Libere o acesso a arquivos para o Vindexial.");
+        if (!pasta.isDirectory() && !pasta.mkdirs()) throw new IOException("Não consegui criar a pasta Downloads/Vindex. Libere o acesso a arquivos para o Vlop Clean.");
         File alvo = new File(pasta, nome);
         int n = 1;
         while (alvo.exists()) {

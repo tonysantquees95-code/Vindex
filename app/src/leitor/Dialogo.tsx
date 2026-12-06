@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { registrarVoltar } from "../voltar";
 
-/** Janelinha no visual do Vindexial (cantos, cores do tema, botões do app): nunca o cinza padrão do sistema. */
+/** Janelinha no visual do Vlop Clean (cantos, cores do tema, botões do app): nunca o cinza padrão do sistema. */
 export function Dialogo({ titulo, children, aoFechar, larga = false }: { titulo: string; children: ReactNode; aoFechar: () => void; larga?: boolean }) {
   useEffect(() => registrarVoltar(8, () => { aoFechar(); return true; }), [aoFechar]);
   return (

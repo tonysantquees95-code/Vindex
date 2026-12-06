@@ -65,7 +65,7 @@ export function Otimizar() {
     try {
       const r = await painel.alternar();
       setPainelLigado(r.ligado);
-      if (!r.permissao) setDicaPainel("Libere “Sobrepor a outros apps” para o Vindexial na tela que abriu, volte e toque de novo.");
+      if (!r.permissao) setDicaPainel("Libere “Sobrepor a outros apps” para o Vlop Clean na tela que abriu, volte e toque de novo.");
     } catch (e) { setDicaPainel(e instanceof Error ? e.message : String(e)); }
   }
 
@@ -73,10 +73,10 @@ export function Otimizar() {
     <div className="space-y-4">
       {painel && (
         <Cartao titulo="Widget de desempenho">
-          <p className="mb-3 text-sm text-suave">{motor.plataforma === "windows" ? "Uma janelinha sempre visível na área de trabalho com CPU, RAM, temperatura e o botão Liberar RAM." : semRam ? "RAM, temperatura e bateria ao vivo por cima de qualquer app, com toque para abrir o Vindexial." : "RAM, temperatura e bateria ao vivo por cima de qualquer app, com toque para liberar RAM."}</p>
+          <p className="mb-3 text-sm text-suave">{motor.plataforma === "windows" ? "Uma janelinha sempre visível na área de trabalho com CPU, RAM, temperatura e o botão Liberar RAM." : semRam ? "RAM, temperatura e bateria ao vivo por cima de qualquer app, com toque para abrir o Vlop Clean." : "RAM, temperatura e bateria ao vivo por cima de qualquer app, com toque para liberar RAM."}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Botao onClick={() => void alternarPainel()}>{painelLigado ? (motor.plataforma === "windows" ? "Fechar widget" : "Desligar painel na tela") : (motor.plataforma === "windows" ? "Mostrar widget na área de trabalho" : "Mostrar painel na tela")}</Botao>
-            {motor.plataforma === "android" && <p className="text-xs text-suave">Toque no painel para {semRam ? "abrir o Vindexial" : "liberar RAM"}, arraste para mover e segure para fechar. Para o widget da tela inicial: segure um espaço vazio da tela inicial › Widgets › Vindexial.</p>}
+            {motor.plataforma === "android" && <p className="text-xs text-suave">Toque no painel para {semRam ? "abrir o Vlop Clean" : "liberar RAM"}, arraste para mover e segure para fechar. Para o widget da tela inicial: segure um espaço vazio da tela inicial › Widgets › Vlop Clean.</p>}
           </div>
           {dicaPainel && <p className="mt-2 text-xs text-aviso">{dicaPainel}</p>}
         </Cartao>

@@ -3,7 +3,7 @@ import { useMotor } from "../estado";
 import type { PastaConhecida } from "../ponte";
 import { Botao } from "../ui";
 
-/** Seletor das pastas que o Vindexial pode olhar (Downloads, Documentos…). Nada fora delas é tocado. */
+/** Seletor das pastas que o Vlop Clean pode olhar (Downloads, Documentos…). Nada fora delas é tocado. */
 export function Pastas({ pastas, adicionar, remover }: { pastas: string[]; adicionar: (p: string) => void; remover: (p: string) => void }) {
   const motor = useMotor();
   const [manual, setManual] = useState("");

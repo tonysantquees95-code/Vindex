@@ -8,7 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
-/** Widget da tela inicial: RAM, temperatura e bateria. Até o Android 13 tem o botão "Liberar RAM"; do 14 em diante o botão abre o Vindexial. */
+/** Widget da tela inicial: RAM, temperatura e bateria. Até o Android 13 tem o botão "Liberar RAM"; do 14 em diante o botão abre o Vlop Clean. */
 public class VindexWidget extends AppWidgetProvider {
     static final String ACAO_LIBERAR = "tech.vetorial.vindex.WIDGET_LIBERAR";
 
@@ -24,7 +24,7 @@ public class VindexWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.w_liberar, "Liberar RAM");
                 v.setOnClickPendingIntent(R.id.w_liberar, PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
             } else {
-                v.setTextViewText(R.id.w_liberar, "Abrir o Vindexial");
+                v.setTextViewText(R.id.w_liberar, "Abrir o Vlop Clean");
                 v.setOnClickPendingIntent(R.id.w_liberar, PendingIntent.getActivity(c, 2, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
             }
             if (abrir != null) v.setOnClickPendingIntent(R.id.w_titulo, PendingIntent.getActivity(c, 1, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

@@ -21,7 +21,7 @@ import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Painel flutuante por cima de qualquer app: RAM, temperatura e bateria ao vivo. Toque = Liberar RAM (até o Android 13) ou abrir o Vindexial, arraste = mover, toque longo = fechar. */
+/** Painel flutuante por cima de qualquer app: RAM, temperatura e bateria ao vivo. Toque = Liberar RAM (até o Android 13) ou abrir o Vlop Clean, arraste = mover, toque longo = fechar. */
 public class SobreposicaoService extends Service {
     static volatile boolean ativo = false;
     private WindowManager wm;
@@ -52,7 +52,7 @@ public class SobreposicaoService extends Service {
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);
             nb = new Notification.Builder(this, "vindex_painel");
         } else nb = new Notification.Builder(this);
-        Notification n = nb.setContentTitle("Vindexial: painel de desempenho ligado").setContentText("Toque no app para desligar.").setSmallIcon(android.R.drawable.ic_menu_info_details).setOngoing(true).build();
+        Notification n = nb.setContentTitle("Vlop Clean: painel de desempenho ligado").setContentText("Toque no app para desligar.").setSmallIcon(android.R.drawable.ic_menu_info_details).setOngoing(true).build();
         if (Build.VERSION.SDK_INT >= 34) startForeground(7, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(7, n);
 
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);

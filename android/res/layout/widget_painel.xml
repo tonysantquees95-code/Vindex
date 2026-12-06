@@ -3,7 +3,7 @@
     android:id="@+id/w_raiz" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_fundo">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Vindexial · Painel" android:textColor="#7DE3FF" android:textSize="12sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Vlop Clean · Painel" android:textColor="#7DE3FF" android:textSize="12sp" android:textStyle="bold" />
         <TextView android:id="@+id/w_sistema" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#A0CDEB" android:textSize="11sp" android:maxLines="1" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="5dp">

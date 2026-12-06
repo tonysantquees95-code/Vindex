@@ -1,4 +1,4 @@
-// VindexialScanner: onde ficam os PDFs digitalizados (no próprio aparelho, em IndexedDB) e a lista de Recentes (localStorage).
+// Vlop Clean Scanner: onde ficam os PDFs digitalizados (no próprio aparelho, em IndexedDB) e a lista de Recentes (localStorage).
 import { adicionar, lerLista, remover, type Recente } from "./recentes.ts";
 
 const CHAVE = "vindex.scanner.recentes";

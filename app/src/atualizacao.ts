@@ -1,4 +1,4 @@
-// Atualização do Vindexial: pergunta ao servidor da Valeny AI qual é a versão mais nova e compara com a que está instalada.
+// Atualização do Vlop Clean: pergunta ao servidor da Valeny AI qual é a versão mais nova e compara com a que está instalada.
 export interface InfoVersao { numero: number; tag: string; notas: string; tamanho: number; sha256: string; url: string }
 
 /** Número do build (run do CI) gravado no app na hora de compilar. 0 = desenvolvimento/demonstração. */
@@ -32,7 +32,7 @@ export const appDoVindexial = (plataforma: string, sistema?: string): AppDoVinde
 
 const REPOSITORIO = "tonysantquees95-code/Vindex-";
 
-/** Plano B: pergunta direto ao GitHub (o repositório do Vindexial é público), caso o servidor da Valeny AI não responda. */
+/** Plano B: pergunta direto ao GitHub (o repositório do Vlop Clean é público), caso o servidor da Valeny AI não responda. */
 export async function versaoDoGithub(app: AppDoVindexial): Promise<InfoVersao | null> {
   const r = await fetch(`https://api.github.com/repos/${REPOSITORIO}/releases/latest`, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
   if (!r.ok) return null;

@@ -2,7 +2,7 @@
 name = "vindex-core"
 version = "1.0.0"
 edition = "2021"
-description = "Motor do Vindex: diagnóstico de hardware, limpeza, organização de arquivos e regras."
+description = "Motor do Vlop Clean: diagnóstico de hardware, limpeza, organização de arquivos e regras."
 
 [dependencies]
 sysinfo = "0.32"

@@ -1,6 +1,6 @@
 name: Núcleo (testes Rust)
 
-# Roda os testes do motor do Vindex no Linux e no Windows (a compactação de memória só existe no Windows).
+# Roda os testes do motor do Vlop Clean no Linux e no Windows (a compactação de memória só existe no Windows).
 on:
   push:
     branches: [main]

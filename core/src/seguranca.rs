@@ -1,6 +1,6 @@
 //! Segurança: estado do antivírus e do firewall do Windows, varredura pelo Microsoft Defender,
 //! verificação de arquivos suspeitos (heurística própria), programas que iniciam com o Windows e arquivo "hosts".
-//! O Vindexial NÃO substitui um antivírus: ele usa o Defender e acrescenta verificações simples e explicáveis.
+//! O Vlop Clean NÃO substitui um antivírus: ele usa o Defender e acrescenta verificações simples e explicáveis.
 use crate::categorias::extensao;
 use crate::organizador::QUARENTENA;
 use serde::{Deserialize, Serialize};

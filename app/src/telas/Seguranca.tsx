@@ -53,7 +53,7 @@ export function Seguranca() {
     { id: "suite", icone: "atualizar" as const, titulo: "Apps da Vetorial Tech", texto: "Versões e atualização dos seus apps", visivel: !!motor.recursos.suite, corpo: <SuiteApps /> },
     { id: "apks", icone: "instaladores" as const, titulo: "APKs baixados", texto: "Confere antes de instalar", visivel: !!motor.recursos.suite, corpo: (
 <Cartao titulo="APKs baixados (antes de instalar)">
-          <p className="mb-3 text-sm text-suave">O Vindexial olha os APKs que estão nas pastas abaixo sem instalar nada: confere se o arquivo abre, quem assinou e que poderes ele pede (ler a tela, desenhar por cima, ler SMS…). Os suspeitos vão para a quarentena, que dá para desfazer.</p>
+          <p className="mb-3 text-sm text-suave">O Vlop Clean olha os APKs que estão nas pastas abaixo sem instalar nada: confere se o arquivo abre, quem assinou e que poderes ele pede (ler a tela, desenhar por cima, ler SMS…). Os suspeitos vão para a quarentena, que dá para desfazer.</p>
           <Pastas pastas={pastas} adicionar={adicionar} remover={remover} />
           <Botao className="mt-3" variante="primario" disabled={!pastas.length || !!ocupado} onClick={async () => { const r = await rodar("apks", () => motor.verificarApks(pastas)); if (r) setApks(r); }}>{ocupado === "apks" ? "Verificando…" : "Verificar APKs"}</Botao>
           {apks && (
@@ -73,7 +73,7 @@ export function Seguranca() {
     { id: "relatorio", icone: "recentes" as const, titulo: "Relatório da semana", texto: "Resumo dos apps do aparelho", visivel: !!motor.recursos.suite, corpo: <RelatorioSeguranca /> },
     { id: "apps", icone: "apps" as const, titulo: "Apps instalados", texto: "Fora da loja e poderes perigosos", visivel: !!motor.recursos.verificarApps, corpo: (
 <Cartao titulo="Apps instalados">
-          <p className="mb-3 text-sm text-suave">O Vindexial confere os apps que você instalou: os que vieram de fora da loja e os que pedem poderes perigosos (ler a tela, desenhar por cima de outros apps, ler SMS ou notificações).</p>
+          <p className="mb-3 text-sm text-suave">O Vlop Clean confere os apps que você instalou: os que vieram de fora da loja e os que pedem poderes perigosos (ler a tela, desenhar por cima de outros apps, ler SMS ou notificações).</p>
           <Botao variante="primario" disabled={!!ocupado} onClick={async () => { const r = await rodar("apps", () => motor.verificarApps()); if (r) setApps(r); }}>{ocupado === "apps" ? "Verificando…" : "Verificar apps"}</Botao>
           {apps && (
             <div className="mt-3">
@@ -94,7 +94,7 @@ export function Seguranca() {
     ) },
     { id: "arquivos", icone: "arquivos" as const, titulo: "Arquivos suspeitos", texto: "Golpes escondidos nas pastas", visivel: !!motor.recursos.arquivosSuspeitos, corpo: (
 <Cartao titulo="Verificação de arquivos suspeitos">
-          <p className="mb-3 text-sm text-suave">O Vindexial olha o nome, o tipo e o começo dos arquivos das pastas abaixo e avisa o que parece golpe: extensão dupla (fatura.pdf.exe), scripts, atalhos e programas minúsculos. Não executa nada. <b>Não substitui o antivírus.</b></p>
+          <p className="mb-3 text-sm text-suave">O Vlop Clean olha o nome, o tipo e o começo dos arquivos das pastas abaixo e avisa o que parece golpe: extensão dupla (fatura.pdf.exe), scripts, atalhos e programas minúsculos. Não executa nada. <b>Não substitui o antivírus.</b></p>
           <Pastas pastas={pastas} adicionar={adicionar} remover={remover} />
           <Botao className="mt-3" variante="primario" disabled={!pastas.length || !!ocupado} onClick={async () => { const r = await rodar("verif", () => motor.verificarArquivos(pastas)); if (r) setVerif(r); }}>{ocupado === "verif" ? "Verificando…" : "Verificar agora"}</Botao>
           {verif && (

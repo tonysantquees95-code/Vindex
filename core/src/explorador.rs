@@ -1,5 +1,5 @@
 //! Explorador de arquivos (estilo gerenciador): armazenamentos, listar pasta, recentes, coleções, busca,
-//! nova pasta, renomear e mandar para a lixeira do Vindexial (a quarentena, que dá para desfazer).
+//! nova pasta, renomear e mandar para a lixeira do Vlop Clean (a quarentena, que dá para desfazer).
 use crate::categorias::{categoria_do_arquivo, Categoria};
 use crate::organizador::{self, Movimento, QUARENTENA};
 use serde::Serialize;
@@ -193,14 +193,14 @@ pub fn renomear(caminho: &Path, novo: &str) -> Result<PathBuf, String> {
     Ok(destino)
 }
 
-/// Manda arquivos e pastas para a lixeira do Vindexial (pasta “Vindex-Quarentena” ao lado), sem apagar de vez. Devolve os movimentos para desfazer.
+/// Manda arquivos e pastas para a lixeira do Vlop Clean (pasta “Vindex-Quarentena” ao lado), sem apagar de vez. Devolve os movimentos para desfazer.
 pub fn para_lixeira(caminhos: &[PathBuf]) -> organizador::ResultadoDeMovimento {
     let movs: Vec<Movimento> = caminhos
         .iter()
         .filter(|c| (c.is_file() || c.is_dir()) && c.parent().is_some() && c.file_name().is_some_and(|n| n != QUARENTENA))
         .filter_map(|c| {
             let pasta = c.parent()?.join(QUARENTENA);
-            Some(Movimento { de: c.clone(), para: pasta.join(c.file_name()?), motivo: "lixeira do Vindex".into() })
+            Some(Movimento { de: c.clone(), para: pasta.join(c.file_name()?), motivo: "lixeira do Vlop Clean".into() })
         })
         .collect();
     organizador::aplicar(&movs, false)

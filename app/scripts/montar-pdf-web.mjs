@@ -15,9 +15,9 @@ const absoluto = (t) => (base.startsWith("/") ? t.replace(/(href|src)="\.\//g, `
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 for (const f of ferramentas) {
   const pagina = absoluto(html)
-    .replace(/<title>.*?<\/title>/, `<title>${esc(f.nome)} grátis: Vindexial PDF</title>`)
+    .replace(/<title>.*?<\/title>/, `<title>${esc(f.nome)} grátis: Vlop Clean PDF</title>`)
     .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${esc(f.texto)} Grátis e privado: seus arquivos não saem do aparelho."`);
   mkdirSync(new URL(`${f.id}/`, dist), { recursive: true });
   writeFileSync(new URL(`${f.id}/index.html`, dist), pagina);
 }
-console.log(`Vindexial PDF web: ${ferramentas.length} páginas de ferramenta`);
+console.log(`Vlop Clean PDF web: ${ferramentas.length} páginas de ferramenta`);

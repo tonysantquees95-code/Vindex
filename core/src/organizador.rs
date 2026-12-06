@@ -51,7 +51,7 @@ fn oculto(nome: &str) -> bool {
     nome.starts_with('.') || nome.starts_with("~$")
 }
 
-/// Varre as pastas escolhidas (sem seguir links e sem entrar em pastas ocultas ou na quarentena do Vindexial).
+/// Varre as pastas escolhidas (sem seguir links e sem entrar em pastas ocultas ou na quarentena do Vlop Clean).
 pub fn varrer(raizes: &[PathBuf], profundidade: usize) -> Vec<Arquivo> {
     let mut v = Vec::new();
     for r in raizes {

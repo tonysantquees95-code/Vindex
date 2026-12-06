@@ -31,6 +31,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | Renomeado: Vindexial passa a se chamar Vlop Clean (só o nome visível). Ficaram como estavam, de propósito: identificador `tech.vetorial.vindex`, nomes de classes e arquivos, a pasta `Downloads/Vindex`, a pasta `Vindex-Quarentena`, o nome do instalador (`VindexSetup.exe`, `Vindex.apk`, `Vindex.deb`) e o `productName` do Windows, para não quebrar atualização nem arquivos de quem já usa. A página web do PDF passou a se chamar PDFácil | `capacitor.config.json`, `tauri.conf.json`, `app/src/**`, `desktop/src-tauri/linux/` |
 | 2026-12-04 | Ferramentas de PDF: busca, usadas por último, favoritas e Organizar páginas arrastando as miniaturas | `app/src/pdf/preferencias.ts`, `OrganizarPaginas.tsx`, `GradeDeFerramentas.tsx` |
 | 2026-12-04 | Vindexial PDF web sem limite diário de downloads (continua pedindo o Vetorial ID) | `servidor/src/pdf/uso.js` (repositório do servidor), `app/src/pdfweb/` |
 | 2026-12-03 | Versão para Linux (pacote `.deb`): inicialização, discos, vídeo, proteção, programas e atualização próprios; mesmas telas do Windows | `core/src/linux.rs`, `desktop/src-tauri/tauri.linux.conf.json`, `desktop/src-tauri/linux/`, job `linux` do fluxo |

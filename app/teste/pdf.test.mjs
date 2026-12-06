@@ -203,7 +203,7 @@ test("Word: gerar, ler de volta, abrir no leitor e converter para PDF", async ()
   assert.deepEqual(lido.blocos.map((b) => b.tipo), ["titulo", "paragrafo", "item", "tabela", "paragrafo"]);
   assert.equal(lido.blocos[1].texto, "Texto com acentuação: ação & coração <ok>.");
   assert.equal(lido.blocos[4].paginaNova, true);
-  assert.ok((await Docx.abrir(dados)).paragrafos.some((p) => p.titulo === 1 && p.texto === "Relatório")); // o leitor do Vindexial abre o que geramos
+  assert.ok((await Docx.abrir(dados)).paragrafos.some((p) => p.titulo === 1 && p.texto === "Relatório")); // o leitor do Vlop Clean abre o que geramos
   const pdfBytes = (await pdfDeDocx(dados)).dados;
   assert.equal((await PDFDocument.load(pdfBytes)).getPageCount(), 2);
   await assert.rejects(() => blocosDoDocx(new Uint8Array([1, 2, 3])));

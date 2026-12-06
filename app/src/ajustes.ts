@@ -1,4 +1,4 @@
-// Ajustes do Vindexial (cores, ícones, atualização e organização automática). Mesma ideia da Valeny AI: personalizar sem perder a identidade.
+// Ajustes do Vlop Clean (cores, ícones, atualização e organização automática). Mesma ideia da Valeny AI: personalizar sem perder a identidade.
 export interface CorDoTema { id: string; nome: string; destaque: string; secundaria: string }
 export const CORES: CorDoTema[] = [
   { id: "ciano", nome: "Ciano neon", destaque: "#22d3ee", secundaria: "#e879f9" },

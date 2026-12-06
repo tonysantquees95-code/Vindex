@@ -1,4 +1,4 @@
-// Quais arquivos o leitor do Vindexial abre e como. Lógica pura (testada em app/teste).
+// Quais arquivos o leitor do Vlop Clean abre e como. Lógica pura (testada em app/teste).
 export type TipoDoc = "pdf" | "docx" | "xlsx" | "csv" | "pptx" | "texto" | "imagem";
 
 const POR_EXTENSAO: Record<string, TipoDoc> = {

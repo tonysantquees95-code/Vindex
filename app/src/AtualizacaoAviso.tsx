@@ -51,9 +51,9 @@ export function AtualizacaoAviso({ nova, baixarSozinho, aoSemSuporte }: { nova: 
   return (
     <div className="mb-3 space-y-2">
       <Aviso>
-        {fase === "nova" && <>Tem versão nova do Vindexial (1.{nova.numero}). <button className="ml-1 underline" onClick={() => void baixar()}>Baixar</button></>}
-        {fase === "baixando" && <>Baixando o Vindexial 1.{nova.numero}{pct !== null ? ` · ${pct}%` : "…"}{total > 0 ? ` (${bytes(feitos)} de ${bytes(total)})` : ""}</>}
-        {fase === "pronta" && <>O Vindexial 1.{nova.numero} está pronto para instalar. {motor.plataforma === "android" ? "O Android vai pedir a sua confirmação." : "O Vindexial fecha, atualiza e abre de novo sozinho."}</>}
+        {fase === "nova" && <>Tem versão nova do Vlop Clean (1.{nova.numero}). <button className="ml-1 underline" onClick={() => void baixar()}>Baixar</button></>}
+        {fase === "baixando" && <>Baixando o Vlop Clean 1.{nova.numero}{pct !== null ? ` · ${pct}%` : "…"}{total > 0 ? ` (${bytes(feitos)} de ${bytes(total)})` : ""}</>}
+        {fase === "pronta" && <>O Vlop Clean 1.{nova.numero} está pronto para instalar. {motor.plataforma === "android" ? "O Android vai pedir a sua confirmação." : "O Vlop Clean fecha, atualiza e abre de novo sozinho."}</>}
         {fase === "erro" && <>{erro || "Não consegui atualizar agora."} <button className="ml-1 underline" onClick={() => void baixar()}>Tentar de novo</button></>}
       </Aviso>
       {(fase === "baixando" || fase === "pronta") && (

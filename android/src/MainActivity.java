@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
-/** Registra o plugin do Vindexial e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
+/** Registra o plugin do Vlop Clean e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
 public class MainActivity extends BridgeActivity {
     private static final int FUNDO = Color.parseColor("#070B14");
     static final String PREFERENCIA_VISUAL = "vindex_visual";

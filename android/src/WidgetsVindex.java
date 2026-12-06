@@ -12,7 +12,7 @@ import android.widget.RemoteViews;
 import java.util.Locale;
 
 /**
- * Widgets da tela inicial do Vindexial (além do "Desempenho" clássico): Bateria, Memória, Armazenamento,
+ * Widgets da tela inicial do Vlop Clean (além do "Desempenho" clássico): Bateria, Memória, Armazenamento,
  * Super widget (quatro anéis) e Painel (barras). Tocar em qualquer parte atualiza na hora; o Android também
  * atualiza sozinho de tempos em tempos.
  */
@@ -147,6 +147,6 @@ public final class WidgetsVindex {
             m.requestPinAppWidget(new ComponentName(c, classe), null, null);
             return "Confirme na tela do Android para colocar o widget na tela inicial.";
         }
-        return "Seu launcher não deixa adicionar por aqui. Segure um espaço vazio da tela inicial, escolha Widgets e procure por Vindexial.";
+        return "Seu launcher não deixa adicionar por aqui. Segure um espaço vazio da tela inicial, escolha Widgets e procure por Vlop Clean.";
     }
 }

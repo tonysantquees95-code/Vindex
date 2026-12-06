@@ -61,7 +61,7 @@ final class Desempenho {
     /** Do Android 14 em diante, um app só consegue encerrar os próprios processos: o pedido sobre outros apps não faz nada. */
     static boolean podeEncerrar() { return android.os.Build.VERSION.SDK_INT < 34; }
 
-    /** Pede ao Android para encerrar apps instalados que estão em segundo plano. Devolve quanto de RAM voltou, em bytes (-1 se este Android não permite). Não toca no sistema nem no Vindexial. */
+    /** Pede ao Android para encerrar apps instalados que estão em segundo plano. Devolve quanto de RAM voltou, em bytes (-1 se este Android não permite). Não toca no sistema nem no Vlop Clean. */
     static long liberar(Context c) {
         if (!podeEncerrar()) return -1;
         ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);

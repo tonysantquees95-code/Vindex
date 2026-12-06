@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 const req = createRequire(import.meta.url);
 const raiz = (pacote) => dirname(req.resolve(`${pacote}/package.json`));
 const pasta = (rel) => new URL(rel, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
-// o app (public/ocr) e a página web do Vindexial PDF (public-pdf/ocr): os mesmos arquivos, nenhum vai para o git
+// o app (public/ocr) e a página web do Vlop Clean PDF (public-pdf/ocr): os mesmos arquivos, nenhum vai para o git
 const destinos = [pasta("../public/ocr/"), pasta("../public-pdf/ocr/")];
 for (const d of destinos) mkdirSync(d, { recursive: true });
 const arquivos = [

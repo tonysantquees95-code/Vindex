@@ -26,7 +26,7 @@ export function RelatorioSeguranca() {
   }
   return (
     <Cartao titulo="Relatório da semana">
-      <p className="mb-3 text-sm text-suave">Uma vez por semana o Vindexial confere os apps do aparelho e guarda um resumo. Também avisa quando aparece um app novo instalado fora da loja.</p>
+      <p className="mb-3 text-sm text-suave">Uma vez por semana o Vlop Clean confere os apps do aparelho e guarda um resumo. Também avisa quando aparece um app novo instalado fora da loja.</p>
       {erro && <Aviso tom="erro">{erro}</Aviso>}
       {r ? (
         <ul className="space-y-1 text-sm">

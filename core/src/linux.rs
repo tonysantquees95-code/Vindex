@@ -25,7 +25,7 @@ fn existe_comando(nome: &str) -> bool {
     std::env::var_os("PATH").map(|p| std::env::split_paths(&p).any(|d| d.join(nome).is_file())).unwrap_or(false)
 }
 
-/// Roda como administrador: o sistema mostra a janela de senha; o Vindexial nunca vê a senha.
+/// Roda como administrador: o sistema mostra a janela de senha; o Vlop Clean nunca vê a senha.
 fn como_administrador(args: &[&str]) -> Result<String, String> {
     let o = Command::new("pkexec").args(args).output().map_err(|e| format!("Não consegui pedir a senha do sistema: {e}"))?;
     match o.status.code() {

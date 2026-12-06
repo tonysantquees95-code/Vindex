@@ -150,7 +150,7 @@ function Discos() {
           );
         })}</ul>
       )}
-      <p className="mt-3 text-xs text-suave">{motor.sistema === "linux" ? "SSD recebe TRIM, e o sistema pede a sua senha. HDD no Linux quase não fragmenta, então não há o que desfragmentar." : "HDD só é desfragmentado quando precisa. SSD nunca é desfragmentado (só gasta o disco): ele recebe TRIM. Pode demorar vários minutos e precisa do Vindexial aberto como administrador."} Para ganhar espaço, use também a aba Otimizar (limpeza) e a aba Arquivos (duplicados e arquivos grandes).</p>
+      <p className="mt-3 text-xs text-suave">{motor.sistema === "linux" ? "SSD recebe TRIM, e o sistema pede a sua senha. HDD no Linux quase não fragmenta, então não há o que desfragmentar." : "HDD só é desfragmentado quando precisa. SSD nunca é desfragmentado (só gasta o disco): ele recebe TRIM. Pode demorar vários minutos e precisa do Vlop Clean aberto como administrador."} Para ganhar espaço, use também a aba Otimizar (limpeza) e a aba Arquivos (duplicados e arquivos grandes).</p>
       {aviso && <div className="mt-3"><Aviso tom="ok">{aviso}</Aviso></div>}
       {erro && <div className="mt-3"><Aviso tom="erro">{erro}</Aviso></div>}
     </Cartao>

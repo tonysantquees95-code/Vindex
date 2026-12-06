@@ -20,7 +20,7 @@ export function aparelhoLocal(plataforma: string): Aparelho {
     if (guardado?.id) return guardado;
   } catch { /* sem armazenamento */ }
   const id = `vindex-${plataforma}-${Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  const nome = plataforma === "android" ? "Celular (Vindexial)" : "Computador (Vindexial)";
+  const nome = plataforma === "android" ? "Celular (Vlop Clean)" : "Computador (Vlop Clean)";
   const a = { id, nome, plataforma: plataforma === "demonstracao" ? "web" : plataforma };
   try { localStorage.setItem(CHAVE_APARELHO, JSON.stringify(a)); } catch { /* ok */ }
   return a;

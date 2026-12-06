@@ -1,5 +1,5 @@
 [Nemo Action]
-Name=Extrair aqui (Vindexial)
+Name=Extrair aqui (Vlop Clean)
 Exec=vindex-desktop --extrair-aqui %F
 Icon-Name=vindex-desktop
 Selection=s

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { PdfWeb } from "./PdfWeb";
 import "./web.css";
 
-// No site (vetorial.tech/pdf/) vale o visual claro da Valeny AI; dentro dos apps o Vindexial PDF continua como era.
+// No site (vetorial.tech/pdf/) vale o visual claro da Valeny AI; dentro dos apps o PDFácil continua como era.
 // No site (/pdf/): claro ou escuro, a mesma escolha do resto do vetorial.tech (chave "vt-tema"); sem escolha, segue o aparelho.
 if (import.meta.env.BASE_URL === "/pdf/") {
   const R = document.documentElement, CH = "vt-tema", mq = matchMedia("(prefers-color-scheme: dark)");

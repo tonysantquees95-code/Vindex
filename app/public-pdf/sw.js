@@ -1,4 +1,4 @@
-// Deixa o Vindexial PDF abrir sem internet depois da primeira visita: guarda os arquivos do próprio site.
+// Deixa o Vlop Clean PDF abrir sem internet depois da primeira visita: guarda os arquivos do próprio site.
 const VERSAO = "vindex-pdf-v1";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

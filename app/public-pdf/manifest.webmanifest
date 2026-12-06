@@ -1,6 +1,6 @@
 {
-  "name": "Vindexial PDF",
-  "short_name": "Vindexial PDF",
+  "name": "Vlop Clean PDF",
+  "short_name": "Vlop Clean PDF",
   "description": "Juntar, dividir, comprimir e converter PDF, sem enviar seus arquivos.",
   "start_url": "./",
   "scope": "./",

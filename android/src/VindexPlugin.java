@@ -78,7 +78,7 @@ public class VindexPlugin extends Plugin {
     public void pastasParaEscolher(final PluginCall call) {
         if (!temAcessoATudo()) {
             pedirAcessoATudo();
-            call.reject("Libere “Acesso a todos os arquivos” para o Vindexial nas configurações que abriram e tente de novo.");
+            call.reject("Libere “Acesso a todos os arquivos” para o Vlop Clean nas configurações que abriram e tente de novo.");
             return;
         }
         final String[] nomes = {"Downloads", "Documentos", "Fotos (DCIM)", "Imagens", "Vídeos", "Músicas"};
@@ -135,13 +135,13 @@ public class VindexPlugin extends Plugin {
             JSObject r = new JSObject();
             r.put("lista", new JSONArray()
                     .put(new JSONObject().put("id", "arquivos").put("rotulo", "Acesso a todos os arquivos")
-                            .put("motivo", "Para ler, organizar e limpar Downloads, Documentos e Fotos. Sem isto o Vindexial não enxerga as suas pastas.")
+                            .put("motivo", "Para ler, organizar e limpar Downloads, Documentos e Fotos. Sem isto o Vlop Clean não enxerga as suas pastas.")
                             .put("obrigatoria", true).put("concedida", temAcessoATudo()))
                     .put(new JSONObject().put("id", "uso").put("rotulo", "Acesso ao uso de apps")
-                            .put("motivo", "Para mostrar quais apps mais usam o aparelho e deixar o Vindexial ajudar a otimizar. Só lê o tempo de uso, nunca o conteúdo.")
+                            .put("motivo", "Para mostrar quais apps mais usam o aparelho e deixar o Vlop Clean ajudar a otimizar. Só lê o tempo de uso, nunca o conteúdo.")
                             .put("obrigatoria", false).put("concedida", temUso()))
                     .put(new JSONObject().put("id", "instalar").put("rotulo", "Instalar apps da Vetorial Tech")
-                            .put("motivo", "Recomendado: deixa o Vindexial baixar e atualizar a Valeny AI, o Vortexial, o Vixial, o Voxix, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
+                            .put("motivo", "Recomendado: deixa o Vlop Clean baixar e atualizar a Valeny AI, o Vortexial, o Vixial, o Voxix, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
                             .put("obrigatoria", false).put("concedida", podeInstalar())));
             call.resolve(r);
         } catch (Exception e) {
@@ -160,7 +160,7 @@ public class VindexPlugin extends Plugin {
         call.resolve();
     }
 
-    /** Pasta pedida por outro app (o Vortexial abre o Vindexial direto na pasta dos jogos). Entrega uma vez. */
+    /** Pasta pedida por outro app (o Vortexial abre o Vlop Clean direto na pasta dos jogos). Entrega uma vez. */
     @PluginMethod
     public void pastaPedida(final PluginCall call) {
         String p = MainActivity.pastaPedida;
@@ -170,7 +170,7 @@ public class VindexPlugin extends Plugin {
         call.resolve(saida);
     }
 
-    /** Atalhos para configurações do sistema que o Vindexial recomenda (Play Protect, bloqueio de tela, acessibilidade…). */
+    /** Atalhos para configurações do sistema que o Vlop Clean recomenda (Play Protect, bloqueio de tela, acessibilidade…). */
     @PluginMethod
     public void abrirConfiguracao(final PluginCall call) {
         String id = call.getString("id", "");
@@ -209,7 +209,7 @@ public class VindexPlugin extends Plugin {
         }
     }
 
-    // ------------------------------------------------------------ atualização do próprio Vindexial
+    // ------------------------------------------------------------ atualização do próprio Vlop Clean
     private static final String ACAO_INSTALAR = "tech.vetorial.vindex.INSTALAR";
     private BroadcastReceiver instalador;
 
@@ -243,7 +243,7 @@ public class VindexPlugin extends Plugin {
     public void abrirArquivo(final PluginCall call) {
         String caminho = call.getString("caminho", "");
         File f = new File(caminho);
-        if (!temAcessoATudo()) { pedirAcessoATudo(); call.reject("Libere “Acesso a todos os arquivos” para o Vindexial e tente de novo."); return; }
+        if (!temAcessoATudo()) { pedirAcessoATudo(); call.reject("Libere “Acesso a todos os arquivos” para o Vlop Clean e tente de novo."); return; }
         if (!f.isFile()) { call.reject("O arquivo não existe."); return; }
         String ext = Motor.extensao(f.getName());
         String mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
@@ -274,7 +274,7 @@ public class VindexPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTela("instalar");
-            call.reject("Libere “Instalar apps desconhecidos” para o Vindexial na tela que abriu e toque em Atualizar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vlop Clean na tela que abriu e toque em Atualizar de novo.");
             return;
         }
         getBridge().execute(new Runnable() {
@@ -338,7 +338,7 @@ public class VindexPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTela("instalar");
-            call.reject("Libere “Instalar apps desconhecidos” para o Vindexial na tela que abriu e toque em Baixar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vlop Clean na tela que abriu e toque em Baixar de novo.");
             return;
         }
         if ("baixando".equals(atuEstado)) { call.resolve(); return; }
@@ -442,7 +442,7 @@ public class VindexPlugin extends Plugin {
         if (sha.isEmpty()) { call.reject("A versão não traz o código de conferência (SHA-256). Por segurança, nada foi instalado."); return; }
         if (!podeInstalar()) {
             pedirTela("instalar");
-            call.reject("Libere “Instalar apps desconhecidos” para o Vindexial na tela que abriu e toque de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vlop Clean na tela que abriu e toque de novo.");
             return;
         }
         getBridge().execute(new Runnable() {
@@ -511,7 +511,7 @@ public class VindexPlugin extends Plugin {
         if (r == null || r.length() == 0) throw new JSONException("Escolha pelo menos uma pasta.");
         if (!temAcessoATudo()) {
             pedirAcessoATudo();
-            throw new JSONException("Libere “Acesso a todos os arquivos” para o Vindexial e tente de novo.");
+            throw new JSONException("Libere “Acesso a todos os arquivos” para o Vlop Clean e tente de novo.");
         }
         List<File> v = new ArrayList<>();
         for (int i = 0; i < r.length(); i++) {
@@ -526,7 +526,7 @@ public class VindexPlugin extends Plugin {
     private void semAcesso() throws JSONException {
         if (!temAcessoATudo()) {
             pedirAcessoATudo();
-            throw new JSONException("Libere “Acesso a todos os arquivos” para o Vindexial e tente de novo.");
+            throw new JSONException("Libere “Acesso a todos os arquivos” para o Vlop Clean e tente de novo.");
         }
     }
 
@@ -700,7 +700,7 @@ public class VindexPlugin extends Plugin {
 
     // ------------------------------------------------------------ hardware
     private double percentualDoSistema() {
-        // Android 8+ bloqueia /proc/stat para apps comuns; sem leitura, mede só o próprio Vindexial.
+        // Android 8+ bloqueia /proc/stat para apps comuns; sem leitura, mede só o próprio Vlop Clean.
         try {
             long[] a = lerStat();
             Thread.sleep(300);
@@ -924,7 +924,7 @@ public class VindexPlugin extends Plugin {
 
         Debug.MemoryInfo[] pss = am.getProcessMemoryInfo(new int[]{Process.myPid()});
         JSONArray processos = appsMaisUsados();
-        if (processos.length() == 0) processos.put(new JSONObject().put("pid", Process.myPid()).put("nome", "Vindexial").put("cpu", 0).put("memoria", pss.length > 0 ? pss[0].getTotalPss() * 1024L : 0L));
+        if (processos.length() == 0) processos.put(new JSONObject().put("pid", Process.myPid()).put("nome", "Vlop Clean").put("cpu", 0).put("memoria", pss.length > 0 ? pss[0].getTotalPss() * 1024L : 0L));
 
         JSONArray sensores = new JSONArray();
         sensoresTermicos(sensores);
@@ -974,9 +974,9 @@ public class VindexPlugin extends Plugin {
     private List<String[]> alvosDeLimpeza() {
         Context c = getContext();
         List<String[]> v = new ArrayList<>();
-        v.add(new String[]{"cache_app", "Cache do próprio Vindexial", c.getCacheDir().getPath()});
+        v.add(new String[]{"cache_app", "Cache do próprio Vlop Clean", c.getCacheDir().getPath()});
         File ext = c.getExternalCacheDir();
-        if (ext != null) v.add(new String[]{"cache_ext", "Cache externo do Vindexial", ext.getPath()});
+        if (ext != null) v.add(new String[]{"cache_ext", "Cache externo do Vlop Clean", ext.getPath()});
         if (temAcessoATudo()) {
             File dcim = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM), ".thumbnails");
             if (dcim.isDirectory()) v.add(new String[]{"miniaturas_dcim", "Miniaturas antigas da galeria (Câmera)", dcim.getPath()});
@@ -993,7 +993,7 @@ public class VindexPlugin extends Plugin {
         return false;
     }
 
-    /** Limpa o que o Android permite (cache do Vindexial, miniaturas) e encerra apps em segundo plano. */
+    /** Limpa o que o Android permite (cache do Vlop Clean, miniaturas) e encerra apps em segundo plano. */
     private JSONObject otimizarTudo(boolean simulacao) throws JSONException {
         double antes = diagnostico().getJSONObject("memoria").getDouble("percentual");
         List<File> pastas = new ArrayList<>();
@@ -1043,7 +1043,7 @@ public class VindexPlugin extends Plugin {
 
     /**
      * RAM: até o Android 13, pede para encerrar os apps instalados que estão em segundo plano (killBackgroundProcesses).
-     * Do 14 em diante o sistema não permite, então o Vindexial diz isso em vez de fingir que fez. Não mexe no app aberto, no sistema nem no Vindexial.
+     * Do 14 em diante o sistema não permite, então o Vlop Clean diz isso em vez de fingir que fez. Não mexe no app aberto, no sistema nem no Vlop Clean.
      */
     private JSONObject liberarMemoria() throws JSONException {
         if (!Desempenho.podeEncerrar()) return new JSONObject().put("suportado", false).put("processos_ajustados", 0).put("liberado_bytes", 0)
@@ -1130,7 +1130,7 @@ public class VindexPlugin extends Plugin {
 
         return new JSONObject().put("suportado", true).put("antivirus_ligado", protect == null ? JSONObject.NULL : protect).put("tempo_real_ligado", JSONObject.NULL)
                 .put("assinaturas_dias", dias < 0 ? JSONObject.NULL : dias).put("firewall", new JSONArray()).put("itens", itens)
-                .put("nota", "O Vindexial confere o aparelho e os apps instalados, mas não é um antivírus: o Play Protect do Google continua sendo a proteção em tempo real.");
+                .put("nota", "O Vlop Clean confere o aparelho e os apps instalados, mas não é um antivírus: o Play Protect do Google continua sendo a proteção em tempo real.");
     }
 
     private JSONObject verificarApps() throws JSONException {
@@ -1177,7 +1177,7 @@ public class VindexPlugin extends Plugin {
         return new JSONObject().put("analisados", analisados).put("achados", achados);
     }
 
-    /** Todos os apps que a pessoa instalou (sem os do sistema e sem o próprio Vindexial), com o tamanho do app e a data da última atualização. */
+    /** Todos os apps que a pessoa instalou (sem os do sistema e sem o próprio Vlop Clean), com o tamanho do app e a data da última atualização. */
     private JSONArray programasDoAparelho() throws JSONException {
         Context c = getContext();
         PackageManager pm = c.getPackageManager();
@@ -1213,7 +1213,7 @@ public class VindexPlugin extends Plugin {
         }
     }
 
-    /** Abre a confirmação do Android para desinstalar (um toque em OK). Só pacotes que estão instalados e que não são o próprio Vindexial. */
+    /** Abre a confirmação do Android para desinstalar (um toque em OK). Só pacotes que estão instalados e que não são o próprio Vlop Clean. */
     @PluginMethod
     public void desinstalarApp(final PluginCall call) {
         String pacote = call.getString("pacote", "");
@@ -1378,7 +1378,7 @@ public class VindexPlugin extends Plugin {
         });
     }
 
-    /** Arquivo que outro app mandou abrir com o Vindexial (toque num PDF, Word, Excel…). Entrega uma vez. */
+    /** Arquivo que outro app mandou abrir com o Vlop Clean (toque num PDF, Word, Excel…). Entrega uma vez. */
     @PluginMethod
     public void documentoPedido(final PluginCall call) {
         Uri u = Documentos.pedido;
@@ -1447,7 +1447,7 @@ public class VindexPlugin extends Plugin {
                     File f = new File(caminho);
                     File cache = getContext().getCacheDir();
                     // só grava dentro do cache do app ou onde a pessoa liberou "Acesso a todos os arquivos"
-                    if (!f.getCanonicalPath().startsWith(cache.getCanonicalPath()) && !temAcessoATudo()) throw new java.io.IOException("Libere “Acesso a todos os arquivos” para o Vindexial para salvar neste lugar.");
+                    if (!f.getCanonicalPath().startsWith(cache.getCanonicalPath()) && !temAcessoATudo()) throw new java.io.IOException("Libere “Acesso a todos os arquivos” para o Vlop Clean para salvar neste lugar.");
                     Documentos.gravar(f, Documentos.deBase64(b64));
                     call.resolve();
                 } catch (Exception e) { call.reject(e.getMessage() == null ? "Não consegui salvar." : e.getMessage()); }

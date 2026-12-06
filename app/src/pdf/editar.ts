@@ -1,4 +1,4 @@
-// Ferramentas de PDF do Vindexial: tudo roda no aparelho (nada é enviado). Lógica pura sobre bytes, testada em app/teste.
+// Ferramentas de PDF do Vlop Clean: tudo roda no aparelho (nada é enviado). Lógica pura sobre bytes, testada em app/teste.
 // Usa o @cantoo/pdf-lib (o pdf-lib com suporte a senha) só aqui; o leitor continua com o pdf-lib de sempre.
 import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFPage } from "@cantoo/pdf-lib";
 import { todas } from "./paginas.ts";

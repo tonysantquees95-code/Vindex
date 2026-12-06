@@ -38,7 +38,7 @@ export function frase(r: Regra): string {
   if (c.tamanho_max != null) partes.push(`menores que ${Math.round(c.tamanho_max / 1048576)} MB`);
   if (c.parado_dias_min != null) partes.push(`parados há ${c.parado_dias_min}+ dias`);
   const quais = partes.length ? `Arquivos ${partes.join(", ")}` : "Arquivos (escolha as condições)";
-  return `${quais} → ${r.acao.tipo === "quarentena" ? "quarentena do Vindexial" : `pasta “${r.acao.destino || "?"}”`}`;
+  return `${quais} → ${r.acao.tipo === "quarentena" ? "quarentena do Vlop Clean" : `pasta “${r.acao.destino || "?"}”`}`;
 }
 
 const CHAVE = "vindex.regras";
@@ -71,7 +71,7 @@ export const REGRAS_PRONTAS: RegraPronta[] = [
   { chave: "compactados", titulo: "Compactados", descricao: "ZIP, RAR, 7z e similares vão para a pasta Compactados.", regra: mover("Compactados", "Compactados", { categorias: ["compactados"] }) },
   { chave: "instaladores", titulo: "Instaladores", descricao: "Programas e instaladores vão para a pasta Instaladores.", regra: mover("Instaladores", "Instaladores", { categorias: ["instaladores"] }) },
   { chave: "codigo", titulo: "Código e projetos", descricao: "Arquivos de programação vão para a pasta Código.", regra: mover("Código", "Código", { categorias: ["codigo"] }) },
-  { chave: "velhos", titulo: "Parados há 6 meses", descricao: "O que não é mexido há 180 dias vai para a quarentena do Vindexial (nada é apagado).", regra: { nome: "Parados há 6 meses", condicoes: { ...vazia, parado_dias_min: 180 }, acao: { tipo: "quarentena" } } }
+  { chave: "velhos", titulo: "Parados há 6 meses", descricao: "O que não é mexido há 180 dias vai para a quarentena do Vlop Clean (nada é apagado).", regra: { nome: "Parados há 6 meses", condicoes: { ...vazia, parado_dias_min: 180 }, acao: { tipo: "quarentena" } } }
 ];
 
 export const PACOTES_PRONTOS: PacotePronto[] = [

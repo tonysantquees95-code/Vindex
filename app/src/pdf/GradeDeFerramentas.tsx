@@ -166,7 +166,7 @@ function PainelDaFerramenta({ f, saida, aoVoltar }: { f: Ferramenta; saida: Said
     try { const onde = await saida.salvar(arq.dados, arq.nome, arq.mime); if (onde) setAviso(`Salvo: ${onde}`); } catch (e) { setErro(e instanceof Error ? e.message : "Não consegui salvar."); }
   };
   const mandar = async (arq: { nome: string; dados: Uint8Array; mime: string }) => { try { await saida.compartilhar?.(arq.dados, arq.nome, arq.mime); } catch (e) { setErro(e instanceof Error ? e.message : "Não consegui compartilhar."); } };
-  const zip = async () => { if (res) await guardar({ nome: "Vindexial PDF.zip", dados: await emZip(res.saidas), mime: "application/zip" }); };
+  const zip = async () => { if (res) await guardar({ nome: "Vlop Clean PDF.zip", dados: await emZip(res.saidas), mime: "application/zip" }); };
 
   useEffect(() => { setAviso(""); }, [res]);
   const visiveis = f.campos.filter((c) => c.tipo !== "tarjas" && (!c.so || c.so(v)));
@@ -265,7 +265,7 @@ function CartaoDaFerramenta({ x, abrir, favorita, favoritar }: { x: Ferramenta; 
 }
 const GRADE = "grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
-/** A grade de ferramentas do Vindexial PDF. `saida` diz como salvar e compartilhar (no app ou no navegador).
+/** A grade de ferramentas do Vlop Clean PDF. `saida` diz como salvar e compartilhar (no app ou no navegador).
  *  Com `comAbas` (versão web) as ferramentas se separam por formato: PDF, Word, Excel e Imagem. `depois` aparece embaixo da grade. */
 export function FerramentasPdf({ saida, cabeca, depois, comAbas = false, inicial = null, aoMudar }: { saida: SaidaPdf; cabeca?: ReactNode; depois?: ReactNode; comAbas?: boolean; inicial?: string | null; aoMudar?: (id: string | null) => void }) {
   const [aberta, setAbertaEstado] = useState<string | null>(inicial);

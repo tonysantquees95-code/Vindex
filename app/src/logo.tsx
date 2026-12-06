@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 
 /**
- * Logo do Vindexial Universal Tools: o V (azul e turquesa) com um anel duplo de Saturno e uma lua dourada que gira em volta.
+ * Logo do Vlop Clean: o V (azul e turquesa) com um anel duplo de Saturno e uma lua dourada que gira em volta.
  * O degradê do anel escorre devagar e a lua passa por trás e pela frente do V (9 s por volta; ela encolhe atrás e cresce na frente, sem salto).
  * Quem pede menos movimento no aparelho recebe o logo parado. Cores fixas da marca (não seguem o tema).
  * `animado={false}` deixa parado (ícone pequeno, listas). O desenho é o mesmo do ícone do app.
@@ -17,7 +17,7 @@ export function LogoVivo({ tam = 40, className = "", animado = true }: { tam?: n
   }, [animado]);
   const T = "9s";
   return (
-    <span className={`logo-vivo inline-block flex-none ${className}`} style={{ width: tam, height: tam }} role="img" aria-label="Vindexial Universal Tools">
+    <span className={`logo-vivo inline-block flex-none ${className}`} style={{ width: tam, height: tam }} role="img" aria-label="Vlop Clean">
       <svg ref={svg} viewBox="-2 -2 104 104" width={tam} height={tam} overflow="visible" aria-hidden="true">
         <defs>
           <linearGradient id={`r${id}`} gradientUnits="userSpaceOnUse" x1="96" y1="50" x2="142" y2="50" spreadMethod="reflect">

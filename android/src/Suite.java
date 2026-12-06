@@ -21,7 +21,7 @@ import java.util.Set;
 
 /**
  * Apps da suíte Vetorial Tech: só instala o que vem das páginas de lançamento do GitHub do Toni,
- * assinado com a mesma chave do Vindexial e com o SHA-256 igual ao publicado. O resto passa pela verificação normal.
+ * assinado com a mesma chave do Vlop Clean e com o SHA-256 igual ao publicado. O resto passa pela verificação normal.
  */
 public final class Suite {
     private Suite() { }
@@ -29,7 +29,7 @@ public final class Suite {
     static final String DONO = "tonysantquees95-code";
     /** pacote, nome, repositório (o da Valeny AI é privado: o link vem do servidor da Valeny AI, assinado pelo GitHub e válido por poucos minutos) */
     public static final String[][] APPS = {
-        {"tech.vetorial.vindex", "Vindexial", "Vindex-"},
+        {"tech.vetorial.vindex", "Vlop Clean", "Vindex-"},
         {"tech.vetorial.vortex", "Vortexial", "Vortex"},
         {"tech.vetorial.velox", "Vixial", "Velox-gaming-search"},
         {"tech.vetorial.voxix", "Voxix", "voxix"},
@@ -146,7 +146,7 @@ public final class Suite {
         return Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
     }
 
-    /** Confere o APK baixado: é o pacote esperado e a assinatura é a mesma do Vindexial. Devolve o motivo da recusa, ou null se está tudo certo. */
+    /** Confere o APK baixado: é o pacote esperado e a assinatura é a mesma do Vlop Clean. Devolve o motivo da recusa, ou null se está tudo certo. */
     public static String conferir(Context ctx, File apk, String pacote) {
         PackageManager pm = ctx.getPackageManager();
         PackageInfo novo = pm.getPackageArchiveInfo(apk.getPath(), bandeiraDeAssinatura());
@@ -177,7 +177,7 @@ public final class Suite {
     }
 
     /**
-     * Instala pela sessão do instalador. Em atualização de um app que o próprio Vindexial instalou antes (Android 12 ou mais novo)
+     * Instala pela sessão do instalador. Em atualização de um app que o próprio Vlop Clean instalou antes (Android 12 ou mais novo)
      * o Android não pede confirmação; na primeira instalação sempre pede um toque.
      */
     public static void instalar(Context ctx, File apk, String pacote, String acao) throws Exception {

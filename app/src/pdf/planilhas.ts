@@ -1,4 +1,4 @@
-// Abre uma planilha (xlsx, csv, tsv) pelo mesmo leitor do Vindexial.
+// Abre uma planilha (xlsx, csv, tsv) pelo mesmo leitor do Vlop Clean.
 import { Csv, Xlsx, type Planilha } from "../leitor/planilha.ts";
 
 export async function abrirPlanilha(nome: string, dados: Uint8Array): Promise<Planilha> {

@@ -53,7 +53,7 @@ export function TelaDePermissoes({ aoContinuar }: { aoContinuar: () => void }) {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4 py-8">
       <div className="text-center">
         <img src={`${import.meta.env.BASE_URL}vindex.png`} alt="" width={64} height={64} className="mx-auto size-16 rounded-2xl brilho" />
-        <h1 className="mt-3 text-xl font-semibold">Vamos liberar o Vindexial</h1>
+        <h1 className="mt-3 text-xl font-semibold">Vamos liberar o Vlop Clean</h1>
         <p className="mt-1 text-sm text-suave">Para ler e organizar o seu celular de verdade, o Android pede a sua autorização. Cada permissão abre a tela do sistema: ligue o interruptor e volte aqui.</p>
       </div>
       <Cartao>{lista ? <ListaDePermissoes lista={lista} pedir={(id) => void pedir(id)} /> : <p className="text-sm text-suave">Conferindo…</p>}</Cartao>

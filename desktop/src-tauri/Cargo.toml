@@ -2,7 +2,7 @@
 name = "vindex-desktop"
 version = "1.0.0"
 edition = "2021"
-description = "Vindexial: limpeza, desempenho, arquivos e PDF"
+description = "Vlop Clean: limpeza, desempenho, arquivos e PDF"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

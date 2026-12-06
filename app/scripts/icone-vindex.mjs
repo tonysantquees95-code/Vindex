@@ -1,4 +1,4 @@
-// Gera os ícones do Vindexial Universal Tools (V + anel de Saturno + lua dourada, parados) a partir do mesmo desenho do LogoVivo.
+// Gera os ícones do Vlop Clean (V + anel de Saturno + lua dourada, parados) a partir do mesmo desenho do LogoVivo.
 // Uso: node scripts/icone-vindex.mjs   (precisa do sharp)
 import sharp from "sharp";
 

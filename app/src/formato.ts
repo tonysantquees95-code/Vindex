@@ -29,7 +29,7 @@ export function acrescentar<T>(lista: T[], valor: T, max = 60): T[] {
 }
 
 const COMPACTADOS = /\.(zip|7z|rar|tar|tgz|gz|bz2|xz|tbz2|tbz|txz|cbz|cbr)$/i;
-/** Arquivo que o Vindexial sabe descompactar (ZIP, 7z, RAR, TAR, GZ, BZ2, XZ). */
+/** Arquivo que o Vlop Clean sabe descompactar (ZIP, 7z, RAR, TAR, GZ, BZ2, XZ). */
 export const ehCompactado = (nome: string) => COMPACTADOS.test(nome);
 /** "/Download/Jogo.tar.gz" → "/Download/Jogo": a pasta onde extrair por padrão. */
 export function pastaDeExtracao(caminho: string): string {

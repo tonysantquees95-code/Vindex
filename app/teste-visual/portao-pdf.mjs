@@ -1,4 +1,4 @@
-// Confere o portão do Vindexial PDF na web: sem login pede o Vetorial ID; com login conta o download; no limite mostra o convite.
+// Confere o portão do Vlop Clean PDF na web: sem login pede o Vetorial ID; com login conta o download; no limite mostra o convite.
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
@@ -28,6 +28,6 @@ async function cenario(nome, token, resposta, esperar) {
 await cenario("sem login", "", { status: 200, corpo: {} }, async (p, baixou, n) => { ok(!baixou, "sem login: o arquivo NÃO sai"); ok(await p.getByText("Quase lá!").isVisible(), "sem login: aparece o pedido do Vetorial ID"); ok(n === 0, "sem login: nada é contado"); });
 await cenario("login vencido", "velho", { status: 401, corpo: { error: "x" } }, async (p, baixou) => { ok(!baixou, "login vencido: o arquivo NÃO sai"); ok(await p.getByText("Quase lá!").isVisible(), "login vencido: pede entrar de novo"); });
 await cenario("liberado", "bom", { status: 200, corpo: { ok: true, ilimitado: false, limite: 10, usados: 3, restantes: 7 } }, async (p, baixou) => { ok(baixou, "com login: o download sai"); ok(await p.getByText("Downloads de hoje: 3 de 10").isVisible(), "mostra 3 de 10"); });
-await cenario("limite", "bom", { status: 429, corpo: { ok: false, ilimitado: false, limite: 10, usados: 10, restantes: 0 } }, async (p, baixou) => { ok(!baixou, "no limite: o arquivo NÃO sai"); ok(await p.getByText(/usou os 10 downloads/).isVisible(), "no limite: mostra o convite do Vindexial"); await p.screenshot({ path: "/tmp/v/pdf-limite.png" }); });
+await cenario("limite", "bom", { status: 429, corpo: { ok: false, ilimitado: false, limite: 10, usados: 10, restantes: 0 } }, async (p, baixou) => { ok(!baixou, "no limite: o arquivo NÃO sai"); ok(await p.getByText(/usou os 10 downloads/).isVisible(), "no limite: mostra o convite do Vlop Clean"); await p.screenshot({ path: "/tmp/v/pdf-limite.png" }); });
 await cenario("ilimitado", "pago", { status: 200, corpo: { ok: true, ilimitado: true, limite: null, usados: 40, restantes: null } }, async (p, baixou) => { ok(baixou, "plano pago: download sai"); ok(!(await p.getByText(/Downloads de hoje/).count()), "plano pago: sem contador"); });
 await b.close(); srv.close(); process.exit(falhas ? 1 : 0);
