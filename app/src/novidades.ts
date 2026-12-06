@@ -58,6 +58,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 51, data: "2026-12-04", tipo: "melhoria", titulo: "PDF: busca, favoritos e páginas arrastáveis", texto: "Nas ferramentas de PDF agora tem busca, as usadas por último e favoritos (toque na estrela). Em Organizar páginas você vê as miniaturas e arrasta para mudar a ordem, sem precisar escrever os números." },
   { id: 52, data: "2026-12-05", tipo: "novo", titulo: "PDF: tarja, metadados, achatar e folhas", texto: "Quatro ferramentas novas de PDF: Censurar (arraste uma tarja preta sobre o que é sigiloso; as páginas viram imagem), Remover metadados, Achatar PDF e Várias páginas por folha." },
   { id: 53, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é Vlop Clean", texto: "O Vindexial mudou de nome: agora é Vlop Clean (o Clean é de limpeza). Mesmo app: sua conta, seus arquivos e suas configurações continuam iguais." },
+  { id: 54, data: "2026-12-06", tipo: "melhoria", titulo: "Nomes iguais em toda a suíte", texto: "Os avisos e telas agora usam os nomes novos: Mayvis AI e RoyalHub. O Voxix já vem dentro do RoyalHub, então saiu da lista de apps para baixar por aqui." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

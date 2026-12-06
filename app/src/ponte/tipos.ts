@@ -183,7 +183,7 @@ export interface Motor {
   principal?: { perguntar(): Promise<boolean>; responder(usar: boolean): Promise<void> };
   /** Leitor e editor de documentos. */
   documentos?: MotorDocumentos;
-  /** Só no Android: pasta que outro app (o Vortexial) pediu para abrir; entrega uma vez. */
+  /** Só no Android: pasta que outro app (o RoyalHub) pediu para abrir; entrega uma vez. */
   pastaPedida?(): Promise<string | null>;
   abrirPasta(caminho: string): Promise<void>;
   // explorador de arquivos

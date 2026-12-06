@@ -27,7 +27,7 @@ public class MainActivity extends BridgeActivity {
         View raiz = tela.findViewById(android.R.id.content);
         if (raiz != null) raiz.setBackgroundColor(cor);
     }
-    /** Pasta que outro app (o Vortexial) pediu para abrir; o plugin entrega uma vez e limpa. */
+    /** Pasta que outro app (o RoyalHub) pediu para abrir; o plugin entrega uma vez e limpa. */
     static volatile String pastaPedida = null;
 
     private static void lerPedido(Intent i) {

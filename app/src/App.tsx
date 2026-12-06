@@ -111,7 +111,7 @@ export function App() {
     }).catch(() => undefined);
     return () => { vivo = false; desligar?.(); };
   }, [motor]);
-  // o Vortexial abre o Vlop Clean direto na pasta dos jogos: vale ao abrir e quando o app volta para a frente
+  // o RoyalHub abre o Vlop Clean direto na pasta dos jogos: vale ao abrir e quando o app volta para a frente
   const [pastaPedida, setPastaPedida] = useState<string | null>(null);
   useEffect(() => {
     if (!motor.pastaPedida) return;
@@ -176,7 +176,7 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [motor, demo, ajustes.autoAtualizar, instalarLiberado]);
 
-  // Apps da suíte (Valeny AI, Vortexial, Vixial, Voxix, Vyntenial, Vetorial Drive): atualiza sozinho os que o Vlop Clean instalou, a cada 6 horas.
+  // Apps da suíte (Mayvis AI, RoyalHub, Vixial, Voxix, Vyntenial, Vetorial Drive): atualiza sozinho os que o Vlop Clean instalou, a cada 6 horas.
   useEffect(() => {
     if (demo || !motor.recursos.suite || !ajustes.autoAtualizar || !instalarLiberado) return;
     let vivo = true;
@@ -245,7 +245,7 @@ export function App() {
   useEffect(() => { if (estadoTrava && estadoTrava.tipo !== "validar_online") gravarVisto(relogio); }, [estadoTrava?.tipo, relogio]);
   const revalidar = async () => { if (!sessao) return; try { definir({ ...sessao, licenca: await verificar(sessao.token) }); setRelogio(Date.now()); } catch (e) { if (e instanceof ErroConta && e.status === 401) definir(null); } };
 
-  // Ponte da Valeny AI: enquanto o Vlop Clean está aberto e com licença, busca e executa os pedidos de voz.
+  // Ponte da Mayvis AI: enquanto o Vlop Clean está aberto e com licença, busca e executa os pedidos de voz.
   const liberado = !!sessao?.licenca.acesso && sessao.licenca.apps?.vindex !== false;
   useEffect(() => {
     if (!sessao || !liberado || demo) return;
@@ -258,7 +258,7 @@ export function App() {
           let r: { ok: boolean; resumo: string; dados?: unknown };
           try { r = await executarPedido(motor, p.comando); } catch (e) { r = { ok: false, resumo: e instanceof Error ? e.message : String(e) }; }
           await responderPedido(sessao.token, p.id, r);
-          if (vivo) setUltimoPedido(`Valeny AI pediu “${p.comando === "otimizar" ? "otimizar" : "diagnóstico"}”: ${r.resumo}`);
+          if (vivo) setUltimoPedido(`Mayvis AI pediu “${p.comando === "otimizar" ? "otimizar" : "diagnóstico"}”: ${r.resumo}`);
         }
       } catch (e) {
         if (e instanceof ErroConta && e.status === 401 && vivo) definir(null);
@@ -330,8 +330,8 @@ export function App() {
         {sessao ? <button onClick={() => setAba("conta")} aria-label="Minha conta" className="grid size-10 flex-none place-items-center rounded-full bg-neon/15 text-sm font-semibold text-neon">{(sessao.nome || sessao.email || "V").trim().charAt(0).toUpperCase()}</button> : <span />}
       </header>
       {demo && <div className="mb-3"><Aviso>Modo demonstração: os números são de exemplo. Instale o Vlop Clean no Windows ou no Android para ler o seu aparelho de verdade.</Aviso></div>}
-      {sessao && !liberado && <div className="mb-3"><Aviso tom="erro">{sessao.licenca.acesso ? "O seu plano não inclui o Vlop Clean. Na aba Conta você escolhe o pacote Valeny AI + Vlop Clean (R$ 70) ou o Completo (R$ 100)." : "A licença do seu Vetorial ID não está ativa. Abra a aba Conta para renovar ou assinar."}</Aviso></div>}
-      {sessao && liberado && sessao.licenca.renovar && <div className="mb-3"><Aviso>Sua licença está perto de vencer. Renove pela Valeny AI.</Aviso></div>}
+      {sessao && !liberado && <div className="mb-3"><Aviso tom="erro">{sessao.licenca.acesso ? "O seu plano não inclui o Vlop Clean. Na aba Conta você escolhe o pacote Mayvis AI + Vlop Clean (R$ 70) ou o Completo (R$ 100)." : "A licença do seu Vetorial ID não está ativa. Abra a aba Conta para renovar ou assinar."}</Aviso></div>}
+      {sessao && liberado && sessao.licenca.renovar && <div className="mb-3"><Aviso>Sua licença está perto de vencer. Renove pela Mayvis AI.</Aviso></div>}
       {ultimoPedido && <div className="mb-3"><Aviso tom="ok">{ultimoPedido}</Aviso></div>}
       {nova && <AtualizacaoAviso nova={nova} baixarSozinho={baixarAgora === nova.numero || (ajustes.autoAtualizar && (motor.plataforma !== "android" || instalarLiberado))} aoSemSuporte={() => void atualizar(nova)} />}
       {avisoAtualizacao && <div className="mb-3"><Aviso tom="ok">{avisoAtualizacao}</Aviso></div>}

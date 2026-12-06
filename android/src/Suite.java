@@ -27,31 +27,27 @@ public final class Suite {
     private Suite() { }
 
     static final String DONO = "tonysantquees95-code";
-    /** pacote, nome, repositório (o da Valeny AI é privado: o link vem do servidor da Valeny AI, assinado pelo GitHub e válido por poucos minutos) */
+    /** pacote, nome, repositório (o da Mayvis AI é privado: o link vem do servidor da Mayvis AI, assinado pelo GitHub e válido por poucos minutos) */
     public static final String[][] APPS = {
         {"tech.vetorial.vindex", "Vlop Clean", "Vindex-"},
-        {"tech.vetorial.vortex", "Vortexial", "Vortex"},
+        {"tech.vetorial.vortex", "RoyalHub", "Vortex"},
         {"tech.vetorial.velox", "Vixial", "Velox-gaming-search"},
-        {"tech.vetorial.voxix", "Voxix", "voxix"},
         {"tech.vetorial.vyntem", "Vyntenial", "Vyntem"},
         {"tech.vetorial.drive", "Vetorial Drive", "Vetorial-Drive"},
-        {"tech.vetorial.vexperyon", "Vexperyon", "vexperyon"},
-        {"com.tonimarques.sextafeira", "Valeny AI", "Venus-core"},
+        {"com.tonimarques.sextafeira", "Mayvis AI", "Venus-core"},
     };
     static final String PACOTE_VENUS = "com.tonimarques.sextafeira";
 
     /**
-     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Valeny AI). Aqui ficam os SHA-256 dos
-     * certificados do Vortexial, do Vixial, do Voxix, do Vyntenial, do Vetorial Drive e do Vexperyon, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
+     * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Mayvis AI). Aqui ficam os SHA-256 dos
+     * certificados do RoyalHub, do Vixial, do Vyntenial e do Vetorial Drive, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
      * (o Android só aceita atualizar por cima com a mesma chave).
      */
     static final String[][] CERTIFICADOS_DA_SUITE = {
         {"tech.vetorial.vortex", "f1c5881d41852f4b8ae134575733d875c41c0aba453daaecdf04c64086c79572"},
         {"tech.vetorial.velox", "1afe7a936f0bdd665c6118f938bd1671d2c1ee09d4f8596e01b8a0c27a874888"},
-        {"tech.vetorial.voxix", "940b733603bef535e0124ac4c0ce9916c3224b3df3fc8f1c95301e05c57f4592"},
         {"tech.vetorial.vyntem", "9ec2fc61a3200bd2123fc130cfaa5acb67f647523868afa0623feea8bd8c3180"},
         {"tech.vetorial.drive", "f78d62138953cc4a6056f1f780a7b64e80ac063aab981e46459e6587f13a35b6"},
-        {"tech.vetorial.vexperyon", "965491c0323dd654818dd319c2a61ce87acc66d7c5d5f382bc966cfb475e10fc"},
     };
 
     static Set<String> certificadosFixos(String pacote) {

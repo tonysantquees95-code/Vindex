@@ -1,7 +1,7 @@
 import type { Motor } from "./ponte";
 import { bytes } from "./formato";
 
-/** Executa um pedido da Valeny AI com o motor local e devolve o texto que a Valeny AI lê em voz alta. */
+/** Executa um pedido da Mayvis AI com o motor local e devolve o texto que a Mayvis AI lê em voz alta. */
 export async function executarPedido(motor: Motor, comando: "otimizar" | "diagnostico"): Promise<{ ok: boolean; resumo: string; dados?: unknown }> {
   if (comando === "diagnostico") {
     const d = await motor.diagnostico(3);

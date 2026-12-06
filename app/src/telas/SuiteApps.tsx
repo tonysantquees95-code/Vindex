@@ -39,7 +39,7 @@ export function SuiteApps() {
   useEffect(() => { void carregar(); }, [carregar]);
 
   async function instalarUm(a: AppSuite): Promise<boolean> {
-    // o link da Valeny AI vale poucos minutos: pede de novo na hora de baixar
+    // o link da Mayvis AI vale poucos minutos: pede de novo na hora de baixar
     const v = (await versaoDaSuite(a.pacote, a.repo.split("/")[1] ?? "").catch(() => null)) ?? publicadas[a.pacote];
     if (!v) return false;
     await motor.instalarDaSuite(a.pacote, v.url, v.sha256);

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement, SVGProps } from "react";
 
-/** Ícones de linha, como os da Valeny AI: traço, ponta, junta e preenchimento vêm das variáveis CSS do pacote escolhido nos Ajustes. */
+/** Ícones de linha, como os da Mayvis AI: traço, ponta, junta e preenchimento vêm das variáveis CSS do pacote escolhido nos Ajustes. */
 const estilo: CSSProperties = {
   strokeWidth: "var(--icone-traco, 1.7)",
   strokeLinecap: "var(--icone-ponta, round)" as CSSProperties["strokeLinecap"],

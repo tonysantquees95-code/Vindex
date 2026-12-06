@@ -23,7 +23,7 @@ const Chave = ({ ligado, aoMudar, rotulo, detalhe }: { ligado: boolean; aoMudar:
   </div>
 );
 
-/** Ajustes do Vlop Clean, no mesmo espírito dos da Valeny AI: aparência, atualizações, permissões. */
+/** Ajustes do Vlop Clean, no mesmo espírito dos da Mayvis AI: aparência, atualizações, permissões. */
 export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao) => Promise<void>; nova: InfoVersao | null }) {
   const motor = useMotor();
   const [a, definir] = useAjustes();

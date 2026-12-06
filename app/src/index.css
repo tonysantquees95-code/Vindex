@@ -23,7 +23,7 @@ html[data-botoes="degrade"] .btn-primario { background: linear-gradient(135deg, 
 html[data-botoes="contorno"] .btn-primario { background: transparent; color: var(--color-neon); border: 1.5px solid var(--color-neon); }
 html[data-botoes="contorno"] .btn-primario:hover { background: color-mix(in srgb, var(--color-neon) 14%, transparent); }
 
-/* V vivo: pulsa devagar, como o orbe da Valeny AI */
+/* V vivo: pulsa devagar, como o orbe da Mayvis AI */
 .logo-vivo { filter: none; }
 .logo-vivo-brilho { transform-origin: 50% 48%; animation: brilho 4.8s ease-in-out infinite; }
 @keyframes vivo { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.05); } }

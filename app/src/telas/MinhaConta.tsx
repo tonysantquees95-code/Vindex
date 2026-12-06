@@ -31,9 +31,9 @@ export function MinhaConta({ sessao, aoAtualizar, aoSair }: { sessao: Sessao; ao
       <Cartao titulo="Seu plano">
         <p className="text-sm">{estado}</p>
         <ul className="mt-2 space-y-1 text-sm text-suave">
-          <li>Valeny AI: {l.acesso ? "liberada" : "bloqueada"}</li>
+          <li>Mayvis AI: {l.acesso ? "liberada" : "bloqueada"}</li>
           <li>Vlop Clean: {l.apps?.vindex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
-          <li>Vortexial: {l.apps?.vortex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
+          <li>RoyalHub: {l.apps?.vortex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
           <li>Vyntenial: {l.apps?.vyntem === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
         </ul>
         <div className="mt-3 flex flex-wrap gap-2">
