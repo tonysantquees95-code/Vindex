@@ -86,3 +86,6 @@
 - Mesmo app de mesa (`plataforma` continua `"windows"`; `sistema: "linux"` só muda textos). Tudo que no Windows vem de PowerShell/registro está em `core/src/linux.rs` (funções puras testadas em qualquer sistema). Função nova de computador: faça nos dois.
 - Administrador só por `pkexec`, em ação que a pessoa pediu (desinstalar, TRIM, atualizar). Desinstalar no apt simula antes e recusa pacote essencial (`pacote_essencial`).
 - Pacote: `tauri.linux.conf.json` (.deb), atalho e ações do Nemo em `desktop/src-tauri/linux/`. No fluxo, o job `linux` não trava a publicação do Windows e do Android; a release leva `Vindex.deb`.
+
+## Nomes dos produtos (teste que barra nome antigo)
+- `app/teste/nomes.test.mjs` (o mesmo arquivo em todos os repositórios) reprova a publicação se um nome antigo aparecer em texto que a pessoa vê (Valeny, Vindexial, Vortexial, Vindex PDF, Vênus Vitrine, Hyperion, Valen Robô e o acento quebrado de PDFácil). Troca de nome nova = acrescente o par em `PROIBIDOS` em TODOS os repositórios. Exceção de verdade (pasta antiga a migrar, frase de teste) = uma linha com MOTIVO em `nomes.permitidos.json`. Novidades antigas já mostradas não contam.
