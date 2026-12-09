@@ -352,16 +352,10 @@ fn abrir_link(url: String) -> Result<(), String> {
     abrir_com_o_sistema(&url)
 }
 
-/// (async de propósito: criar janela em comando síncrono trava no Windows e deixa a janela branca e sem resposta)
-/// Janelinha de desempenho (fica no fundo, só na área de trabalho, atrás das outras janelas, sem barra do Windows e fora da barra de tarefas). Devolve se ficou aberta.
-#[tauri::command]
-async fn widget_alternar(app: tauri::AppHandle) -> Result<bool, String> {
-    use tauri::Manager;
-    if let Some(j) = app.get_webview_window("widget") {
-        j.close().map_err(|e| e.to_string())?;
-        return Ok(false);
-    }
-    let mut b = tauri::WebviewWindowBuilder::new(&app, "widget", tauri::WebviewUrl::App("index.html#widget".into()))
+/// Cria a janelinha de desempenho: fica no fundo, só na área de trabalho, atrás das outras janelas, sem barra do Windows,
+/// fora da barra de tarefas e visível em todas as áreas de trabalho (no Linux).
+fn criar_widget(app: &tauri::AppHandle) -> Result<(), String> {
+    let mut b = tauri::WebviewWindowBuilder::new(app, "widget", tauri::WebviewUrl::App("index.html#widget".into()))
         .title("Vlop Clean · Desempenho")
         .inner_size(460.0, 270.0)
         .resizable(false)
@@ -369,6 +363,7 @@ async fn widget_alternar(app: tauri::AppHandle) -> Result<bool, String> {
         .transparent(true)
         .shadow(false)
         .always_on_bottom(true)
+        .visible_on_all_workspaces(true)
         .skip_taskbar(true);
     if let Ok(Some(m)) = app.primary_monitor() {
         let esc = m.scale_factor();
@@ -376,7 +371,65 @@ async fn widget_alternar(app: tauri::AppHandle) -> Result<bool, String> {
         b = b.position(x.max(0.0), 24.0);
     }
     b.build().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// (async de propósito: criar janela em comando síncrono trava no Windows e deixa a janela branca e sem resposta)
+/// Liga ou desliga a janelinha de desempenho. Devolve se ficou aberta.
+#[tauri::command]
+async fn widget_alternar(app: tauri::AppHandle) -> Result<bool, String> {
+    use tauri::Manager;
+    if let Some(j) = app.get_webview_window("widget") {
+        j.close().map_err(|e| e.to_string())?;
+        return Ok(false);
+    }
+    criar_widget(&app)?;
     Ok(true)
+}
+
+/// Arquivo que faz o Linux abrir só o widget quando a pessoa entra na sessão (XDG autostart).
+#[cfg(target_os = "linux")]
+fn arquivo_widget_ao_ligar() -> Result<std::path::PathBuf, String> {
+    let base = match std::env::var_os("XDG_CONFIG_HOME").filter(|v| !v.is_empty()) {
+        Some(v) => std::path::PathBuf::from(v),
+        None => std::path::PathBuf::from(std::env::var_os("HOME").ok_or("Não achei a pasta pessoal.")?).join(".config"),
+    };
+    Ok(base.join("autostart").join("vlop-clean-widget.desktop"))
+}
+
+/// Widget abrindo sozinho ao ligar o PC (só no Linux). `ligar`: Some(true) liga, Some(false) desliga, None só consulta. Devolve como ficou.
+#[tauri::command]
+fn widget_ao_ligar(ligar: Option<bool>) -> Result<bool, String> {
+    #[cfg(target_os = "linux")]
+    {
+        let arq = arquivo_widget_ao_ligar()?;
+        match ligar {
+            Some(true) => {
+                let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+                let exe = exe.to_string_lossy().replace('\\', "\\\\").replace('"', "\\\"");
+                let texto = format!(
+                    "[Desktop Entry]\nType=Application\nName=Vlop Clean (widget)\nComment=Mostra o widget de desempenho ao ligar o computador\nExec=\"{exe}\" --widget\nIcon=vindex-desktop\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=5\n"
+                );
+                if let Some(pasta) = arq.parent() {
+                    std::fs::create_dir_all(pasta).map_err(|e| e.to_string())?;
+                }
+                std::fs::write(&arq, texto).map_err(|e| e.to_string())?;
+                Ok(true)
+            }
+            Some(false) => {
+                if arq.exists() {
+                    std::fs::remove_file(&arq).map_err(|e| e.to_string())?;
+                }
+                Ok(false)
+            }
+            None => Ok(arq.exists()),
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = ligar;
+        Err("Disponível só no Linux por enquanto.".into())
+    }
 }
 
 #[tauri::command]
@@ -441,10 +494,19 @@ fn main() {
                 bandeja = bandeja.icon(icone.clone());
             }
             bandeja.build(app)?;
+            // aberto ao ligar o PC (`--widget`): mostra só o widget; a janela principal fica escondida e volta pelo ícone da bandeja
+            if std::env::args().any(|a| a == "--widget") {
+                if let Some(j) = app.get_webview_window("main") {
+                    let _ = j.hide();
+                }
+                if app.get_webview_window("widget").is_none() {
+                    criar_widget(app.handle())?;
+                }
+            }
             Ok(())
         })
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![motor, argumento_inicial, ler_bytes, gravar_bytes, abrir_pasta, abrir_arquivo, abrir_link, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada, widget_alternar, widget_aberto])
+        .invoke_handler(tauri::generate_handler![motor, argumento_inicial, ler_bytes, gravar_bytes, abrir_pasta, abrir_arquivo, abrir_link, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada, widget_alternar, widget_aberto, widget_ao_ligar])
         .run(tauri::generate_context!())
         .expect("não foi possível iniciar o Vlop Clean");
 }

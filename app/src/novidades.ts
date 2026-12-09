@@ -59,6 +59,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 52, data: "2026-12-05", tipo: "novo", titulo: "PDF: tarja, metadados, achatar e folhas", texto: "Quatro ferramentas novas de PDF: Censurar (arraste uma tarja preta sobre o que é sigiloso; as páginas viram imagem), Remover metadados, Achatar PDF e Várias páginas por folha." },
   { id: 53, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é Vlop Clean", texto: "O Vindexial mudou de nome: agora é Vlop Clean (o Clean é de limpeza). Mesmo app: sua conta, seus arquivos e suas configurações continuam iguais." },
   { id: 54, data: "2026-12-06", tipo: "melhoria", titulo: "Nomes iguais em toda a suíte", texto: "Os avisos e telas agora usam os nomes novos: Mayvis AI e RoyalHub. O Voxix já vem dentro do RoyalHub, então saiu da lista de apps para baixar por aqui." },
+  { id: 55, data: "2026-12-09", tipo: "novo", titulo: "Widget fixo e abrindo ao ligar o PC", texto: "No Linux, o widget de desempenho agora fica fixo na área de trabalho, em todas as telas virtuais, e tem o botão \"Ao ligar o PC\": ligado, só o widget aparece sozinho quando você entra no computador. A janela completa continua no ícone da bandeja." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

@@ -73,6 +73,14 @@ export function Widget() {
     void aplicarSobrepor(novo);
   };
 
+  // abrir sozinho ao ligar o PC (só no Linux; fora dele o comando recusa e o botão não aparece)
+  const [aoLigar, setAoLigar] = useState<boolean | null>(null);
+  const chamarAoLigar = useCallback(async (ligar: boolean | null): Promise<boolean | null> => {
+    try { const { invoke } = await import("@tauri-apps/api/core"); return await invoke<boolean>("widget_ao_ligar", { ligar }); } catch { return null; }
+  }, []);
+  useEffect(() => { void chamarAoLigar(null).then(setAoLigar); }, [chamarAoLigar]);
+  const alternarAoLigar = async () => { const r = await chamarAoLigar(!aoLigar); if (r !== null) setAoLigar(r); };
+
   const empurrar = (s: Serie, id: Id, n: number | null | undefined): number[] => (n == null || !Number.isFinite(n) ? s[id] : [...s[id], n].slice(-PONTOS));
 
   const ler = useCallback(async () => {
@@ -152,6 +160,7 @@ export function Widget() {
       <div data-tauri-drag-region className="flex items-center justify-between px-3 pt-2 pb-1">
         <span data-tauri-drag-region className="pointer-events-none"><LogoVivo tam={22} /></span>
         <div className="flex items-center gap-2">
+          {aoLigar !== null && <button aria-pressed={aoLigar} title={aoLigar ? "O widget abre sozinho quando você liga o PC" : "Clique para o widget abrir sozinho quando você ligar o PC"} onClick={() => void alternarAoLigar()} className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${aoLigar ? (tema ? "border-neon bg-neon text-fundo" : "border-cyan-300 bg-cyan-300 text-[#04121c]") : "border-white/30 text-white/70 hover:text-white"}`}>Ao ligar o PC {aoLigar ? "sim" : "não"}</button>}
           <button aria-pressed={sobrepor} title={sobrepor ? "Sobrepor ligado: fica por cima de todas as janelas" : "Sobrepor desligado: fica só na área de trabalho"} onClick={alternarSobrepor} className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${sobrepor ? (tema ? "border-neon bg-neon text-fundo" : "border-cyan-300 bg-cyan-300 text-[#04121c]") : "border-white/30 text-white/70 hover:text-white"}`}>Sobrepor {sobrepor ? "ligado" : "desligado"}</button>
           <input type="range" min={10} max={95} value={vidro} onChange={(e) => mudarVidro(Number(e.target.value))} title="Fundo de vidro: mais claro ← → mais escuro" aria-label="Escuridão do fundo" className={`h-1 w-14 cursor-pointer ${tema ? "accent-neon" : "accent-cyan-300"}`} />
           <button aria-label="Fechar widget" className="px-1 text-xs text-white/60 hover:text-white" onClick={() => void fechar()}>✕</button>
