@@ -261,6 +261,40 @@ public class VindexPlugin extends Plugin {
         }
     }
 
+    /** Abre a folha de compartilhar do Android com um ou vários arquivos que já estão no aparelho (WhatsApp, e-mail, Drive…). */
+    @PluginMethod
+    public void compartilharArquivos(final PluginCall call) {
+        if (!temAcessoATudo()) { pedirAcessoATudo(); call.reject("Libere “Acesso a todos os arquivos” para o Vlop Clean e tente de novo."); return; }
+        com.getcapacitor.JSArray lista = call.getArray("caminhos");
+        if (lista == null || lista.length() == 0) { call.reject("Escolha o que compartilhar."); return; }
+        if (lista.length() > 50) { call.reject("Dá para compartilhar até 50 arquivos de uma vez."); return; }
+        try {
+            java.util.ArrayList<android.net.Uri> uris = new java.util.ArrayList<>();
+            java.util.HashSet<String> tipos = new java.util.HashSet<>();
+            String nome = "";
+            for (int k = 0; k < lista.length(); k++) {
+                File f = new File(lista.getString(k));
+                if (!f.isFile()) { call.reject("“" + f.getName() + "” não é um arquivo (pastas não dá para compartilhar; compacte antes)."); return; }
+                String m = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(Motor.extensao(f.getName()));
+                tipos.add(m == null ? "application/octet-stream" : m);
+                nome = f.getName();
+                uris.add(androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f));
+            }
+            String tipo = tipos.size() == 1 ? tipos.iterator().next() : "*/*";
+            Intent i = new Intent(uris.size() == 1 ? Intent.ACTION_SEND : Intent.ACTION_SEND_MULTIPLE);
+            i.setType(tipo);
+            if (uris.size() == 1) { i.putExtra(Intent.EXTRA_STREAM, uris.get(0)); i.putExtra(Intent.EXTRA_SUBJECT, nome); }
+            else i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent escolher = Intent.createChooser(i, uris.size() == 1 ? "Compartilhar " + nome : "Compartilhar " + uris.size() + " arquivos");
+            escolher.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(escolher);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Não consegui compartilhar: " + (e.getMessage() == null ? "erro desconhecido" : e.getMessage()));
+        }
+    }
+
     @PluginMethod
     public void instalarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");

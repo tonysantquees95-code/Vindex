@@ -201,6 +201,8 @@ export interface Motor {
   quarentenas(raizes: string[]): Promise<ItemDePasta[]>;
   /** abrir um arquivo com o programa padrão (Windows); no Android ainda não */
   abrirArquivo(caminho: string): Promise<void>;
+  /** Só no Android: folha de compartilhar do sistema com um ou vários arquivos que já estão no aparelho. */
+  compartilharArquivos?(caminhos: string[]): Promise<void>;
   abrirLink(url: string): Promise<void>;
   estadoProtecao(): Promise<EstadoProtecao>;
   defenderVarrer(pasta?: string): Promise<{ resumo: string }>;

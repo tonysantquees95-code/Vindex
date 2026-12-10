@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="arquivos" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/atalho_arquivos" android:shortcutLongLabel="@string/atalho_arquivos_longo">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="tech.vetorial.vindex" android:targetClass="tech.vetorial.vindex.MainActivity">
+            <extra android:name="vindex_atalho" android:value="arquivos" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="downloads" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/atalho_downloads" android:shortcutLongLabel="@string/atalho_downloads_longo">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="tech.vetorial.vindex" android:targetClass="tech.vetorial.vindex.MainActivity">
+            <extra android:name="vindex_atalho" android:value="downloads" />
+        </intent>
+    </shortcut>
+</shortcuts>

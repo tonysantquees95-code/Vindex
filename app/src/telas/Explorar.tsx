@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMotor } from "../estado";
-import { bytes, ehCompactado, nomeDoArquivo } from "../formato";
+import { bytes, ehCompactado, nomeDoArquivo, pastaDoArquivo } from "../formato";
 import { useAjustes } from "../usarAjustes";
 import { PainelCompactado, PainelCompactar } from "./Compactados";
 import type { Armazenamento, DocumentoAberto, ItemDePasta, Movimento, PastaConhecida } from "../ponte";
@@ -28,10 +28,14 @@ const quando = (s: number) => (s ? new Date(s * 1000).toLocaleDateString("pt-BR"
 const nomeDe = (c: string) => nomeDoArquivo(c.replace(/[\\/]+$/, "")) || c;
 
 /** Gerenciador de arquivos: armazenamentos, favoritos, coleções (recentes, fotos, música…), pastas e busca. */
-export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: string | null; aoAbrirDocumento?: (d: DocumentoAberto) => void }) {
+export function Explorar({ abrirEm = null, abrirColecao = null, aoAbrirDocumento }: { abrirEm?: string | null; abrirColecao?: string | null; aoAbrirDocumento?: (d: DocumentoAberto) => void }) {
   const motor = useMotor();
   const [vista, setVista] = useState<Vista>({ tipo: "inicio" });
   useEffect(() => { if (abrirEm) { setBusca(""); setVista({ tipo: "pasta", caminho: abrirEm }); } }, [abrirEm]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { // atalho do Painel: vai direto para Recentes, Fotos, Documentos…
+    const c = abrirColecao ? COLECOES.find((x) => x.id === abrirColecao) : null;
+    if (c) { setBusca(""); setVista({ tipo: "colecao", id: c.id, rotulo: c.rotulo }); }
+  }, [abrirColecao]); // eslint-disable-line react-hooks/exhaustive-deps
   const [armaz, setArmaz] = useState<Armazenamento[]>([]);
   const [favoritos, setFavoritos] = useState<PastaConhecida[]>([]);
   const [itens, setItens] = useState<ItemDePasta[]>([]);
@@ -84,6 +88,18 @@ export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
     else setMsg("Esta versão não abre arquivos.");
   };
   const pastaAtual = vista.tipo === "pasta" ? vista.caminho : null;
+  /** Android: folha de compartilhar do sistema. Computador (sem folha de compartilhar): mostra o arquivo na pasta. */
+  const podeCompartilhar = !!motor.compartilharArquivos;
+  async function compartilhar(lista: ItemDePasta[]) {
+    setErro(""); setMsg("");
+    const arquivos = lista.filter((i) => !i.pasta);
+    if (!arquivos.length) { setErro(lista.length ? "Pastas não dá para compartilhar direto: compacte antes (Compactar) e compartilhe o arquivo." : "Marque o que quer compartilhar."); return; }
+    if (arquivos.length < lista.length) setMsg("As pastas marcadas ficaram de fora: compacte antes para compartilhar.");
+    try {
+      if (motor.compartilharArquivos) await motor.compartilharArquivos(arquivos.map((i) => i.caminho));
+      else if (motor.recursos.abrirPasta) await motor.abrirPasta(pastaDoArquivo(arquivos[0].caminho));
+    } catch (e) { setErro(texto(e)); }
+  }
   const trilha = useMemo(() => {
     if (!pastaAtual) return [] as { rotulo: string; caminho: string }[];
     const sep = pastaAtual.includes("\\") ? "\\" : "/";
@@ -216,6 +232,7 @@ export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
         {itens.length > 0 && vista.tipo !== "busca" && <Botao onClick={marcarTodos}>{todosMarcados ? "Desmarcar tudo" : "Selecionar tudo"}</Botao>}
         {marcados.size > 0 && marcados.size < itens.length && <Botao onClick={inverter}>Inverter seleção</Botao>}
         {marcados.size > 0 && emQuarentena && <Botao onClick={() => void restaurar()}>Restaurar ({marcados.size})</Botao>}
+        {marcados.size > 0 && (podeCompartilhar || motor.recursos.abrirPasta) && <Botao onClick={() => void compartilhar(escolhidos())}><Icone nome={podeCompartilhar ? "compartilhar" : "pasta"} tam={18} />{podeCompartilhar ? `Compartilhar (${marcados.size})` : "Mostrar na pasta"}</Botao>}
         {marcados.size > 0 && motor.compactar && <Botao onClick={() => setPainel({ tipo: "compactar", caminhos: escolhidos().map((i) => i.caminho) })}>Compactar ({marcados.size})</Botao>}
         {marcados.size > 0 && <Botao variante="perigo" onClick={perguntar}>Excluir ({marcados.size})</Botao>}
         {desfazer.length > 0 && <Botao onClick={voltar}>Desfazer</Botao>}
@@ -265,6 +282,7 @@ export function Explorar({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
               <span className="min-w-0"><span className="block truncate text-sm">{i.nome}</span>
                 <span className="num block text-xs text-suave">{i.pasta ? `${i.itens} ${i.itens === 1 ? "item" : "itens"}` : bytes(i.bytes)}{i.modificado ? ` · ${quando(i.modificado)}` : ""}</span></span>
             </button>
+            {!i.pasta && podeCompartilhar && <button className="flex-none rounded-lg px-2 py-2 text-xs text-suave hover:text-texto" aria-label={`Compartilhar ${i.nome}`} onClick={() => void compartilhar([i])}><Icone nome="compartilhar" tam={18} /></button>}
             <button className="flex-none rounded-lg px-2 py-2 text-xs text-suave hover:text-texto" aria-label={`Renomear ${i.nome}`} onClick={() => setRenomeando({ caminho: i.caminho, nome: i.nome })}><Icone nome="editar" tam={18} /></button>
           </li>
         ))}

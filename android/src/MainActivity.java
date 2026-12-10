@@ -35,6 +35,10 @@ public class MainActivity extends BridgeActivity {
         Documentos.lerIntent(i);
         String p = i.getStringExtra("vindex_pasta");
         if (p != null && p.startsWith("/")) pastaPedida = p;
+        // atalho do ícone do app (segurar o ícone na tela inicial): abre direto nos arquivos
+        String atalho = i.getStringExtra("vindex_atalho");
+        if ("arquivos".equals(atalho)) pastaPedida = android.os.Environment.getExternalStorageDirectory().getAbsolutePath();
+        else if ("downloads".equals(atalho)) pastaPedida = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();
         // outro app (navegador, etc.) pediu "abrir downloads": abre direto na pasta Download
         if ("android.intent.action.VIEW_DOWNLOADS".equals(i.getAction())) {
             pastaPedida = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();

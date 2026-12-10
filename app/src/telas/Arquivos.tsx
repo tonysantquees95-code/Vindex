@@ -8,11 +8,11 @@ import { Explorar } from "./Explorar";
 import { Pastas } from "./Pastas";
 
 /** Arquivos: abre como um gerenciador (Explorar) e guarda as ferramentas de organização em “Organizar”. */
-export function Arquivos({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: string | null; aoAbrirDocumento?: (d: DocumentoAberto) => void }) {
+export function Arquivos({ abrirEm = null, abrirColecao = null, aoAbrirDocumento }: { abrirEm?: string | null; abrirColecao?: string | null; aoAbrirDocumento?: (d: DocumentoAberto) => void }) {
   const motor = useMotor();
   const [erroDoc, setErroDoc] = useState("");
   const [aba, setAba] = useState<"explorar" | "organizar">(() => { try { return sessionStorage.getItem("vindex.arquivos.aba") === "organizar" ? "organizar" : "explorar"; } catch { return "explorar"; } });
-  useEffect(() => { if (abrirEm) setAba("explorar"); }, [abrirEm]);
+  useEffect(() => { if (abrirEm || abrirColecao) setAba("explorar"); }, [abrirEm, abrirColecao]);
   const trocar = (a: "explorar" | "organizar") => { setAba(a); try { sessionStorage.setItem("vindex.arquivos.aba", a); } catch { /* ok */ } };
   return (
     <div className="space-y-4">
@@ -28,7 +28,7 @@ export function Arquivos({ abrirEm = null, aoAbrirDocumento }: { abrirEm?: strin
           {erroDoc && <div className="basis-full"><Aviso tom="erro">{erroDoc}</Aviso></div>}
         </div>
       )}
-      {aba === "explorar" ? <Explorar abrirEm={abrirEm} aoAbrirDocumento={aoAbrirDocumento} /> : <Organizar />}
+      {aba === "explorar" ? <Explorar abrirEm={abrirEm} abrirColecao={abrirColecao} aoAbrirDocumento={aoAbrirDocumento} /> : <Organizar />}
     </div>
   );
 }

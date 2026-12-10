@@ -26,6 +26,7 @@ interface PluginVindex {
   pedirPermissao(o: { id: string }): Promise<void>;
   abrirConfiguracao(o: { id: string }): Promise<void>;
   abrirArquivo(o: { caminho: string }): Promise<void>;
+  compartilharArquivos(o: { caminhos: string[] }): Promise<void>;
   pastaPedida(): Promise<{ pasta: string | null }>;
   corDasBarras(o: { cor: string }): Promise<void>;
   instalarAtualizacao(o: { url: string; sha256: string }): Promise<void>;
@@ -129,6 +130,7 @@ export function motorAndroid(): Motor {
     quarentenas: (raizes) => c("explorar_quarentenas", { raizes }),
     abrirPasta: async () => undefined,
     abrirArquivo: (caminho) => Vindex.abrirArquivo({ caminho }),
+    compartilharArquivos: (caminhos) => Vindex.compartilharArquivos({ caminhos }),
     abrirLink: async (url) => { window.open(url, "_blank"); },
     estadoProtecao: () => c("estado_protecao"),
     defenderVarrer: indisponivel,

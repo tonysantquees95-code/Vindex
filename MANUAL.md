@@ -31,6 +31,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-10 | Compartilhar arquivos no Explorar (Android: folha do sistema com 1 ou vários; computador: Mostrar na pasta) e Acesso rápido no Painel; atalhos do ícone (Arquivos, Downloads) | `android/src/VindexPlugin.java` (`compartilharArquivos`), `MainActivity.java` (`vindex_atalho`), `android/res/xml/atalhos.xml`, `telas/Explorar.tsx`, `telas/Painel.tsx`, `.github/workflows/app.yml` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `app/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | Nomes visíveis alinhados: Mayvis AI, RoyalHub e Vlop Clean; saem da lista de apps que o Vlop Clean instala/atualiza o Voxix e o Vexperyon (agora dentro do RoyalHub e do Painel Dev) | `android/src/Suite.java`, `app/src/suiteServidor.ts`, `app/src/pdfweb/suite.ts` |
 | 2026-12-09 | Widget no Linux: fica fixo (no fundo, em todas as áreas de trabalho, fora da barra de tarefas) e ganhou o botão "Ao ligar o PC", que cria `~/.config/autostart/vlop-clean-widget.desktop` com `--widget`; com esse argumento o app abre só o widget e a janela principal fica na bandeja. Não compilado nem testado na sessão (sem Rust no PC); o CI compila | `desktop/src-tauri/src/main.rs` (`criar_widget`, `widget_ao_ligar`), `app/src/telas/Widget.tsx` |

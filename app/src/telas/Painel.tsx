@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotor } from "../estado";
 import { acrescentar, bytes, tempoLigado } from "../formato";
-import { Icone } from "../icones";
+import { Icone, type NomeIcone } from "../icones";
 import type { Diagnostico } from "../ponte";
 import { avaliar, dicaDeTemperatura, tomDoNivel } from "../temperatura";
 import { CartaoChipset } from "./CartaoChipset";
@@ -42,7 +42,29 @@ const Ficha = ({ rotulo, valor, detalhe }: { rotulo: string; valor: string; deta
   <Cartao className="!p-3 text-center"><div className="text-[11px] uppercase tracking-[0.16em] text-suave">{rotulo}</div><div className="num mt-1 text-xl font-semibold">{valor}</div>{detalhe && <div className="num text-xs text-suave">{detalhe}</div>}</Cartao>
 );
 
-export function Painel({ ir }: { ir: (aba: string) => void }) {
+/** Acesso rápido: um toque leva direto para os arquivos mais usados (a aba Arquivos abre já no lugar escolhido). */
+function AcessoRapido({ abrir }: { abrir: (o: { colecao?: string; pasta?: string }) => void }) {
+  const motor = useMotor();
+  const [downloads, setDownloads] = useState<string | null>(null);
+  useEffect(() => { void motor.pastasConhecidas().then((l) => setDownloads(l.find((f) => /download/i.test(f.id) || /[\\/]downloads?$/i.test(f.caminho))?.caminho ?? null)).catch(() => undefined); }, [motor]);
+  const itens: { rotulo: string; icone: NomeIcone; fazer: () => void }[] = [
+    { rotulo: "Recentes", icone: "recentes", fazer: () => abrir({ colecao: "recentes" }) },
+    ...(downloads ? [{ rotulo: "Downloads", icone: "compactados" as NomeIcone, fazer: () => abrir({ pasta: downloads }) }] : []),
+    { rotulo: "Documentos", icone: "documentos", fazer: () => abrir({ colecao: "documentos" }) },
+    { rotulo: "Fotos", icone: "imagens", fazer: () => abrir({ colecao: "imagens" }) },
+    { rotulo: "Vídeos", icone: "videos", fazer: () => abrir({ colecao: "videos" }) },
+    { rotulo: "Todos os arquivos", icone: "arquivos", fazer: () => abrir({}) }
+  ];
+  return (
+    <Cartao titulo="Acesso rápido aos arquivos">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">{itens.map((i) => (
+        <li key={i.rotulo}><button className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-borda bg-white/5 px-3 py-3 text-left text-sm hover:bg-white/10" onClick={i.fazer}><span className="text-neon"><Icone nome={i.icone} tam={20} /></span>{i.rotulo}</button></li>
+      ))}</ul>
+    </Cartao>
+  );
+}
+
+export function Painel({ ir, abrirArquivos }: { ir: (aba: string) => void; abrirArquivos?: (o: { colecao?: string; pasta?: string }) => void }) {
   const motor = useMotor();
   const [d, setD] = useState<Diagnostico | null>(null);
   const [erro, setErro] = useState("");
@@ -110,6 +132,8 @@ export function Painel({ ir }: { ir: (aba: string) => void }) {
           <Botao className="!min-h-12" onClick={() => ir("seguranca")}><Icone nome="seguranca" tam={18} />Segurança</Botao>
         </div>
       </Cartao>
+
+      {abrirArquivos && <AcessoRapido abrir={abrirArquivos} />}
 
       <CartaoChipset d={d} historico={hist.cpu} />
 

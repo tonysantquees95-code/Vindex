@@ -60,6 +60,8 @@ export const NOVIDADES: Novidade[] = [
   { id: 53, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é Vlop Clean", texto: "O Vindexial mudou de nome: agora é Vlop Clean (o Clean é de limpeza). Mesmo app: sua conta, seus arquivos e suas configurações continuam iguais." },
   { id: 54, data: "2026-12-06", tipo: "melhoria", titulo: "Nomes iguais em toda a suíte", texto: "Os avisos e telas agora usam os nomes novos: Mayvis AI e RoyalHub. O Voxix já vem dentro do RoyalHub, então saiu da lista de apps para baixar por aqui." },
   { id: 55, data: "2026-12-09", tipo: "novo", titulo: "Widget fixo e abrindo ao ligar o PC", texto: "No Linux, o widget de desempenho agora fica fixo na área de trabalho, em todas as telas virtuais, e tem o botão \"Ao ligar o PC\": ligado, só o widget aparece sozinho quando você entra no computador. A janela completa continua no ícone da bandeja." },
+  { id: 56, data: "2026-12-10", tipo: "novo", titulo: "Compartilhar arquivos", texto: "Em Arquivos, toque no ícone de compartilhar ao lado de qualquer arquivo, ou marque vários e use Compartilhar, para mandar pelo WhatsApp, e-mail, Drive e outros apps. No computador, o botão Mostrar na pasta leva você até o arquivo." },
+  { id: 57, data: "2026-12-10", tipo: "novo", titulo: "Atalhos rápidos para os arquivos", texto: "O Painel agora tem Acesso rápido: um toque abre Recentes, Downloads, Documentos, Fotos ou Vídeos. No Android, segure o ícone do Vlop Clean na tela inicial para ir direto em Arquivos ou Downloads." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

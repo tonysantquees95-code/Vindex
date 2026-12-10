@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atalho_arquivos">Arquivos</string>
+    <string name="atalho_arquivos_longo">Abrir meus arquivos</string>
+    <string name="atalho_downloads">Downloads</string>
+    <string name="atalho_downloads_longo">Abrir a pasta Downloads</string>
+</resources>

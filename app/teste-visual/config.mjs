@@ -323,6 +323,12 @@ export default {
     ...[["mergulho", "Painel"], ["adega", "PDF"], ["pomar", "Otimizar"], ["meia-noite", "Segurança"], ["floresta", "Arquivos"], ["brasa", "Painel"], ["grafite", "Ajustes"]].map(([tema, aba]) => [`tema-${tema}`, "normal", async (p, a) => {
       await p.evaluate((t) => localStorage.setItem("vindex.ajustes", JSON.stringify({ tema: t })), tema); await p.reload(); await p.waitForTimeout(1200); await a.aba(p, aba);
     }]),
+    // Painel › Acesso rápido: um toque abre Arquivos já em Recentes (e a lista tem o compartilhar/renomear de cada item)
+    ["arquivos-acesso-rapido", "normal", async (p, a) => {
+      await a.aba(p, "Painel");
+      await p.getByRole("button", { name: /^Recentes/ }).click();
+      await p.getByRole("heading", { name: "Recentes" }).waitFor({ timeout: 10000 });
+    }],
     ...ABAS.map((a) => [`aba-${a.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "")}`, "normal", async (p, ajuda) => { await ajuda.aba(p, a); }]),
   ],
 };

@@ -121,6 +121,13 @@ export function App() {
     window.addEventListener("focus", ver);
     return () => { document.removeEventListener("visibilitychange", ver); window.removeEventListener("focus", ver); };
   }, [motor]);
+  // atalho do Painel: abre a aba Arquivos já numa coleção (Recentes, Fotos…) ou pasta (Downloads)
+  const [colecaoPedida, setColecaoPedida] = useState<string | null>(null);
+  const abrirArquivos = (o: { colecao?: string; pasta?: string }) => {
+    setColecaoPedida(null); setPastaPedida(null);
+    window.setTimeout(() => { if (o.colecao) setColecaoPedida(o.colecao); else if (o.pasta) setPastaPedida(o.pasta); }, 0);
+    setAba("arquivos");
+  };
   const [ultimoPedido, setUltimoPedido] = useState("");
   const [menu, setMenu] = useState(false);
   const [recolhida, recolher] = useRecolhida();
@@ -284,11 +291,11 @@ export function App() {
   }
   const ir = (id: string) => setAba(id as IdAba);
   const telas: Record<IdAba, ReactNode> = {
-    painel: <Painel ir={ir} />,
+    painel: <Painel ir={ir} abrirArquivos={abrirArquivos} />,
     otimizar: <Otimizar />,
     desempenho: <Desempenho />,
     widgets: <Widgets />,
-    arquivos: <Arquivos abrirEm={pastaPedida} aoAbrirDocumento={setDocAberto} />,
+    arquivos: <Arquivos abrirEm={pastaPedida} abrirColecao={colecaoPedida} aoAbrirDocumento={setDocAberto} />,
     pdf: <PdfTela />,
     regras: <RegrasTela />,
     descompactar: <Descompactar inicio={inicio} aoUsarInicio={() => setInicio(null)} />,
