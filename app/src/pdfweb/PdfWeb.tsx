@@ -109,7 +109,7 @@ function Sobre() {
       <section aria-labelledby="suite-titulo" className="space-y-3">
         <div>
           <h2 id="suite-titulo" className="text-2xl font-extrabold">Conheça a suíte Vetorial Tech</h2>
-          <p className="mt-1 max-w-3xl text-suave">O PDFácil é só o começo. Experimente os outros apps: o Vixial e o Vyntenial também são grátis.</p>
+          <p className="mt-1 max-w-3xl text-suave">O PDFácil é só o começo. Experimente os outros apps: o 15 Browser e o Vyntenial também são grátis.</p>
         </div>
         <Carrossel />
       </section>

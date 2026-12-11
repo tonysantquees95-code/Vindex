@@ -62,6 +62,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 55, data: "2026-12-09", tipo: "novo", titulo: "Widget fixo e abrindo ao ligar o PC", texto: "No Linux, o widget de desempenho agora fica fixo na área de trabalho, em todas as telas virtuais, e tem o botão \"Ao ligar o PC\": ligado, só o widget aparece sozinho quando você entra no computador. A janela completa continua no ícone da bandeja." },
   { id: 56, data: "2026-12-10", tipo: "novo", titulo: "Compartilhar arquivos", texto: "Em Arquivos, toque no ícone de compartilhar ao lado de qualquer arquivo, ou marque vários e use Compartilhar, para mandar pelo WhatsApp, e-mail, Drive e outros apps. No computador, o botão Mostrar na pasta leva você até o arquivo." },
   { id: 57, data: "2026-12-10", tipo: "novo", titulo: "Atalhos rápidos para os arquivos", texto: "O Painel agora tem Acesso rápido: um toque abre Recentes, Downloads, Documentos, Fotos ou Vídeos. No Android, segure o ícone do Vlop Clean na tela inicial para ir direto em Arquivos ou Downloads." },
+  { id: 58, data: "2026-12-11", tipo: "melhoria", titulo: "Atualização mais conferida", texto: "O Vlop Clean só baixa atualização da página oficial dele no GitHub e só instala depois de conferir o código do arquivo (SHA-256). Sem esse código, ele não atualiza — assim nenhum arquivo trocado no caminho entra no seu aparelho. O navegador da suíte agora se chama 15 Browser na lista de apps." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

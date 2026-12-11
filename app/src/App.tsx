@@ -183,7 +183,7 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [motor, demo, ajustes.autoAtualizar, instalarLiberado]);
 
-  // Apps da suíte (Mayvis AI, RoyalHub, Vixial, Voxix, Vyntenial, Vetorial Drive): atualiza sozinho os que o Vlop Clean instalou, a cada 6 horas.
+  // Apps da suíte (Mayvis AI, RoyalHub, 15 Browser, Voxix, Vyntenial, Vetorial Drive): atualiza sozinho os que o Vlop Clean instalou, a cada 6 horas.
   useEffect(() => {
     if (demo || !motor.recursos.suite || !ajustes.autoAtualizar || !instalarLiberado) return;
     let vivo = true;
