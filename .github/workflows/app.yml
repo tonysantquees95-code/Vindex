@@ -169,14 +169,17 @@ jobs:
         working-directory: app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-      # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior.
+          ./gradlew assembleRelease --no-daemon
+      # APK de release (não depurável), ainda sem assinatura: quem assina é o passo seguinte, com a mesma
+      # chave permanente de sempre — mesmo pacote e versionCode maior, então instala por cima do atual.
       - name: Assinar o APK
-        run: bash .github/assinar-apk.sh app/android/app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          bash .github/assinar-apk.sh app/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          mv app/android/app/build/outputs/apk/release/app-release-unsigned.apk app/android/app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: vindex-android
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
   # Pacote .deb (Linux Mint, Ubuntu e parecidos). Se este passo falhar, Windows e Android saem do mesmo jeito.
@@ -245,7 +248,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp pacote/app-debug.apk pacote/Vindex.apk
+          cp pacote/app-release.apk pacote/Vindex.apk
           cp "$(ls pacote/*.exe | head -n 1)" pacote/VindexSetup.exe
           extra=""
           if ls pacote-linux/*.deb >/dev/null 2>&1; then cp "$(ls pacote-linux/*.deb | head -n 1)" pacote/Vindex.deb; extra=pacote/Vindex.deb; fi
