@@ -141,7 +141,7 @@ public class VindexPlugin extends Plugin {
                             .put("motivo", "Para mostrar quais apps mais usam o aparelho e deixar o Vlop Clean ajudar a otimizar. Só lê o tempo de uso, nunca o conteúdo.")
                             .put("obrigatoria", false).put("concedida", temUso()))
                     .put(new JSONObject().put("id", "instalar").put("rotulo", "Instalar apps da Vetorial Tech")
-                            .put("motivo", "Recomendado: deixa o Vlop Clean baixar e atualizar a Mayvis AI, o RoyalHub, o Vixial, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
+                            .put("motivo", "Recomendado: deixa o Vlop Clean baixar e atualizar a Mayvis AI, o RoyalHub, o 15 Browser, o Vyntenial, o Vetorial Drive e ele mesmo, só das páginas oficiais e depois de conferir assinatura e SHA-256. Sem isto você aperta vários botões a cada atualização.")
                             .put("obrigatoria", false).put("concedida", podeInstalar())));
             call.resolve(r);
         } catch (Exception e) {
@@ -299,11 +299,12 @@ public class VindexPlugin extends Plugin {
     public void instalarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
-        final boolean https = url.startsWith("https://");
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!https || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!Suite.urlPermitida(getContext().getPackageName(), url)) {
             call.reject("Endereço de atualização não permitido.");
+            return;
+        }
+        if (!Suite.shaValido(sha)) {
+            call.reject("Sem o código de conferência (SHA-256) da versão, não atualizo.");
             return;
         }
         if (!podeInstalar()) {
@@ -330,7 +331,9 @@ public class VindexPlugin extends Plugin {
                     } finally { out.close(); in.close(); c.disconnect(); }
                     StringBuilder hex = new StringBuilder();
                     for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    if (!sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    String recusa = Suite.conferir(getContext(), apk, getContext().getPackageName());
+                    if (recusa != null) { apk.delete(); throw new Exception(recusa); }
 
                     // abre a tela de instalação do próprio Android (mais confiável que a sessão do instalador, que às vezes não mostra a confirmação)
                     final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
@@ -358,16 +361,19 @@ public class VindexPlugin extends Plugin {
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
     private File atuArquivo = null;
+    private volatile String atuSha = "";
 
     @PluginMethod
     public void baixarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
         final long tamanho = call.getLong("tamanho", 0L);
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!url.startsWith("https://") || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!Suite.urlPermitida(getContext().getPackageName(), url)) {
             call.reject("Endereço de atualização não permitido.");
+            return;
+        }
+        if (!Suite.shaValido(sha)) {
+            call.reject("Sem o código de conferência (SHA-256) da versão, não baixo a atualização.");
             return;
         }
         if (!podeInstalar()) {
@@ -398,7 +404,10 @@ public class VindexPlugin extends Plugin {
                     } finally { out.close(); in.close(); c.disconnect(); }
                     StringBuilder hex = new StringBuilder();
                     for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    if (!sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    String recusa = Suite.conferir(getContext(), apk, getContext().getPackageName());
+                    if (recusa != null) { apk.delete(); throw new Exception(recusa); }
+                    atuSha = sha;
                     atuArquivo = apk;
                     atuEstado = "pronta";
                 } catch (Exception e) {
@@ -424,6 +433,14 @@ public class VindexPlugin extends Plugin {
         final File apk = atuArquivo;
         if (apk == null || !apk.isFile()) { call.reject("Ainda não há atualização baixada."); return; }
         try {
+            // reconfere na hora de instalar: o arquivo pode ter sido trocado depois do download
+            if (!Suite.shaValido(atuSha) || !atuSha.equalsIgnoreCase(Suite.sha256(apk))) {
+                apk.delete(); atuArquivo = null;
+                call.reject("O arquivo baixado não confere com o publicado. Baixe de novo.");
+                return;
+            }
+            String recusa = Suite.conferir(getContext(), apk, getContext().getPackageName());
+            if (recusa != null) { apk.delete(); atuArquivo = null; call.reject(recusa); return; }
             final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
             final Intent it = new Intent(Intent.ACTION_VIEW);
             it.setDataAndType(uri, "application/vnd.android.package-archive");
@@ -473,7 +490,7 @@ public class VindexPlugin extends Plugin {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
         if (!Suite.urlPermitida(pacote, url)) { call.reject("Esse endereço não é uma versão oficial da Vetorial Tech. Nada foi baixado."); return; }
-        if (sha.isEmpty()) { call.reject("A versão não traz o código de conferência (SHA-256). Por segurança, nada foi instalado."); return; }
+        if (!Suite.shaValido(sha)) { call.reject("A versão não traz o código de conferência (SHA-256). Por segurança, nada foi instalado."); return; }
         if (!podeInstalar()) {
             pedirTela("instalar");
             call.reject("Libere “Instalar apps desconhecidos” para o Vlop Clean na tela que abriu e toque de novo.");
