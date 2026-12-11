@@ -27,20 +27,23 @@ public final class Suite {
     private Suite() { }
 
     static final String DONO = "tonysantquees95-code";
-    /** pacote, nome, repositório (o da Mayvis AI é privado: o link vem do servidor da Mayvis AI, assinado pelo GitHub e válido por poucos minutos) */
+    /**
+     * pacote, nome, repositório atual, repositório antigo (aceito na transição da renomeação de 2026-12-11).
+     * O da Mayvis AI é privado: o link vem do servidor da Mayvis AI, assinado pelo GitHub e válido por poucos minutos.
+     */
     public static final String[][] APPS = {
-        {"tech.vetorial.vindex", "Vlop Clean", "Vindex-"},
-        {"tech.vetorial.vortex", "RoyalHub", "Vortex"},
-        {"tech.vetorial.velox", "Vixial", "Velox-gaming-search"},
-        {"tech.vetorial.vyntem", "Vyntenial", "Vyntem"},
-        {"tech.vetorial.drive", "Vetorial Drive", "Vetorial-Drive"},
-        {"com.tonimarques.sextafeira", "Mayvis AI", "Venus-core"},
+        {"tech.vetorial.vindex", "Vlop Clean", "vlop-clean", "Vindex-"},
+        {"tech.vetorial.vortex", "RoyalHub", "royalhub", "Vortex"},
+        {"tech.vetorial.velox", "15 Browser", "15-browser", "velox-gaming-search"},
+        {"tech.vetorial.vyntem", "Vyntenial", "vyntenial", "Vyntem"},
+        {"tech.vetorial.drive", "Vetorial Drive", "vetorial-drive", "Vetorial-Drive"},
+        {"com.tonimarques.sextafeira", "Mayvis AI", "mayvis-ai", "Venus-core"},
     };
     static final String PACOTE_VENUS = "com.tonimarques.sextafeira";
 
     /**
      * Cada app da suíte é assinado com a sua própria chave permanente (guardada no servidor da Mayvis AI). Aqui ficam os SHA-256 dos
-     * certificados do RoyalHub, do Vixial, do Vyntenial e do Vetorial Drive, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
+     * certificados do RoyalHub, do 15 Browser, do Vyntenial e do Vetorial Drive, para a primeira instalação por aqui; nas atualizações vale também a assinatura do app já instalado
      * (o Android só aceita atualizar por cima com a mesma chave).
      */
     static final String[][] CERTIFICADOS_DA_SUITE = {
@@ -61,19 +64,36 @@ public final class Suite {
         return null;
     }
 
-    /** Só https://github.com/<dono>/<repositório da suíte>/releases/download/… */
+    /**
+     * Só https://github.com/<dono>/<repositório do app, nome novo ou antigo>/releases/download/<tag>/<arquivo>.apk,
+     * sem consulta, fragmento, usuário/senha nem porta. Exceção: a Mayvis AI (repositório privado) vem com endereço
+     * assinado do GitHub — mesmo assim o SHA-256 e a assinatura do APK são conferidos antes de instalar.
+     */
     public static boolean urlPermitida(String pacote, String url) {
         String[] a = app(pacote);
         if (a == null || url == null) return false;
         try {
             java.net.URL u = new java.net.URL(url);
-            if (u.getProtocol().equals("https") && PACOTE_VENUS.equals(pacote) && u.getHost().toLowerCase(Locale.ROOT).endsWith(".githubusercontent.com")) return true;
-            return u.getProtocol().equals("https")
-                && u.getHost().equalsIgnoreCase("github.com")
-                && u.getPath().toLowerCase(Locale.ROOT).startsWith(("/" + DONO + "/" + a[2] + "/releases/download/").toLowerCase(Locale.ROOT));
+            if (!u.getProtocol().equals("https") || u.getUserInfo() != null || u.getPort() != -1) return false;
+            String caminho = u.getPath();
+            if (PACOTE_VENUS.equals(pacote) && u.getHost().toLowerCase(Locale.ROOT).endsWith(".githubusercontent.com")) {
+                return caminho.toLowerCase(Locale.ROOT).endsWith(".apk");
+            }
+            if (!u.getHost().equalsIgnoreCase("github.com") || u.getQuery() != null || u.getRef() != null) return false;
+            String[] partes = caminho.split("/");
+            // "", dono, repositório, "releases", "download", tag, arquivo.apk
+            if (partes.length != 7 || !DONO.equals(partes[1])) return false;
+            if (!partes[2].equalsIgnoreCase(a[2]) && !partes[2].equalsIgnoreCase(a[3])) return false;
+            return partes[3].equals("releases") && partes[4].equals("download") && !partes[5].isEmpty()
+                && partes[6].toLowerCase(Locale.ROOT).endsWith(".apk");
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /** SHA-256 no formato certo (64 dígitos hexadecimais). Vazio não vale: sem conferência, não instala. */
+    public static boolean shaValido(String sha) {
+        return sha != null && sha.matches("[0-9a-fA-F]{64}");
     }
 
     /** Olha um APK solto (por exemplo em Downloads) sem instalar: de quem é, quem assinou e que poderes pede. null = nada a apontar. */
