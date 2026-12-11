@@ -93,6 +93,10 @@ test("Android: manifesto sem debug, sem tráfego aberto e sem componente exposto
   for (const f of gradle) {
     const x = lerTexto(f);
     assert.ok(!/debuggable\s*(=|\s)\s*true/.test(x) || EH_TESTE.test(f), `${f}: build de release com debuggable`);
+    // APK publicado nunca pode sair de build debug (depurável: outro app lê os dados com run-as).
+    // O manifesto final é gerado no CI, então a trava é no comando do workflow.
+    assert.ok(!/assembleDebug|bundleDebug/.test(x) || EH_TESTE.test(f), `${f}: workflow publica APK debug (use assembleRelease)`);
+    assert.ok(!/android:debuggable\s*=\s*\\?"true/.test(x), `${f}: workflow liga debuggable no manifesto`);
     assert.ok(!/android:usesCleartextTraffic[^\n]*true|usesCleartextTraffic["']?\s*[:=]\s*["']?true/.test(x), `${f}: workflow liga tráfego http`);
     assert.ok(!/QUERY_ALL_PACKAGES/.test(x) || liberado("permissao", f, "QUERY_ALL_PACKAGES"), `${f}: QUERY_ALL_PACKAGES (ver todos os apps instalados) precisa de justificativa em seguranca.permitidos.json`);
   }
