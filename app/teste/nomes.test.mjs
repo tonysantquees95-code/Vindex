@@ -9,7 +9,7 @@ const RAIZ = join(import.meta.dirname, "../..");
 const PROIBIDOS = [
   ["Valeny", "Mayvis AI"], ["Valenial", "Mayvis AI"], ["Vindexial", "Vlop Clean"], ["Vortexial", "RoyalHub"],
   ["Vindex PDF", "PDFácil (site) ou PDF (dentro dos apps)"], ["Vênus Vitrine", "Mayvis Vitrine"], ["Venus Vitrine", "Mayvis Vitrine"],
-  ["Mayvis AI Vitrine", "Mayvis Vitrine"], ["Hyperion", "RoyalHub"], ["Valen Robô", "Mayvis Robô"], ["PDFÃ", "PDFácil (acento quebrado)"],
+  ["Mayvis AI Vitrine", "Mayvis Vitrine"], ["Hyperion", "RoyalHub"], ["Vixial", "15 Browser"], ["Valen Robô", "Mayvis Robô"], ["PDFÃ", "PDFácil (acento quebrado)"],
 ];
 const PULAR_PASTAS = new Set(["node_modules", ".git", "dist", "build", "target", "migrations", "legado", "gen", "public-pdf", "ocr", "fotos"]);
 // histórico do que já foi mostrado (novidades antigas) e documentos de registro não são texto atual

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { numeroDaVersao, situacao, versaoDoRelease } from "../src/suite.ts";
 
-const REPO = "tonysantquees95-code/Vortex";
+const REPO = "tonysantquees95-code/royalhub";
 const SHA = "a".repeat(64);
 const release = (extra = {}) => ({
   tag_name: "1.59",
@@ -24,8 +24,15 @@ test("release válido vira versão publicada", () => {
 test("recusa APK sem SHA-256 ou de outro endereço", () => {
   assert.equal(versaoDoRelease(REPO, release({ digest: "" })), null);
   assert.equal(versaoDoRelease(REPO, release({ browser_download_url: "https://exemplo.com/Vortex.apk" })), null);
-  assert.equal(versaoDoRelease(REPO, release({ browser_download_url: "https://github.com/outro/Vortex/releases/download/1.59/Vortex.apk" })), null);
+  assert.equal(versaoDoRelease(REPO, release({ browser_download_url: "https://github.com/outro/royalhub/releases/download/1.59/Vortex.apk" })), null);
   assert.equal(versaoDoRelease(REPO, { tag_name: "1.59", assets: [] }), null);
+});
+
+test("aceita o nome antigo do repositório na transição, mas não outro app da suíte", () => {
+  const antiga = release({ browser_download_url: "https://github.com/tonysantquees95-code/Vortex/releases/download/1.59/Vortex.apk" });
+  assert.equal(versaoDoRelease(REPO, antiga)?.numero, 59);
+  const outroApp = release({ browser_download_url: "https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.59/Vortex.apk" });
+  assert.equal(versaoDoRelease(REPO, outroApp), null);
 });
 
 test("situação do app", () => {

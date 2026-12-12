@@ -1,4 +1,4 @@
-# Manual — Vindex
+# Manual — Vlop Clean
 
 > Escrito para a Vetorial Tech. Não contém segredos: só diz ONDE ficam. Visão de todos os apps: Manual da Vetorial Tech (Drive).
 
@@ -17,7 +17,7 @@ Otimizador, organizador, cofre, leitor de documentos, ferramentas de PDF e scann
 - `novidades.ts` / `Novidades.kt`: tela "O que há de novo"; `apresentacao.ts`: tour e termos (`VERSAO_DOS_TERMOS`).
 - `teste/` (lógica) e `teste/seguranca.test.mjs` (segurança; se falha, a publicação para); `teste-visual/` (7 tamanhos).
 - `FeedbackDoApp`: "Enviar feedback / Reportar erro" abre a página do servidor.
-- Atualização por dentro: o app pergunta ao servidor `/atualizacao`, que olha as publicações (tags) deste repositório.
+- Atualização por dentro: o app pergunta ao servidor `/atualizacao`, que olha as publicações (tags) deste repositório. Só baixa da release oficial (`vlop-clean`, aceitando o nome antigo `Vindex-` na transição), com SHA-256 obrigatório e reconferido antes de instalar; o APK publicado sai de `assembleRelease` (não depurável), assinado com a chave permanente de sempre.
 - A chave de assinatura dos APKs não está aqui: o fluxo pede ao servidor (`REPOS_PERMITIDOS`).
 
 
@@ -31,6 +31,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | Auditoria lote 1: APK de release (não depurável) no lugar do debug assinado; atualizadores (Android, Windows e Linux) só aceitam a release oficial do Vlop Clean (repo novo ou antigo) com SHA-256 obrigatório e reconferido antes de instalar, em pasta imprevisível; lista da suíte com repositórios novos e 15 Browser no lugar de Vixial (teste de nomes barra o nome antigo) | `.github/workflows/app.yml`, `app/teste/seguranca.test.mjs`, `app/src/atualizacao.ts`, `app/src/suite.ts`, `app/src/suiteServidor.ts`, `desktop/src-tauri/src/main.rs`, `android/src/Suite.java`, `android/src/VindexPlugin.java` |
 | 2026-12-10 | Compartilhar arquivos no Explorar (Android: folha do sistema com 1 ou vários; computador: Mostrar na pasta) e Acesso rápido no Painel; atalhos do ícone (Arquivos, Downloads) | `android/src/VindexPlugin.java` (`compartilharArquivos`), `MainActivity.java` (`vindex_atalho`), `android/res/xml/atalhos.xml`, `telas/Explorar.tsx`, `telas/Painel.tsx`, `.github/workflows/app.yml` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `app/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | Nomes visíveis alinhados: Mayvis AI, RoyalHub e Vlop Clean; saem da lista de apps que o Vlop Clean instala/atualiza o Voxix e o Vexperyon (agora dentro do RoyalHub e do Painel Dev) | `android/src/Suite.java`, `app/src/suiteServidor.ts`, `app/src/pdfweb/suite.ts` |

@@ -144,7 +144,36 @@ fn abrir_arquivo(caminho: String) -> Result<(), String> {
     abrir_com_o_sistema(&caminho)
 }
 
-/// Atualização do próprio Vlop Clean no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
+/// SHA-256 obrigatório: sem o código de conferência publicado, a atualização é recusada.
+fn sha256_valido(sha256: &str) -> bool {
+    sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())
+}
+
+/// Pasta nova e imprevisível para o instalador baixado (nada de caminho fixo no temp, que outro
+/// programa poderia trocar entre a conferência e a instalação). `create_dir` falha se já existir.
+fn pasta_da_atualizacao(base: &Path) -> Result<std::path::PathBuf, String> {
+    static CONTADOR: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    for _ in 0..16 {
+        let n = CONTADOR.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
+        let pasta = base.join(format!("vlop-clean-atualizacao-{}-{nanos}-{n}", std::process::id()));
+        match std::fs::create_dir(&pasta) {
+            Ok(()) => {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    let _ = std::fs::set_permissions(&pasta, std::fs::Permissions::from_mode(0o700));
+                }
+                return Ok(pasta);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(format!("Não consegui preparar a pasta da atualização: {e}")),
+        }
+    }
+    Err("Não consegui preparar a pasta da atualização.".into())
+}
+
+/// Atualização do próprio Vlop Clean no Windows: baixa o instalador (só da release oficial), confere o SHA-256, instala em silêncio e reabre.
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
@@ -152,20 +181,19 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
         let _ = (url, sha256);
         return Err("Use o aviso de atualização para baixar e instalar.".into());
     }
-    let host_ok = url.strip_prefix("https://").and_then(|r| r.split('/').next()).map(|h| h == "github.com" || h.ends_with(".github.com") || h.ends_with(".githubusercontent.com")).unwrap_or(false);
-    if !host_ok || url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$') {
+    if !url_de_atualizacao_permitida(&url) {
         return Err("Endereço de atualização não permitido.".into());
     }
-    if !sha256.is_empty() && !(sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())) {
-        return Err("Assinatura da atualização inválida.".into());
+    if !sha256_valido(&sha256) {
+        return Err("Sem o código de conferência (SHA-256) da versão, não atualizo.".into());
     }
-    let destino = std::env::temp_dir().join("VindexSetup-atualizacao.exe");
+    let destino = pasta_da_atualizacao(&std::env::temp_dir())?.join("VindexSetup.exe");
     let atual = std::env::current_exe().map_err(|e| e.to_string())?;
     // Tudo roda num PowerShell separado, para continuar depois que este app fechar. Os valores vão por variáveis de ambiente (sem montar texto de comando com eles).
     let roteiro = "$ErrorActionPreference='Stop'; \
         [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
         Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
-        if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }; \
+        if ((Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }; \
         Start-Process -FilePath $env:V_SAIDA -ArgumentList '/S' -Wait; \
         Remove-Item $env:V_SAIDA -Force -ErrorAction SilentlyContinue; \
         Start-Process -FilePath $env:V_APP";
@@ -198,12 +226,12 @@ static SHA_BAIXADA: std::sync::Mutex<String> = std::sync::Mutex::new(String::new
 /// Onde o instalador é baixado. No Linux fica na pasta da própria pessoa (o /tmp é de todos).
 fn arquivo_da_atualizacao() -> Result<std::path::PathBuf, String> {
     if cfg!(windows) {
-        return Ok(std::env::temp_dir().join("VindexSetup-atualizacao.exe"));
+        return Ok(pasta_da_atualizacao(&std::env::temp_dir())?.join("VindexSetup.exe"));
     }
     let casa = std::env::var_os("HOME").ok_or("Não achei a sua pasta pessoal.")?;
-    let pasta = std::path::PathBuf::from(casa).join(".cache/vindex");
-    std::fs::create_dir_all(&pasta).map_err(|e| e.to_string())?;
-    Ok(pasta.join("Vindex-atualizacao.deb"))
+    let base = std::path::PathBuf::from(casa).join(".cache/vindex");
+    std::fs::create_dir_all(&base).map_err(|e| e.to_string())?;
+    Ok(pasta_da_atualizacao(&base)?.join("Vindex.deb"))
 }
 
 #[derive(Serialize)]
@@ -215,9 +243,25 @@ struct ProgressoAtualizacao {
     erro: String,
 }
 
+/// Só a release oficial do Vlop Clean:
+/// https://github.com/tonysantquees95-code/<vlop-clean|Vindex->/releases/download/<tag>/<instalador esperado>.
+/// Aceita o nome antigo e o novo do repositório (e do arquivo) durante a transição da renomeação.
 fn url_de_atualizacao_permitida(url: &str) -> bool {
-    let host_ok = url.strip_prefix("https://").and_then(|r| r.split('/').next()).map(|h| h == "github.com" || h.ends_with(".github.com") || h.ends_with(".githubusercontent.com")).unwrap_or(false);
-    host_ok && !url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$')
+    if url.chars().any(|c| c.is_whitespace() || matches!(c, '"' | '\'' | '`' | '$' | '?' | '#' | '%' | '\\')) {
+        return false;
+    }
+    let Some(resto) = url.strip_prefix("https://github.com/tonysantquees95-code/") else { return false };
+    let partes: Vec<&str> = resto.split('/').collect();
+    if partes.len() != 5 || partes[1] != "releases" || partes[2] != "download" || partes[3].is_empty() {
+        return false;
+    }
+    let repo_ok = partes[0].eq_ignore_ascii_case("vlop-clean") || partes[0].eq_ignore_ascii_case("Vindex-");
+    let arquivo_ok = if cfg!(windows) {
+        ["VindexSetup.exe", "VlopCleanSetup.exe"].iter().any(|a| partes[4].eq_ignore_ascii_case(a))
+    } else {
+        ["Vindex.deb", "VlopClean.deb"].iter().any(|a| partes[4].eq_ignore_ascii_case(a))
+    };
+    repo_ok && arquivo_ok
 }
 
 /// Começa a baixar o instalador (só do GitHub) numa tarefa separada. O andamento sai de `progresso_atualizacao`.
@@ -226,8 +270,8 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
     if !url_de_atualizacao_permitida(&url) {
         return Err("Endereço de atualização não permitido.".into());
     }
-    if !sha256.is_empty() && !(sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())) {
-        return Err("Assinatura da atualização inválida.".into());
+    if !sha256_valido(&sha256) {
+        return Err("Sem o código de conferência (SHA-256) da versão, não baixo a atualização.".into());
     }
     let mut g = BAIXANDO.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?;
     if g.is_some() {
@@ -239,7 +283,7 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
         let roteiro = "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; \
             [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
             Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
-            if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
+            if ((Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
         let mut c = Command::new("powershell");
         c.args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-Command", roteiro])
             .env("V_URL", &url)
@@ -247,9 +291,6 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
             .env("V_SHA", sha256.to_uppercase());
         c
     } else {
-        if sha256.is_empty() {
-            return Err("Sem a conferência do arquivo, não baixo a atualização.".into());
-        }
         // texto fixo; endereço, destino e assinatura entram como argumentos, nunca dentro do comando
         let mut c = Command::new("sh");
         c.args(["-c", r#"curl -fsSL --proto '=https' -o "$2" -- "$1" || exit 1; echo "$3  $2" | sha256sum -c --status || { rm -f -- "$2"; exit 3; }"#, "vindex"])
@@ -303,7 +344,7 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
 fn instalar_no_linux(arquivo: &Path) -> Result<(), String> {
     let sha = SHA_BAIXADA.lock().map(|s| s.clone()).unwrap_or_default();
     let saida = Command::new("sha256sum").arg("--").arg(arquivo).output().map_err(|e| e.to_string())?;
-    if sha.is_empty() || !String::from_utf8_lossy(&saida.stdout).starts_with(&sha) {
+    if !sha256_valido(&sha) || !String::from_utf8_lossy(&saida.stdout).starts_with(&sha) {
         return Err("O arquivo baixado não confere com o publicado. Nada foi instalado.".into());
     }
     let st = Command::new("pkexec").args(["apt-get", "install", "-y", "--reinstall"]).arg(arquivo).status().map_err(|e| format!("Não consegui pedir a senha do sistema: {e}"))?;
@@ -325,14 +366,21 @@ async fn instalar_atualizacao_baixada() -> Result<(), String> {
     if cfg!(target_os = "linux") {
         return tauri::async_runtime::spawn_blocking(move || instalar_no_linux(&arquivo)).await.map_err(|e| e.to_string())?;
     }
+    // reconfere o SHA-256 na hora de instalar: o arquivo pode ter sido trocado depois do download
+    let sha = SHA_BAIXADA.lock().map(|s| s.clone()).unwrap_or_default();
+    if !sha256_valido(&sha) {
+        return Err("Sem o código de conferência (SHA-256) da versão, não instalo. Baixe de novo.".into());
+    }
     let atual = std::env::current_exe().map_err(|e| e.to_string())?;
     let roteiro = "$ErrorActionPreference='Stop'; \
+        if ((Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }; \
         Start-Process -FilePath $env:V_SAIDA -ArgumentList '/S' -Wait; \
         Remove-Item $env:V_SAIDA -Force -ErrorAction SilentlyContinue; \
         Start-Process -FilePath $env:V_APP";
     Command::new("powershell")
         .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-Command", roteiro])
         .env("V_SAIDA", &arquivo)
+        .env("V_SHA", sha.to_uppercase())
         .env("V_APP", &atual)
         .spawn()
         .map_err(|e| format!("Não consegui iniciar a atualização: {e}"))?;
@@ -509,4 +557,37 @@ fn main() {
         .invoke_handler(tauri::generate_handler![motor, argumento_inicial, ler_bytes, gravar_bytes, abrir_pasta, abrir_arquivo, abrir_link, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada, widget_alternar, widget_aberto, widget_ao_ligar])
         .run(tauri::generate_context!())
         .expect("não foi possível iniciar o Vlop Clean");
+}
+
+#[cfg(test)]
+mod testes_atualizacao {
+    use super::{sha256_valido, url_de_atualizacao_permitida};
+
+    #[test]
+    fn so_aceita_a_release_oficial_do_vlop_clean() {
+        let arquivo = if cfg!(windows) { "VindexSetup.exe" } else { "Vindex.deb" };
+        for repo in ["vlop-clean", "Vindex-"] {
+            assert!(url_de_atualizacao_permitida(&format!(
+                "https://github.com/tonysantquees95-code/{repo}/releases/download/1.99/{arquivo}"
+            )));
+        }
+        // outro repositório da conta, outro dono, outro arquivo e truques de endereço: recusados
+        for url in [
+            format!("https://github.com/tonysantquees95-code/royalhub/releases/download/1.99/{arquivo}"),
+            format!("https://github.com/outra-pessoa/vlop-clean/releases/download/1.99/{arquivo}"),
+            "https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.99/Outro.exe".into(),
+            format!("https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.99/{arquivo}?x=1"),
+            format!("https://objects.githubusercontent.com/tonysantquees95-code/vlop-clean/releases/download/1.99/{arquivo}"),
+            format!("https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.99/{arquivo}").replacen("https", "http", 1),
+        ] {
+            assert!(!url_de_atualizacao_permitida(&url), "{url}");
+        }
+    }
+
+    #[test]
+    fn sha256_e_obrigatorio() {
+        assert!(sha256_valido(&"a".repeat(64)));
+        assert!(!sha256_valido(""));
+        assert!(!sha256_valido("xyz"));
+    }
 }

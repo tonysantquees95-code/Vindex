@@ -19,7 +19,13 @@ export function situacao(instalado: boolean, versaoInstalada: string, publicada:
   return "atualizar";
 }
 
-/** Só aceita o APK com SHA-256 publicado pelo GitHub e vindo da página de lançamentos do próprio repositório. */
+/** Pares novo/antigo dos repositórios da suíte (transição da renomeação de 2026-12-11). */
+const REPO_ANTIGO: Record<string, string> = {
+  "vlop-clean": "Vindex-", "royalhub": "Vortex", "15-browser": "velox-gaming-search",
+  "vyntenial": "Vyntem", "mayvis-ai": "Venus-core", "deepnux": "vynx",
+};
+
+/** Só aceita o APK com SHA-256 publicado pelo GitHub e vindo da página de lançamentos do próprio repositório (nome novo ou antigo). */
 export function versaoDoRelease(repo: string, o: unknown): VersaoPublicada | null {
   if (!o || typeof o !== "object") return null;
   const r = o as { tag_name?: string; published_at?: string; assets?: { name?: string; size?: number; digest?: string; browser_download_url?: string }[] };
@@ -29,7 +35,10 @@ export function versaoDoRelease(repo: string, o: unknown): VersaoPublicada | nul
   const dig = String(arq.digest ?? "").toLowerCase();
   const sha256 = dig.startsWith("sha256:") ? dig.slice(7) : "";
   const url = String(arq.browser_download_url ?? "");
-  if (!/^[0-9a-f]{64}$/.test(sha256) || !url.startsWith(`https://github.com/${repo}/releases/download/`)) return null;
+  const nomeRepo = repo.split("/").pop() ?? repo;
+  const aceitos = [nomeRepo, REPO_ANTIGO[nomeRepo.toLowerCase()]].filter(Boolean);
+  const urlOk = aceitos.some((r) => url.startsWith(`https://github.com/tonysantquees95-code/${r}/releases/download/`)) && url.endsWith("/" + (arq.name ?? ""));
+  if (!/^[0-9a-f]{64}$/.test(sha256) || !urlOk) return null;
   return { numero, tag: r.tag_name ?? "", url, sha256, tamanho: Number(arq.size) || 0, publicadoEm: Date.parse(r.published_at ?? "") || 0 };
 }
 

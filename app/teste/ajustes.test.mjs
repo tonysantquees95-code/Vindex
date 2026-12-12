@@ -28,14 +28,21 @@ test("atualização: confere a cada 6 horas", () => {
   assert.equal(precisaConferir(5000, 1000), true); // relógio voltou
 });
 
-test("só aceita atualização com endereço HTTPS do GitHub", () => {
-  const ok = { numero: 7, tag: "1.7", notas: "x", tamanho: 10, sha256: "a".repeat(64), url: "https://github.com/x/y/releases/download/1.7/Vindex.apk" };
+test("atualização: só a release oficial do Vlop Clean (repo novo ou antigo), com SHA-256 obrigatório", () => {
+  const ok = { numero: 7, tag: "1.7", notas: "x", tamanho: 10, sha256: "a".repeat(64), url: "https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.7/Vindex.apk" };
   assert.equal(versaoValida(ok)?.numero, 7);
-  assert.equal(versaoValida({ ...ok, url: "https://objects.githubusercontent.com/a" })?.numero, 7);
-  assert.equal(versaoValida({ ...ok, url: "http://github.com/a" }), null);
-  assert.equal(versaoValida({ ...ok, url: "https://evil.example/a.apk" }), null);
-  assert.equal(versaoValida({ ...ok, url: "https://github.com.evil.example/a" }), null);
-  assert.equal(versaoValida({ ...ok, sha256: "zzz" })?.sha256, "");
+  // nome antigo do repositório, na transição
+  assert.equal(versaoValida({ ...ok, url: "https://github.com/tonysantquees95-code/Vindex-/releases/download/1.7/VindexSetup.exe" })?.numero, 7);
+  // outro repositório (mesmo da conta), outro dono, outro arquivo, endereço assinado e http: recusados
+  assert.equal(versaoValida({ ...ok, url: "https://github.com/tonysantquees95-code/royalhub/releases/download/1.7/Vindex.apk" }), null);
+  assert.equal(versaoValida({ ...ok, url: "https://github.com/outra-pessoa/vlop-clean/releases/download/1.7/Vindex.apk" }), null);
+  assert.equal(versaoValida({ ...ok, url: "https://github.com/tonysantquees95-code/vlop-clean/releases/download/1.7/Outro.apk" }), null);
+  assert.equal(versaoValida({ ...ok, url: "https://objects.githubusercontent.com/a/Vindex.apk" }), null);
+  assert.equal(versaoValida({ ...ok, url: "http://github.com/tonysantquees95-code/vlop-clean/releases/download/1.7/Vindex.apk" }), null);
+  assert.equal(versaoValida({ ...ok, url: ok.url + "?x=1" }), null);
+  // sem SHA-256 (ou com lixo) não vale
+  assert.equal(versaoValida({ ...ok, sha256: "" }), null);
+  assert.equal(versaoValida({ ...ok, sha256: "zzz" }), null);
   assert.equal(versaoValida(null), null);
 });
 
